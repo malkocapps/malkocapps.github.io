@@ -1,0 +1,59 @@
+(function(){
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  var lang=saved||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
+  function set(l){
+    document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+    try{localStorage.setItem('lang',l)}catch(e){}
+    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    var t=document.querySelector('meta[name="title-'+l+'"]');if(t)document.title=t.content;
+  }
+  set(lang);
+  document.addEventListener('DOMContentLoaded',function(){
+    set(document.documentElement.getAttribute('data-lang'));
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+    var IO='IntersectionObserver' in window;
+    // counters
+    var io=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+      var el=e.target,n=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v+(p===1?suf:'');if(p<1)requestAnimationFrame(step)})(t0);});},{threshold:.6});
+    if(io)document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
+    // reveal
+    var rv=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(function(el){rv?rv.observe(el):el.classList.add('in')});
+    // nav
+    var nv=document.querySelector('.nav');addEventListener('scroll',function(){nv&&nv.classList.toggle('sc',scrollY>8)},{passive:true});
+    var bg=document.querySelector('.burger');bg&&bg.addEventListener('click',function(){nv.classList.toggle('open')});
+    document.getElementById('y')&&(document.getElementById('y').textContent=new Date().getFullYear());
+    // carousel
+    var c=document.querySelector('.carousel');
+    if(c){
+      var sl=c.querySelectorAll('.slide'),ds=c.querySelectorAll('.dots button'),i=0,tm,D=6500;
+      function go(n){
+        sl[i].classList.remove('on');ds[i].classList.remove('on');
+        i=(n+sl.length)%sl.length;
+        sl[i].classList.add('on');var d=ds[i];d.classList.remove('on');void d.offsetWidth;d.classList.add('on');
+        c.classList.toggle('light-ui',sl[i].classList.contains('light'));
+        clearTimeout(tm);tm=setTimeout(function(){if(!c.classList.contains('paused'))go(i+1);else wait()},D);
+      }
+      function wait(){tm=setTimeout(function(){c.classList.contains('paused')?wait():go(i+1)},500)}
+      ds.forEach(function(d,n){d.addEventListener('click',function(){go(n)})});
+      c.querySelector('.prev').addEventListener('click',function(){go(i-1)});
+      c.querySelector('.next').addEventListener('click',function(){go(i+1)});
+      c.addEventListener('mouseenter',function(){c.classList.add('paused')});
+      c.addEventListener('mouseleave',function(){c.classList.remove('paused')});
+      var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+      c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(i+(dx<0?1:-1));x0=null});
+      go(0);
+    }
+    // tabs
+    document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+      document.querySelectorAll('.card').forEach(function(cd){cd.classList.toggle('hide',b.dataset.cat!=='all'&&cd.dataset.cat!==b.dataset.cat)});
+    })});
+    // gallery arrows
+    var g=document.querySelector('.gallery');
+    if(g){var st=function(d){g.scrollBy({left:d*(g.clientWidth*.8),behavior:'smooth'})};
+      document.querySelector('.gp').addEventListener('click',function(){st(-1)});
+      document.querySelector('.gn').addEventListener('click',function(){st(1)});}
+  });
+})();
