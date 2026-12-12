@@ -330,3 +330,15 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
  .pc{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Buy Me a Coffee */
+.bmc{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#FFDD00;color:#000;font-weight:700;font-size:15px;line-height:1.2;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:.2s}
+.bmc:hover{background:#ffe633;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.15)}
+.fc a.bmc{display:inline-flex;margin-top:18px;padding:9px 16px;font-size:14px;color:#000}
+.fc a.bmc:hover{color:#000}
+.bmc.big{font-size:18px;padding:18px 34px;border-radius:99px;margin-top:30px;font-weight:800}
+.cbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cbtns .btn.big{margin-top:30px}
+.bmcp{margin-top:6px}
+@media(max-width:640px){.cbtns{flex-direction:column;align-items:stretch}.cbtns .btn.big,.bmc.big{margin-top:0;font-size:16px;padding:16px 22px}.cbtns{margin-top:26px}}
+.doc article a.bmc{color:#000}
