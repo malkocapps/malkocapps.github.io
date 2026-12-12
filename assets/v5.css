@@ -342,3 +342,9 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .bmcp{margin-top:6px}
 @media(max-width:640px){.cbtns{flex-direction:column;align-items:stretch}.cbtns .btn.big,.bmc.big{margin-top:0;font-size:16px;padding:16px 22px}.cbtns{margin-top:26px}}
 .doc article a.bmc{color:#000}
+.nbmc{display:inline-flex;align-items:center;gap:7px;background:#FFDD00;color:#000;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;white-space:nowrap;transition:.2s}
+.nbmc:hover{background:#ffe633;transform:translateY(-1px)}
+.nbmc .cup{font-size:16px;line-height:1}
+@media(max-width:1279px){.nbmc{width:40px;height:40px;padding:0;justify-content:center}.nbmc .t{display:none}}
+@media(max-width:400px){.nr{gap:8px}.nr .cta{padding:10px 12px;font-size:13px}.nbmc{width:38px;height:38px}}
+@media(max-width:980px){.nr{margin-left:auto}}
