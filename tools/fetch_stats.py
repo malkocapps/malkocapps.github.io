@@ -238,9 +238,18 @@ def fetch_goatcounter(token: str, days=90):
     if t:
         out["total"] = t.get("total")
         out["daily"] = [[s["day"], s["daily"]] for s in t.get("stats", [])]
-    h_ = get("stats/hits", "&limit=50")
+    h_ = get("stats/hits", "&limit=100")
     if h_:
-        out["pages"] = [[x.get("path"), x.get("title"), x.get("count")] for x in h_.get("hits", [])]
+        hits = h_.get("hits", [])
+        out["pages"] = [[x.get("path"), x.get("title"), x.get("count")] for x in hits]
+        if "daily" not in out:
+            # stats/total bazı sürümlerde 404 dönüyor; günlük toplamı sayfa bazlı veriden hesapla
+            days = {}
+            for x in hits:
+                for st in x.get("stats") or []:
+                    days[st["day"]] = days.get(st["day"], 0) + (st.get("daily") or 0)
+            out["daily"] = sorted(days.items())
+            out["total"] = h_.get("total", sum(days.values()))
     for page in ("locations", "toprefs", "browsers", "systems", "sizes", "languages"):
         r = get(f"stats/{page}", "&limit=30")
         if r:
