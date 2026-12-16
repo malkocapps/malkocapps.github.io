@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Malkoç Apps admin paneli için verileri toplar ve şifreler.
+
+GitHub Actions'ta günde bir kez çalışır (.github/workflows/stats.yml).
+Kaynaklar:
+  * App Store Connect API  -> günlük satış/indirme özeti (SALES / SUMMARY / DAILY)
+  * iTunes Lookup API      -> App Store puanı ve puan sayısı (herkese açık)
+  * App Store RSS          -> son kullanıcı yorumları (herkese açık)
+  * GoatCounter API        -> site ziyaretçi istatistikleri
+
+Çıktı: admin/data.enc.json. İçerik AES-256-GCM ile şifrelenir; anahtar
+ADMIN_PASSWORD'den PBKDF2-SHA256 ile türetilir. Depo herkese açık olduğu için
+düz veri asla diske/loga yazılmaz.
+
+Ortam değişkenleri (GitHub Secrets):
+  ADMIN_PASSWORD            (zorunlu) panel şifresi
+  ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER  (App Store verisi için)
+  GOATCOUNTER_TOKEN         (site istatistikleri için)
+"""
+import base64, csv, datetime as dt, gzip, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+
+APPS = {  # Apple ID -> (anahtar, ad)
+    "6760704475": ("fluent-speak", "Fluent Speak AI"),
+    "6826683851": ("minises", "MiniSes"),
+    "6824279128": ("heybe", "Heybe"),
+    "6830566861": ("goz-kulak", "Göz Kulak"),
+    "6834295057": ("kadroya", "Kadroya"),
+}
+OUT = os.environ.get("ADMIN_DATA_PATH", os.path.join(os.path.dirname(__file__), "..", "admin", "data.enc.json"))
+GC_SITE = "https://malkocapps.goatcounter.com"
+PBKDF2_ITER = 310_000
+BACKFILL_DAYS = 365      # Apple günlük raporları ~1 yıl saklar
+RECHECK_DAYS = 4         # son günler geç gelebilir; tekrar sorgula
+UA = "malkocapps-admin/1.0"
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+# ---------------------------------------------------------------- şifreleme
+def _key(password: str, salt: bytes, iterations: int) -> bytes:
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    return PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=iterations).derive(password.encode())
+
+
+def encrypt(obj, password: str) -> dict:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    salt, iv = os.urandom(16), os.urandom(12)
+    raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0)
+    ct = AESGCM(_key(password, salt, PBKDF2_ITER)).encrypt(iv, raw, None)
+    b = lambda x: base64.b64encode(x).decode()
+    return {"v": 1, "kdf": "PBKDF2-SHA256", "iter": PBKDF2_ITER, "salt": b(salt), "iv": b(iv), "ct": b(ct)}
+
+
+def decrypt(env: dict, password: str):
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    d = lambda k: base64.b64decode(env[k])
+    raw = AESGCM(_key(password, d("salt"), int(env["iter"]))).decrypt(d("iv"), d("ct"), None)
+    return json.loads(gzip.decompress(raw))
+
+
+# ---------------------------------------------------------------- HTTP
+def http(url, headers=None, retries=3):
+    """(status, body_bytes) döndürür; ağ hatalarında tekrar dener."""
+    h = {"User-Agent": UA, **(headers or {})}
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and i < retries - 1:
+                time.sleep(5 * (i + 1)); continue
+            return e.code, e.read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if i == retries - 1:
+                log(f"  ! ağ hatası: {urllib.parse.urlsplit(url).netloc}: {e}")
+                return 0, b""
+            time.sleep(5 * (i + 1))
+
+
+# ---------------------------------------------------------------- App Store Connect
+def asc_token():
+    import jwt  # PyJWT
+    key = os.environ["ASC_PRIVATE_KEY"].replace("\\n", "\n").strip()
+    now = int(time.time())
+    return jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
+                      key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+
+
+def kind_of(ptype: str) -> str:
+    p = ptype.upper()
+    if p.startswith("IA") or p.startswith("FI"):
+        return "iap"
+    if p in ("3", "3F", "3T", "F3"):
+        return "redownload"
+    if p.startswith("7") or p == "F7":
+        return "update"
+    if p.startswith("1") or p == "F1":
+        return "download"
+    return "other"
+
+
+def parse_sales_tsv(text: str):
+    """Özet satış raporunu satır listesine çevirir:
+    [tarih, uygulama_id, ülke, tür, adet, gelir, gelir_para_birimi, sku, parent_sku]"""
+    rows = []
+    for r in csv.DictReader(io.StringIO(text), delimiter="\t"):
+        if not r.get("Units"):
+            continue
+        b = r.get("Begin Date", "")
+        try:
+            day = dt.datetime.strptime(b, "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            day = b
+        units = int(float(r["Units"]))
+        proceeds = round(float(r.get("Developer Proceeds") or 0) * units, 4)
+        rows.append([day, r.get("Apple Identifier", ""), r.get("Country Code", ""), kind_of(r.get("Product Type Identifier", "")),
+                     units, proceeds, r.get("Currency of Proceeds", ""), r.get("SKU", ""), r.get("Parent Identifier", "")])
+    return rows
+
+
+def fetch_sales_day(day: dt.date, token: str):
+    """(durum, satırlar). durum: ok | empty | pending | error"""
+    last = None
+    for version in ("1_1", "1_0"):
+        q = urllib.parse.urlencode({"filter[frequency]": "DAILY", "filter[reportType]": "SALES", "filter[reportSubType]": "SUMMARY",
+                                    "filter[vendorNumber]": os.environ["ASC_VENDOR_NUMBER"], "filter[reportDate]": day.isoformat(),
+                                    "filter[version]": version})
+        st, body = http("https://api.appstoreconnect.apple.com/v1/salesReports?" + q,
+                        {"Authorization": "Bearer " + token, "Accept": "application/a-gzip"})
+        if st == 200:
+            return "ok", parse_sales_tsv(gzip.decompress(body).decode("utf-8", "replace"))
+        detail = ""
+        try:
+            detail = json.loads(body)["errors"][0].get("detail", "")
+        except Exception:
+            pass
+        last = (st, detail)
+        if st == 404:
+            # "There were no sales for the date specified" -> o gün satış yok
+            if "no sales" in detail.lower():
+                return "empty", []
+            return "pending", []
+        if st == 400 and "version" in detail.lower():
+            continue  # diğer sürümü dene
+        break
+    log(f"  ! {day}: HTTP {last[0]} {last[1][:160]}")
+    if last[0] in (401, 403):
+        raise SystemExit("App Store Connect anahtarı reddedildi (401/403). Issuer ID, Key ID, .p8 ve anahtar rolünü kontrol edin.")
+    return "error", []
+
+
+def update_sales(prev: dict) -> dict:
+    sales = prev.get("sales") or {"days": {}, "rows": []}
+    done = sales["days"]  # gün -> "ok" | "empty"
+    rows = [r for r in sales["rows"]]
+    today = dt.datetime.now(dt.timezone.utc).date()
+    token, tok_t = asc_token(), time.time()
+    fetched = 0
+    for back in range(BACKFILL_DAYS, 0, -1):
+        day = today - dt.timedelta(days=back)
+        key = day.isoformat()
+        if key in done and back > RECHECK_DAYS:
+            continue
+        if time.time() - tok_t > 900:
+            token, tok_t = asc_token(), time.time()
+        status, new = fetch_sales_day(day, token)
+        fetched += 1
+        if status in ("ok", "empty"):
+            rows = [r for r in rows if r[0] != key] + new
+            done[key] = status
+        if fetched % 50 == 0:
+            log(f"  {fetched} gün sorgulandı")
+    log(f"  satış: {fetched} gün sorgulandı, toplam {len(done)} gün kayıtlı")
+    return {"days": dict(sorted(done.items())), "rows": sorted(rows)}
+
+
+# ---------------------------------------------------------------- herkese açık App Store verisi
+def fetch_ratings(countries):
+    out = {}
+    for cc in countries:
+        st, body = http(f"https://itunes.apple.com/lookup?id={','.join(APPS)}&country={cc}")
+        if st != 200:
+            continue
+        for r in json.loads(body).get("results", []):
+            aid = str(r.get("trackId"))
+            if aid in APPS:
+                out.setdefault(aid, {})[cc] = {"avg": r.get("averageUserRating"), "count": r.get("userRatingCount"),
+                                                 "version": r.get("version"), "released": r.get("currentVersionReleaseDate")}
+        time.sleep(0.5)
+    return out
+
+
+def fetch_reviews(countries, per_app=20):
+    out = {}
+    for aid in APPS:
+        items = []
+        for cc in countries:
+            st, body = http(f"https://itunes.apple.com/{cc}/rss/customerreviews/page=1/id={aid}/sortby=mostrecent/json")
+            if st != 200:
+                continue
+            try:
+                entries = json.loads(body).get("feed", {}).get("entry", [])
+            except ValueError:
+                continue
+            if isinstance(entries, dict):
+                entries = [entries]
+            for e in entries:
+                if "im:rating" not in e:
+                    continue
+                items.append({"cc": cc, "rating": int(e["im:rating"]["label"]), "title": e.get("title", {}).get("label", ""),
+                              "text": e.get("content", {}).get("label", "")[:600], "author": e.get("author", {}).get("name", {}).get("label", ""),
+                              "version": e.get("im:version", {}).get("label", ""), "date": e.get("updated", {}).get("label", "")})
+            time.sleep(0.5)
+        items.sort(key=lambda x: x["date"], reverse=True)
+        out[aid] = items[:per_app]
+    return out
+
+
+# ---------------------------------------------------------------- GoatCounter
+def fetch_goatcounter(token: str, days=90):
+    end = dt.datetime.now(dt.timezone.utc).date()
+    start = end - dt.timedelta(days=days - 1)
+    q = f"start={start.isoformat()}&end={end.isoformat()}"
+    h = {"Authorization": "Bearer " + token, "Content-Type": "application/json"}
+
+    def get(path, extra=""):
+        st, body = http(f"{GC_SITE}/api/v0/{path}?{q}{extra}", h)
+        if st != 200:
+            log(f"  ! GoatCounter {path}: HTTP {st}")
+            return None
+        return json.loads(body)
+
+    out = {"start": start.isoformat(), "end": end.isoformat()}
+    t = get("stats/total")
+    if t:
+        out["total"] = t.get("total")
+        out["daily"] = [[s["day"], s["daily"]] for s in t.get("stats", [])]
+    h_ = get("stats/hits", "&limit=50")
+    if h_:
+        out["pages"] = [[x.get("path"), x.get("title"), x.get("count")] for x in h_.get("hits", [])]
+    for page in ("locations", "toprefs", "browsers", "systems", "sizes", "languages"):
+        r = get(f"stats/{page}", "&limit=30")
+        if r:
+            out[page] = [[x.get("id"), x.get("name"), x.get("count")] for x in r.get("stats", [])]
+    return out
+
+
+# ---------------------------------------------------------------- ana akış
+def main():
+    password = os.environ.get("ADMIN_PASSWORD", "")
+    if len(password) < 10:
+        log("ADMIN_PASSWORD tanımlı değil ya da 10 karakterden kısa; hiçbir şey yazılmadı.")
+        return 0
+    prev = {}
+    if os.path.exists(OUT):
+        try:
+            prev = decrypt(json.load(open(OUT)), password)
+        except Exception:
+            log("Önceki veri çözülemedi (şifre değişmiş olabilir); sıfırdan başlanıyor.")
+
+    data = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "apps": {k: {"key": v[0], "name": v[1]} for k, v in APPS.items()}, "sources": {}}
+
+    if all(os.environ.get(k) for k in ("ASC_ISSUER_ID", "ASC_KEY_ID", "ASC_PRIVATE_KEY", "ASC_VENDOR_NUMBER")):
+        log("App Store Connect satış raporları...")
+        data["sales"] = update_sales(prev)
+        data["sources"]["sales"] = "ok"
+    else:
+        data["sales"] = prev.get("sales")
+        data["sources"]["sales"] = "missing-secrets"
+        log("App Store Connect bilgileri eksik; satış verisi atlandı.")
+
+    countries = sorted({"tr", "us"} | {r[2].lower() for r in (data.get("sales") or {}).get("rows", []) if r[2]})[:40]
+    log(f"Puanlar ({len(countries)} ülke) ve yorumlar...")
+    data["ratings"] = fetch_ratings(countries) or prev.get("ratings")
+    data["reviews"] = fetch_reviews(countries[:12]) or prev.get("reviews")
+    data["sources"]["ratings"] = "ok"
+
+    if os.environ.get("GOATCOUNTER_TOKEN"):
+        log("GoatCounter...")
+        data["site"] = fetch_goatcounter(os.environ["GOATCOUNTER_TOKEN"])
+        data["sources"]["site"] = "ok"
+    else:
+        data["site"] = prev.get("site")
+        data["sources"]["site"] = "missing-secrets"
+
+    os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
+    with open(OUT, "w") as f:
+        json.dump(encrypt(data, password), f)
+    log("Tamam: " + os.path.abspath(OUT))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
