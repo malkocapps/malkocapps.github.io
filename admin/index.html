@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yönetim paneli · Malkoç Apps</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="../">malkoç<i>.</i><small>panel</small></a>
+<div class="tr"><span id="updated"></span><button id="logout" class="ghost" hidden>Çıkış</button></div>
+</div></header>
+
+<main class="wrap">
+<section id="login" class="card login">
+<h1>Yönetim paneli</h1>
+<p>Bu sayfa sadece sana açık. Veriler şifreli tutulur; görmek için panel şifreni gir.</p>
+<form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Panel şifresi" required>
+<label class="chk"><input id="rem" type="checkbox"> Bu cihazda hatırla</label>
+<button type="submit">Aç</button></form>
+<p id="lerr" class="err" hidden></p>
+</section>
+
+<div id="app" hidden>
+<div class="filters">
+<div class="seg" id="range"><button data-d="7">7 gün</button><button data-d="30" class="on">30 gün</button><button data-d="90">90 gün</button><button data-d="365">1 yıl</button></div>
+<select id="appf"><option value="">Tüm uygulamalar</option></select>
+</div>
+
+<section><h2>App Store</h2>
+<div id="sales-missing" class="note" hidden>App Store Connect bağlantısı henüz kurulmadı. Anahtar eklenince indirme ve gelir verileri burada görünecek.</div>
+<div class="tiles" id="tiles"></div>
+<div class="grid2">
+<div class="card"><h3>Günlük ilk indirmeler</h3><div id="dl-chart" class="chart"></div><div id="dl-legend" class="legend"></div></div>
+<div class="card"><h3>Ülkeler <small>(ilk indirme)</small></h3><div id="countries" class="bars"></div></div>
+</div>
+<div class="card"><h3>Uygulamalar</h3><div class="tw"><table id="apptable"></table></div></div>
+<div class="grid2">
+<div class="card"><h3>Puanlar <small>(App Store, ülke bazında)</small></h3><div class="tw"><table id="ratings"></table></div></div>
+<div class="card"><h3>Son yorumlar</h3><div id="reviews" class="reviews"></div></div>
+</div>
+</section>
+
+<section><h2>Web sitesi</h2>
+<div id="site-missing" class="note" hidden>GoatCounter bağlantısı henüz kurulmadı. Anahtar eklenince ziyaretçi verileri burada görünecek. Şimdilik <a href="https://malkocapps.goatcounter.com" target="_blank" rel="noopener">GoatCounter panelini</a> kullanabilirsin.</div>
+<div class="tiles" id="stiles"></div>
+<div class="card"><h3>Günlük ziyaret</h3><div id="visits-chart" class="chart"></div></div>
+<div class="grid3">
+<div class="card"><h3>En çok bakılan sayfalar</h3><div id="pages" class="bars"></div></div>
+<div class="card"><h3>Ülkeler</h3><div id="slocs" class="bars"></div></div>
+<div class="card"><h3>Nereden geldiler</h3><div id="refs" class="bars"></div></div>
+</div>
+</section>
+
+<section><h2>Site kontrolü</h2>
+<div class="grid2">
+<div class="card"><h3>Son değişiklikler</h3><ul id="commits" class="list"></ul></div>
+<div class="card"><h3>Hızlı bağlantılar</h3><ul class="list links">
+<li><a href="https://github.com/malkocapps/malkocapps.github.io/actions/workflows/stats.yml" target="_blank" rel="noopener">Verileri şimdi güncelle</a> <small>“Run workflow” düğmesi</small></li>
+<li><a href="https://github.com/malkocapps/malkocapps.github.io/pulls" target="_blank" rel="noopener">Bekleyen site değişiklikleri</a> <span id="prs"></span></li>
+<li><a href="https://appstoreconnect.apple.com/apps" target="_blank" rel="noopener">App Store Connect</a></li>
+<li><a href="https://malkocapps.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a></li>
+<li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
+<li><a href="https://github.com/malkocapps/malkocapps.github.io/settings/pages" target="_blank" rel="noopener">GitHub Pages ayarları</a></li>
+<li><a href="https://buymeacoffee.com/dashboard" target="_blank" rel="noopener">Buy Me a Coffee</a></li>
+</ul></div>
+</div>
+<div class="card"><h3>Sayfa kontrolü</h3><div class="tw"><table id="pcheck"></table></div></div>
+</section>
+</div>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="admin.js"></script>
+</body></html>

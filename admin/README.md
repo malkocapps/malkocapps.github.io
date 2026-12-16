@@ -1,0 +1,15 @@
+# Yönetim paneli
+
+`https://www.malkocapps.com/admin/` adresindeki panel, `admin/data.enc.json` dosyasındaki şifreli verileri tarayıcıda çözer.
+Veriyi her gün `.github/workflows/stats.yml` iş akışı `tools/fetch_stats.py` ile toplar.
+
+GitHub → Settings → Secrets and variables → Actions altında gereken gizli değerler:
+
+| Ad | Ne |
+|---|---|
+| `ADMIN_PASSWORD` | Panel şifresi (en az 10 karakter) |
+| `ASC_ISSUER_ID` | App Store Connect → Entegrasyonlar sayfasındaki Issuer ID |
+| `ASC_KEY_ID` | API anahtarının Key ID'si |
+| `ASC_PRIVATE_KEY` | İndirilen `.p8` dosyasının tüm içeriği |
+| `ASC_VENDOR_NUMBER` | Ödemeler ve Finansal Raporlar sayfasındaki vendor numarası |
+| `GOATCOUNTER_TOKEN` | GoatCounter → kullanıcı menüsü → API, "Read statistics" izinli anahtar |
