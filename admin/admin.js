@@ -102,6 +102,7 @@ function render(){
   if(S&&S.rows){stacked($('#dl-chart'),days,series);
     $('#dl-legend').innerHTML=series.length>1?series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+esc(s.name)+'</span>'}).join(''):'';}
   else{$('#dl-chart').innerHTML='<p class="empty">Veri bekleniyor.</p>';$('#dl-legend').innerHTML=''}
+  $('#ccount').textContent=Object.keys(byCountry).length?'· toplam '+Object.keys(byCountry).length+' ülke':'';
   bars($('#countries'),Object.keys(byCountry).map(function(c){return [country(c),byCountry[c]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,15));
   // uygulama tablosu
   var th='<tr><th>Uygulama</th><th class="n">İlk indirme</th><th class="n">Yeniden</th><th class="n">Güncelleme</th><th class="n">Satın alma</th><th class="n">Gelir</th><th class="n">Puan (TR)</th><th class="n">Puan (ABD)</th><th></th></tr>';
@@ -125,7 +126,7 @@ function renderSite(){
   if(!s){$('#stiles').innerHTML='';$('#visits-chart').innerHTML='<p class="empty">Veri bekleniyor.</p>';['#pages','#slocs','#refs'].forEach(function(id){$(id).innerHTML=''});return}
   var daily=(s.daily||[]),n=Math.min(state.days,daily.length),cur=daily.slice(-n),prev=daily.slice(-2*n,-n);
   var sum=function(a){return a.reduce(function(t,x){return t+x[1]},0)};
-  $('#stiles').innerHTML=tile('Ziyaretçi ('+n+' gün)',nf.format(sum(cur)),prev.length===n?delta(sum(cur),sum(prev)):'')+tile('Ziyaretçi (90 gün)',nf.format(s.total||0))+tile('Günlük ortalama',nf.format(Math.round(sum(cur)/(n||1))));
+  $('#stiles').innerHTML=tile('Ziyaretçi ('+n+' gün)',nf.format(sum(cur)),prev.length===n?delta(sum(cur),sum(prev)):'')+(n<daily.length?tile('Ziyaretçi ('+daily.length+' gün)',nf.format(sum(daily))):'')+tile('Günlük ortalama',nf.format(Math.round(sum(cur)/(n||1))));
   stacked($('#visits-chart'),cur.map(function(x){return x[0]}),[{name:'Ziyaretçi',color:'var(--navy)',values:cur.map(function(x){return x[1]})}]);
   var note=state.days<90?'':'';
   bars($('#pages'),(s.pages||[]).map(function(x){return [x[0]||x[1],x[2]]}).slice(0,10));
