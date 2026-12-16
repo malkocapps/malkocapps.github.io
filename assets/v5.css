@@ -352,3 +352,14 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 /* 404 */
 .nf .nfl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .cta.ghost{background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+
+/* canlı ülke verisi (assets/public-stats.json) */
+.stats{grid-template-columns:repeat(5,1fr)}
+.st b.or{color:var(--or)}
+.world p b[data-pub]{color:var(--ink);font-weight:800}
+.dc{fill:var(--or);stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:dcin .6s ease-out both;animation-delay:var(--d)}
+@keyframes dcin{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.live{text-align:center;margin-top:12px;color:var(--mut);font-size:13px;font-weight:600}
+.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00b894;margin-right:8px;vertical-align:1px}
+@media(max-width:980px){.st{padding:24px 12px}.st b{font-size:44px}}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.st:last-child{grid-column:1/-1}}

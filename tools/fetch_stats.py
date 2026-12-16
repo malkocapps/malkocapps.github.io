@@ -27,6 +27,10 @@ APPS = {  # Apple ID -> (anahtar, ad)
     "6834295057": ("kadroya", "Kadroya"),
 }
 OUT = os.environ.get("ADMIN_DATA_PATH", os.path.join(os.path.dirname(__file__), "..", "admin", "data.enc.json"))
+# Herkese açık sitenin haritası için ŞİFRESİZ küçük dosya: sadece ülke kodları,
+# kıta sayısı ve harita noktaları. İndirme adedi / kazanç ASLA buraya yazılmaz.
+PUBLIC_OUT = os.environ.get("PUBLIC_DATA_PATH", os.path.join(os.path.dirname(__file__), "..", "assets", "public-stats.json"))
+GEO = os.path.join(os.path.dirname(__file__), "geo.json")
 GC_SITE = "https://malkocapps.goatcounter.com"
 PBKDF2_ITER = 310_000
 BACKFILL_DAYS = 365      # Apple günlük raporları ~1 yıl saklar
@@ -257,6 +261,28 @@ def fetch_goatcounter(token: str, days=90):
     return out
 
 
+# ---------------------------------------------------------------- herkese açık özet
+def public_summary(sales, days=365):
+    """Son `days` günde en az bir ilk indirme olan ülkeler. Sayı/kazanç içermez."""
+    rows = (sales or {}).get("rows") or []
+    if not rows:
+        return None
+    last = max(r[0] for r in rows)
+    since = (dt.date.fromisoformat(last) - dt.timedelta(days=days - 1)).isoformat()
+    ccs = sorted({r[2].upper() for r in rows if r[0] >= since and r[3] == "download" and r[4] > 0 and r[2]})
+    geo = json.load(open(GEO))["c"]
+    pts, conts = [], set()
+    for cc in ccs:
+        g = geo.get(cc)
+        if not g:
+            continue
+        lat, lon, ct = g
+        conts.add(ct)
+        # Ana sayfadaki haritanın izdüşümü (viewBox 1440x600)
+        pts.append([cc, round((lon + 180) * 4), round(350.5 - lat * 4.1667)])
+    return {"updated": last, "days": days, "countries": len(ccs), "continents": len(conts), "points": pts}
+
+
 # ---------------------------------------------------------------- ana akış
 def main():
     password = os.environ.get("ADMIN_PASSWORD", "")
@@ -300,6 +326,12 @@ def main():
     with open(OUT, "w") as f:
         json.dump(encrypt(data, password), f)
     log("Tamam: " + os.path.abspath(OUT))
+
+    pub = public_summary(data.get("sales"))
+    if pub:
+        with open(PUBLIC_OUT, "w") as f:
+            json.dump(pub, f, separators=(",", ":"))
+        log(f"Herkese açık özet: {pub['countries']} ülke, {pub['continents']} kıta -> {os.path.abspath(PUBLIC_OUT)}")
     return 0
 
 
