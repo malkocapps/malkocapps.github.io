@@ -15,8 +15,22 @@
     // counters
     var io=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
       var el=e.target,n=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
-      (function step(t){var p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v+(p===1?suf:'');if(p<1)requestAnimationFrame(step)})(t0);});},{threshold:.6});
+      (function step(t){var p=Math.min(1,(t-t0)/1400),v=Math.round(+el.dataset.count*(1-Math.pow(1-p,3)));el.textContent=v+(p===1?suf:'');if(p<1)requestAnimationFrame(step);else el.classList.add('done')})(t0);});},{threshold:.6});
     if(io)document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
+    // canlı ülke verisi: sadece ülke/kıta (adet ve kazanç yok)
+    var mapSvg=document.querySelector('.world .map svg');
+    if(mapSvg&&window.fetch)fetch('/assets/public-stats.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.countries)return;
+      document.querySelectorAll('[data-pub]').forEach(function(el){var k=el.dataset.pub,v=d[k];if(v==null)return;
+        if(k==='updated'){var f=function(l){try{return new Date(v+'T12:00:00Z').toLocaleDateString(l,{day:'numeric',month:'long',year:'numeric'})}catch(e){return v}};el.innerHTML='<span lang="en">'+f('en-GB')+'</span><span lang="tr">'+f('tr-TR')+'</span>';return}
+        if(el.dataset.count){el.dataset.count=v;if(!IO||el.classList.contains('done'))el.textContent=v+(el.dataset.suffix||'')}else el.textContent=v});
+      var live=document.querySelector('.world .live');live&&(live.hidden=false);
+      var NS='http://www.w3.org/2000/svg',first=mapSvg.querySelector('.mk'),marked={TR:1,US:1,BR:1,DE:1,JP:1};
+      (d.points||[]).forEach(function(p,i){if(marked[p[0]])return;
+        var c=document.createElementNS(NS,'circle');c.setAttribute('class','dc');c.setAttribute('cx',p[1]);c.setAttribute('cy',p[2]);c.setAttribute('r',8);c.style.setProperty('--d',(i*0.06).toFixed(2)+'s');
+        var tt=document.createElementNS(NS,'title');try{tt.textContent=new Intl.DisplayNames([document.documentElement.lang],{type:'region'}).of(p[0])}catch(e){tt.textContent=p[0]}c.appendChild(tt);
+        mapSvg.insertBefore(c,first)});
+    }).catch(function(){});
     // reveal
     var rv=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.1});
     document.querySelectorAll('.reveal').forEach(function(el){rv?rv.observe(el):el.classList.add('in')});
