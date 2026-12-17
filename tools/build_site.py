@@ -72,7 +72,7 @@ def lazy(html, lang):
 
     def fix(mo):
         tag = mo.group(0)
-        tag = re.sub(r' loading="lazy"', "", tag)
+        tag = re.sub(r' loading=(?:"lazy"|lazy)', "", tag)
         in_hero = h0 <= mo.start() < h1
         if in_hero and not re.search(r'\blang="?%s\b' % other, tag):
             return tag

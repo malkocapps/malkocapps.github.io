@@ -347,3 +347,14 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00b894;margin-right:8px;vertical-align:1px}
 @media(max-width:980px){.st{padding:24px 12px}.st b{font-size:44px}}
 @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.st:last-child{grid-column:1/-1}}
+/* App Store puanları ve yorumları (public-stats.json'dan) */
+.rt:not([hidden]){display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:13px;font-weight:800;color:var(--ink)}
+.rt i,.rt-chip i{font-style:normal;color:#f5a623}
+.chips.on-dark>.rt-chip:not([hidden]){display:inline-flex;align-items:center;gap:5px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:44px}
+.rv{margin:0;border:1px solid var(--line);border-radius:24px;padding:28px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.rv .stars{color:#f5a623;letter-spacing:2px;font-size:15px}
+.rv b{color:var(--ink);font-size:17px;line-height:1.35}
+.rv blockquote{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.rv figcaption{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.rv figcaption img{width:28px;height:28px;border-radius:8px}
