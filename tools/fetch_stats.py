@@ -192,7 +192,8 @@ def fetch_ratings(countries):
             aid = str(r.get("trackId"))
             if aid in APPS:
                 out.setdefault(aid, {})[cc] = {"avg": r.get("averageUserRating"), "count": r.get("userRatingCount"),
-                                                 "version": r.get("version"), "released": r.get("currentVersionReleaseDate")}
+                                                 "version": r.get("version"), "released": r.get("currentVersionReleaseDate"),
+                                                 "notes": (r.get("releaseNotes") or "")[:1500]}
         time.sleep(0.5)
     return out
 
@@ -254,7 +255,19 @@ def public_reviews(ratings, reviews):
                 continue
             per[lang] += 1
             picked[lang].append({"app": APPS[aid][0], "r": it["rating"], "t": (it.get("title") or "")[:80], "x": text, "cc": cc})
-    return {"ratings": stars, "reviews": picked}
+    # Yenilikler: App Store'daki son sürüm notları (ABD mağazası = İngilizce, TR mağazası = Türkçe)
+    news = {}
+    for aid, by_cc in (ratings or {}).items():
+        if aid not in APPS:
+            continue
+        us, tr = by_cc.get("us") or {}, by_cc.get("tr") or {}
+        base = tr if tr.get("version") else us
+        if not base.get("version"):
+            continue
+        news[APPS[aid][0]] = {"v": base.get("version"), "d": (base.get("released") or "")[:10],
+                              "en": (us.get("notes") or "").strip() if us.get("version") == base.get("version") else "",
+                              "tr": (tr.get("notes") or "").strip()}
+    return {"ratings": stars, "reviews": picked, "whatsnew": news}
 
 
 # ---------------------------------------------------------------- GoatCounter

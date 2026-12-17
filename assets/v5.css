@@ -361,3 +361,13 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .doc article ul,.doc article ol{margin:6px 0 16px 1.2em;line-height:1.6}
 .doc article li{margin-bottom:6px}
 .doc .wrap>article:only-child{grid-column:1/-1;width:100%;margin:0 auto}
+/* SSS ve Yenilikler (uygulama sayfaları) */
+.faqsec .faq,.faqsec .wn{max-width:820px;margin-left:auto;margin-right:auto}
+.faqsec .faq{margin-top:40px}
+.wn:not([hidden]){display:block;margin-top:40px;border:1px solid var(--line);border-radius:24px;padding:24px 28px;background:#fff}
+.wnh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:8px}
+.wnh b{color:var(--ink);font-size:17px}
+.wnh span{font-size:13px;font-weight:700;color:var(--mut)}
+.wn p{white-space:pre-line;line-height:1.6}
+.faqmore{text-align:center;margin-top:22px}
+.faqmore a{color:var(--navy);font-weight:700}

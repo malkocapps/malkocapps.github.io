@@ -42,6 +42,14 @@
         c.appendChild(im);c.appendChild(document.createTextNode(a[L==='tr'?1:0]+' · '+flag+' App Store'));
         f.appendChild(st);if(r.t)f.appendChild(b);f.appendChild(q);f.appendChild(c);box.appendChild(f)});
       sec.hidden=false});
+    // Yenilikler: App Store'daki son sürüm notu
+    document.querySelectorAll('[data-wn]').forEach(function(el){var w=(d.whatsnew||{})[el.dataset.wn];if(!w)return;
+      var txt=(w[L]||'').trim();if(!txt)return;if(txt.length>600)txt=txt.slice(0,600).replace(/\s+\S*$/,'')+'…';
+      var dt='';try{dt=new Date(w.d+'T12:00:00Z').toLocaleDateString(L==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
+      var h=document.createElement('div');h.className='wnh';
+      var t=document.createElement('b');t.textContent=L==='tr'?'Yenilikler':"What's new";h.appendChild(t);
+      var m=document.createElement('span');m.textContent=(L==='tr'?'Sürüm ':'Version ')+w.v+(dt?' · '+dt:'');h.appendChild(m);
+      var p=document.createElement('p');p.textContent=txt;el.appendChild(h);el.appendChild(p);el.hidden=false});
   }
   document.addEventListener('DOMContentLoaded',function(){
     set(document.documentElement.getAttribute('data-lang'));
