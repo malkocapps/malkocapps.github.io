@@ -192,7 +192,8 @@ def fetch_ratings(countries):
             aid = str(r.get("trackId"))
             if aid in APPS:
                 out.setdefault(aid, {})[cc] = {"avg": r.get("averageUserRating"), "count": r.get("userRatingCount"),
-                                                 "version": r.get("version"), "released": r.get("currentVersionReleaseDate")}
+                                                 "version": r.get("version"), "released": r.get("currentVersionReleaseDate"),
+                                                 "notes": (r.get("releaseNotes") or "")[:1500]}
         time.sleep(0.5)
     return out
 
@@ -221,6 +222,52 @@ def fetch_reviews(countries, per_app=20):
         items.sort(key=lambda x: x["date"], reverse=True)
         out[aid] = items[:per_app]
     return out
+
+
+# Herkese açık sitede gösterilecek puan/yorum seçimi (kullanıcı kararı, 17 Ara 2026):
+# sadece ortalaması 4+ olan uygulamada yıldız, seçili 4-5 yıldızlı yorumlar.
+# Değerlendirme ADEDİ ve yorum yazarının adı yazılmaz.
+EN_CC = {"us", "gb", "ca", "au", "nz", "ie"}
+MIN_RATINGS = 3          # tek bir oyla "5,0" iddia etmemek için alt sınır
+
+
+def public_reviews(ratings, reviews):
+    stars = {}
+    for aid, by_cc in (ratings or {}).items():
+        tot = sum((v.get("count") or 0) for v in by_cc.values())
+        if aid not in APPS or tot < MIN_RATINGS:
+            continue
+        avg = sum((v.get("avg") or 0) * (v.get("count") or 0) for v in by_cc.values()) / tot
+        if avg >= 4.0:
+            stars[APPS[aid][0]] = round(avg, 1)
+    picked = {"en": [], "tr": []}
+    for aid, items in (reviews or {}).items():
+        if aid not in APPS:
+            continue
+        per = {"en": 0, "tr": 0}
+        for it in sorted(items, key=lambda x: (x.get("rating", 0), x.get("date", "")), reverse=True):
+            cc = (it.get("cc") or "").lower()
+            lang = "tr" if cc == "tr" else "en" if cc in EN_CC else None
+            text = " ".join((it.get("text") or "").split())
+            if not lang or it.get("rating", 0) < 4 or not (15 <= len(text) <= 350) or per[lang] >= 3:
+                continue
+            if lang == "en" and sum(ord(ch) > 127 for ch in text) > len(text) * 0.1:
+                continue
+            per[lang] += 1
+            picked[lang].append({"app": APPS[aid][0], "r": it["rating"], "t": (it.get("title") or "")[:80], "x": text, "cc": cc})
+    # Yenilikler: App Store'daki son sürüm notları (ABD mağazası = İngilizce, TR mağazası = Türkçe)
+    news = {}
+    for aid, by_cc in (ratings or {}).items():
+        if aid not in APPS:
+            continue
+        us, tr = by_cc.get("us") or {}, by_cc.get("tr") or {}
+        base = tr if tr.get("version") else us
+        if not base.get("version"):
+            continue
+        news[APPS[aid][0]] = {"v": base.get("version"), "d": (base.get("released") or "")[:10],
+                              "en": (us.get("notes") or "").strip() if us.get("version") == base.get("version") else "",
+                              "tr": (tr.get("notes") or "").strip()}
+    return {"ratings": stars, "reviews": picked, "whatsnew": news}
 
 
 # ---------------------------------------------------------------- GoatCounter
@@ -329,9 +376,10 @@ def main():
 
     pub = public_summary(data.get("sales"))
     if pub:
+        pub.update(public_reviews(data.get("ratings"), data.get("reviews")))
         with open(PUBLIC_OUT, "w") as f:
             json.dump(pub, f, separators=(",", ":"))
-        log(f"Herkese açık özet: {pub['countries']} ülke, {pub['continents']} kıta -> {os.path.abspath(PUBLIC_OUT)}")
+        log(f"Herkese açık özet: {pub['countries']} ülke, {pub['continents']} kıta, {len(pub['ratings'])} puan, {len(pub['reviews']['en'])}+{len(pub['reviews']['tr'])} yorum -> {os.path.abspath(PUBLIC_OUT)}")
     return 0
 
 

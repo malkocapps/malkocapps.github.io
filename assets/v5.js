@@ -1,6 +1,14 @@
 (function(){
-  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  var lang=saved||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
+  var H=document.documentElement,saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  var fixed=H.getAttribute('data-fixed'),alt=H.getAttribute('data-alt');
+  var lang=fixed||saved||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
+  // Her dilin kendi adresi var (/ ve /tr/). Türkçe isteyen ziyaretçi İngilizce adrese gelirse /tr/ sürümüne gider.
+  if(alt&&!fixed&&lang==='tr'){location.replace(alt+location.search+location.hash);return}
+  if(alt)lang=H.getAttribute('data-lang');
+  function pick(l){
+    if(alt&&l!==H.getAttribute('data-lang')){try{localStorage.setItem('lang',l)}catch(e){}location.href=alt+location.hash;return}
+    set(l);
+  }
   function set(l){
     document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
     try{localStorage.setItem('lang',l)}catch(e){}
@@ -8,9 +16,44 @@
     var t=document.querySelector('meta[name="title-'+l+'"]');if(t)document.title=t.content;
   }
   set(lang);
+
+  // App Store puanı (ortalama 4+) ve seçili yorumlar. Adet gösterilmez.
+  var APPN={'fluent-speak':['Fluent Speak AI','Akıcı Konuş AI','ak'],heybe:['Heybe','Heybe','hb'],'goz-kulak':['Göz Kulak','Göz Kulak','gk'],minises:['MiniSes','MiniSes','ms'],kadroya:['Kadroya','Kadroya','kd']};
+  function showReviews(d){
+    var L=document.documentElement.getAttribute('data-lang')==='tr'?'tr':'en',R=d.ratings||{};
+    document.querySelectorAll('[data-rt]').forEach(function(el){var v=R[el.dataset.rt];if(!v)return;
+      var n=v.toFixed(1);if(L==='tr')n=n.replace('.',',');
+      el.innerHTML='<i>★</i> '+n+(el.classList.contains('rt-chip')?' · App Store':'');el.hidden=false});
+    var all=(d.reviews||{})[L]||[];
+    document.querySelectorAll('[data-revs]').forEach(function(sec){
+      var k=sec.dataset.revs,list;
+      if(k==='all'){var by={},o=[];all.forEach(function(r){(by[r.app]=by[r.app]||[]).push(r)});
+        for(var round=0;round<3&&o.length<6;round++)Object.keys(by).forEach(function(a){if(by[a][round]&&o.length<6)o.push(by[a][round])});list=o}
+      else list=all.filter(function(r){return r.app===k}).slice(0,3);
+      if(!list.length)return;
+      var box=sec.querySelector('.revs');
+      list.forEach(function(r){var a=APPN[r.app];if(!a)return;
+        var f=document.createElement('figure');f.className='rv';
+        var st=document.createElement('div');st.className='stars';st.setAttribute('aria-label',r.r+'/5');st.textContent='★★★★★'.slice(0,r.r);
+        var b=document.createElement('b');b.textContent=r.t;
+        var q=document.createElement('blockquote');q.textContent=r.x;
+        var c=document.createElement('figcaption');var im=document.createElement('img');im.src='/assets/store/'+a[2]+'_icon.webp';im.alt='';im.loading='lazy';
+        var flag=(r.cc||'').toUpperCase().replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0))});
+        c.appendChild(im);c.appendChild(document.createTextNode(a[L==='tr'?1:0]+' · '+flag+' App Store'));
+        f.appendChild(st);if(r.t)f.appendChild(b);f.appendChild(q);f.appendChild(c);box.appendChild(f)});
+      sec.hidden=false});
+    // Yenilikler: App Store'daki son sürüm notu
+    document.querySelectorAll('[data-wn]').forEach(function(el){var w=(d.whatsnew||{})[el.dataset.wn];if(!w)return;
+      var txt=(w[L]||'').trim();if(!txt)return;if(txt.length>600)txt=txt.slice(0,600).replace(/\s+\S*$/,'')+'…';
+      var dt='';try{dt=new Date(w.d+'T12:00:00Z').toLocaleDateString(L==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
+      var h=document.createElement('div');h.className='wnh';
+      var t=document.createElement('b');t.textContent=L==='tr'?'Yenilikler':"What's new";h.appendChild(t);
+      var m=document.createElement('span');m.textContent=(L==='tr'?'Sürüm ':'Version ')+w.v+(dt?' · '+dt:'');h.appendChild(m);
+      var p=document.createElement('p');p.textContent=txt;el.appendChild(h);el.appendChild(p);el.hidden=false});
+  }
   document.addEventListener('DOMContentLoaded',function(){
     set(document.documentElement.getAttribute('data-lang'));
-    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.l)})});
     var IO='IntersectionObserver' in window;
     // counters
     var io=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
@@ -19,8 +62,10 @@
     if(io)document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
     // canlı ülke verisi: sadece ülke/kıta (adet ve kazanç yok)
     var mapSvg=document.querySelector('.world .map svg');
-    if(mapSvg&&window.fetch)fetch('/assets/public-stats.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-      if(!d||!d.countries)return;
+    var needPub=mapSvg||document.querySelector('[data-rt],[data-revs]');
+    if(needPub&&window.fetch)fetch('/assets/public-stats.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d)return;showReviews(d);
+      if(!d.countries||!mapSvg)return;
       document.querySelectorAll('[data-pub]').forEach(function(el){var k=el.dataset.pub,v=d[k];if(v==null)return;
         if(k==='updated'){var f=function(l){try{return new Date(v+'T12:00:00Z').toLocaleDateString(l,{day:'numeric',month:'long',year:'numeric'})}catch(e){return v}};el.innerHTML='<span lang="en">'+f('en-GB')+'</span><span lang="tr">'+f('tr-TR')+'</span>';return}
         if(el.dataset.count){el.dataset.count=v;if(!IO||el.classList.contains('done'))el.textContent=v+(el.dataset.suffix||'')}else el.textContent=v});
