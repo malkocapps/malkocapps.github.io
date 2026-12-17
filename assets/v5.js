@@ -1,6 +1,14 @@
 (function(){
-  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  var lang=saved||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
+  var H=document.documentElement,saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  var fixed=H.getAttribute('data-fixed'),alt=H.getAttribute('data-alt');
+  var lang=fixed||saved||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
+  // Her dilin kendi adresi var (/ ve /tr/). Türkçe isteyen ziyaretçi İngilizce adrese gelirse /tr/ sürümüne gider.
+  if(alt&&!fixed&&lang==='tr'){location.replace(alt+location.search+location.hash);return}
+  if(alt)lang=H.getAttribute('data-lang');
+  function pick(l){
+    if(alt&&l!==H.getAttribute('data-lang')){try{localStorage.setItem('lang',l)}catch(e){}location.href=alt+location.hash;return}
+    set(l);
+  }
   function set(l){
     document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
     try{localStorage.setItem('lang',l)}catch(e){}
@@ -10,7 +18,7 @@
   set(lang);
   document.addEventListener('DOMContentLoaded',function(){
     set(document.documentElement.getAttribute('data-lang'));
-    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.l)})});
     var IO='IntersectionObserver' in window;
     // counters
     var io=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
