@@ -371,3 +371,8 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .wn p{white-space:pre-line;line-height:1.6}
 .faqmore{text-align:center;margin-top:22px}
 .faqmore a{color:var(--navy);font-weight:700}
+/* Hakkımızda */
+.abt{max-width:760px;margin:40px auto 0;font-size:18px;line-height:1.7}
+.abt p{margin-bottom:16px}
+.abt .lead{font-size:21px;color:var(--ink);font-weight:600;line-height:1.5}
+.abt .sig{margin-top:24px;font-weight:800;color:var(--navy);font-size:16px}
