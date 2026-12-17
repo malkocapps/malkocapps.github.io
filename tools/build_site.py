@@ -29,6 +29,8 @@ PAGES = {
     "goz-kulak/index.html": ("/goz-kulak/", "Ayrı yaşayan aileler için gönül rahatlığı. Anne babanızın ilacını aldığını bilin, gerektiğinde onlara hızla yardım ulaştırın."),
     "minises/index.html": ("/minises/", "Çocukların kelimeleri söyleyerek oynadığı sesli oyunlar: pasif ekran süresi yerine konuşma ve dikkat pratiği."),
     "kadroya/index.html": ("/kadroya/", "KPSS'ye odaklı pratik ve iPhone'unda gizlice çalışan bir AI hoca ile hazırlan."),
+    "goz-kulak/legal.html": ("/goz-kulak/legal.html", "Göz Kulak gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları, tıbbi uyarı ve destek."),
+    "kadroya/legal.html": ("/kadroya/legal.html", "Kadroya gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları ve abonelik koşulları."),
     "privacy.html": ("/privacy.html", "Malkoç Apps uygulamalarının verilerinizi nasıl işlediği."),
     "support.html": ("/support.html", "Malkoç Apps uygulamaları için yardım ve iletişim."),
     "terms.html": ("/terms.html", "Malkoç Apps web sitesi ve iOS uygulamaları için kullanım koşulları."),

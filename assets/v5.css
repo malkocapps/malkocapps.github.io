@@ -358,3 +358,6 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .rv blockquote{margin:0;line-height:1.6;overflow-wrap:anywhere}
 .rv figcaption{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
 .rv figcaption img{width:28px;height:28px;border-radius:8px}
+.doc article ul,.doc article ol{margin:6px 0 16px 1.2em;line-height:1.6}
+.doc article li{margin-bottom:6px}
+.doc .wrap>article:only-child{grid-column:1/-1;width:100%;margin:0 auto}
