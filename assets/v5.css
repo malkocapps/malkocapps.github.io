@@ -376,3 +376,20 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .abt p{margin-bottom:16px}
 .abt .lead{font-size:21px;color:var(--ink);font-weight:600;line-height:1.5}
 .abt .sig{margin-top:24px;font-weight:800;color:var(--navy);font-size:16px}
+/* Basın kiti */
+.pk-facts{display:grid;grid-template-columns:200px 1fr;gap:10px 24px;margin:10px 0 8px}
+.pk-facts dt{font-weight:800;color:var(--ink)}
+.pk-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0 18px}
+.pk-logo{margin:0;border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;background:#fff}
+.pk-logo.dark{background:var(--navy)}
+.pk-logo img{max-width:100%;height:auto;max-height:90px}
+.pk-logo figcaption{margin-top:10px;font-size:14px}
+.pk-logo.dark figcaption a{color:#fff}
+.pk-apps{display:grid;gap:14px;margin-top:10px}
+.pk-app{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:20px;padding:20px}
+.pk-app .ic{width:56px;height:56px;border-radius:14px;flex:none}
+.pk-app h3{margin:0 0 4px}
+.pk-app p{margin:0 0 6px}
+.pk-links{font-size:14px}
+.pk-links span a{margin-left:6px}
+@media(max-width:560px){.pk-facts{grid-template-columns:1fr;gap:2px}.pk-facts dd{margin-bottom:10px}}
