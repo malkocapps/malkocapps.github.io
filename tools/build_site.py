@@ -33,6 +33,7 @@ PAGES = {
     "kadroya/legal.html": ("/kadroya/legal.html", "Kadroya gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları ve abonelik koşulları."),
     "privacy.html": ("/privacy.html", "Malkoç Apps uygulamalarının verilerinizi nasıl işlediği."),
     "support.html": ("/support.html", "Malkoç Apps uygulamaları için yardım ve iletişim."),
+    "press.html": ("/press.html", "Malkoç Apps basın kiti: künye, logolar, uygulama simgeleri ve ekran görüntüleri."),
     "terms.html": ("/terms.html", "Malkoç Apps web sitesi ve iOS uygulamaları için kullanım koşulları."),
 }
 # Yazı tipi bağlantısı olan ama Türkçe kopyası olmayan sayfalar
