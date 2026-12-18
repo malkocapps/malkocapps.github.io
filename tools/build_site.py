@@ -30,6 +30,7 @@ PAGES = {
     "minises/index.html": ("/minises/", "Çocukların kelimeleri söyleyerek oynadığı sesli oyunlar: pasif ekran süresi yerine konuşma ve dikkat pratiği."),
     "kadroya/index.html": ("/kadroya/", "KPSS'ye odaklı pratik ve iPhone'unda gizlice çalışan bir AI hoca ile hazırlan."),
     "goz-kulak/legal.html": ("/goz-kulak/legal.html", "Göz Kulak gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları, tıbbi uyarı ve destek."),
+    "minises/legal.html": ("/minises/legal.html", "MiniSes gizlilik politikası, tıbbi uyarı ve destek."),
     "kadroya/legal.html": ("/kadroya/legal.html", "Kadroya gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları ve abonelik koşulları."),
     "privacy.html": ("/privacy.html", "Malkoç Apps uygulamalarının verilerinizi nasıl işlediği."),
     "support.html": ("/support.html", "Malkoç Apps uygulamaları için yardım ve iletişim."),
@@ -102,6 +103,31 @@ def meta(html, name, value, attr="name"):
     )
 
 
+def og_image(html, src, lang):
+    """Uygulama klasöründeki sayfalar kendi paylaşım görselini kullanır (assets/og/<uygulama>-<dil>.jpg)."""
+    key = src.split("/")[0] if "/" in src else None
+    if not key or not os.path.exists(os.path.join(ROOT, "assets", "og", "%s-%s.jpg" % (key, lang))):
+        return html
+    return meta(html, "og:image", "%s/assets/og/%s-%s.jpg" % (SITE, key, lang), "property")
+
+
+def faq_jsonld(html, lang):
+    """SSS bölümünü Google'ın anladığı FAQPage verisi olarak <head>'e ekler (sayfanın dilinde)."""
+    import html as H
+    import json
+    html = re.sub(r'<script type="application/ld\+json" data-faq>.*?</script>', "", html, flags=re.S)
+    m = re.search(r'<div class="faq reveal">(.*?)</div>', html, re.S)
+    if not m:
+        return html
+    pick = lambda frag: H.unescape(re.sub(r"<[^>]+>", "", re.search(r'<span lang="%s">(.*?)</span>(?=<span lang|$)' % lang, frag, re.S).group(1))).strip()
+    qa = []
+    for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", m.group(1), re.S):
+        qa.append({"@type": "Question", "name": pick(q), "acceptedAnswer": {"@type": "Answer", "text": pick(a)}})
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": qa}
+    tag = '<script type="application/ld+json" data-faq>%s</script>' % json.dumps(data, ensure_ascii=False)
+    return html.replace("</head>", tag + "\n</head>", 1)
+
+
 def to_tr(html, path, desc):
     title_tr = re.search(r'<meta name="title-tr" content="([^"]*)"', html).group(1)
     html = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % title_tr, html, count=1)
@@ -128,9 +154,11 @@ def main():
         html = fonts(html, up(depth))
         html = hreflang(html, path)
         en = set_html_tag(lazy(html, "en"), "en", "/tr" + path)
+        en = faq_jsonld(og_image(en, src, "en"), "en")
         open(fp, "w", encoding="utf-8").write(en)
 
         tr = to_tr(set_html_tag(lazy(html, "tr"), "tr", path), path, desc)
+        tr = faq_jsonld(og_image(tr, src, "tr"), "tr")
         out = os.path.join(trdir, src)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(tr)
