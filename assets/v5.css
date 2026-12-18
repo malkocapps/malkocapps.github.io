@@ -394,7 +394,5 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 .pk-links span a{margin-left:6px}
 @media(max-width:560px){.pk-facts{grid-template-columns:1fr;gap:2px}.pk-facts dd{margin-bottom:10px}}
 
-/* Erişilebilirlik: kaydırıcı noktalarına dokunma alanı (görünüm aynı) */
-.dots{gap:12px;margin:-6px 0}
-.dots button{box-sizing:content-box;padding:6px 0;background-clip:content-box}
-.dots button.on i{inset:6px 0}
+/* Erişilebilirlik: kaydırıcı noktaları arasında 24px dokunma aralığı */
+.dots{gap:12px}
