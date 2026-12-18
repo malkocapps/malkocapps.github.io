@@ -1,0 +1,31 @@
+name: Kırık bağlantı kontrolü
+
+# Her ayın 1'inde sitedeki tüm bağlantıları (iç ve dış) kontrol eder.
+# Kırık bağlantı bulunursa iş "başarısız" olur ve GitHub depo sahibine e-posta gönderir.
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # her ayın 1'i, 09:00 (İstanbul)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bağlantıları kontrol et
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}
+            --accept 200..=299,403,429
+            --exclude "instagram\.com"
+            --exclude "malkocapps\.goatcounter\.com"
+            --exclude "fonts\.gstatic\.com"
+            --exclude-path admin
+            --max-retries 3
+            "./**/*.html"
