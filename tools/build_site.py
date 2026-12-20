@@ -35,6 +35,13 @@ PAGES = {
     "privacy.html": ("/privacy.html", "Malkoç Apps uygulamalarının verilerinizi nasıl işlediği."),
     "support.html": ("/support.html", "Malkoç Apps uygulamaları için yardım ve iletişim."),
     "press.html": ("/press.html", "Malkoç Apps basın kiti: künye, logolar, uygulama simgeleri ve ekran görüntüleri."),
+    "guides/index.html": ("/guides/", "Malkoç Apps rehberleri: iPhone'da RAR açma, şifreli arşiv, KPSS çalışma planı ve daha fazlası için kısa, pratik anlatımlar."),
+    "guides/open-rar-7z-files-iphone.html": ("/guides/open-rar-7z-files-iphone.html", "iPhone'un Dosyalar uygulaması ZIP'i açar ama RAR ve 7z'yi açamaz. Bu dosyaları doğrudan iPhone'unda nasıl açacağını adım adım anlatıyoruz."),
+    "guides/password-protect-files-iphone.html": ("/guides/password-protect-files-iphone.html", "Dosyalar uygulaması dosyaları sıkıştırabilir ama şifre ekleyemez. Paylaşmadan önce iPhone'da dosyaları şifreyle nasıl kilitleyeceğini anlatıyoruz."),
+    "guides/phone-calls-when-you-stutter.html": ("/guides/phone-calls-when-you-stutter.html", "Kekemelikte telefon görüşmelerini daha az stresli hale getirmenin pratik yolları: hazırlık, nefes, tempo ve prova."),
+    "guides/track-parents-medication-from-afar.html": ("/guides/track-parents-medication-from-afar.html", "Ayrı yaşadığın yaşlı anne babanın ilaçlarını zamanında almasını, onların onayıyla takip etmenin basit yolları."),
+    "guides/screen-time-into-speaking-practice.html": ("/guides/screen-time-into-speaking-practice.html", "Çocuğun ekran süresini daha aktif hale getirmek isteyen ebeveynler için kısa, oyunlu konuşma ve dikkat fikirleri."),
+    "guides/kpss-study-plan-iphone.html": ("/guides/kpss-study-plan-iphone.html", "iPhone'unda kısa pratik oturumlarıyla KPSS'ye hazırlanmak için basit ve gerçekçi bir günlük rutin."),
     "terms.html": ("/terms.html", "Malkoç Apps web sitesi ve iOS uygulamaları için kullanım koşulları."),
 }
 # Yazı tipi bağlantısı olan ama Türkçe kopyası olmayan sayfalar

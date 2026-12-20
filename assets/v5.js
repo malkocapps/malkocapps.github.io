@@ -77,7 +77,9 @@
         mapSvg.insertBefore(c,first)});
     }).catch(function(){});
     // reveal
-    var rv=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.1});
+    // aynı anda ekrana giren öğeler (kartlar, sayılar) art arda belirir; gecikme bitince silinir ki üzerine gelme efekti gecikmesin
+    var rv=IO&&new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;rv.unobserve(el);
+      var d=Math.min(k++,5)*90;if(d){el.style.transitionDelay=d+'ms';setTimeout(function(){el.style.transitionDelay=''},d+900)}el.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
     document.querySelectorAll('.reveal').forEach(function(el){rv?rv.observe(el):el.classList.add('in')});
     // nav
     var nv=document.querySelector('.nav');addEventListener('scroll',function(){nv&&nv.classList.toggle('sc',scrollY>8)},{passive:true});
