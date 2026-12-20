@@ -115,7 +115,7 @@ def faq_jsonld(html, lang):
     """SSS bölümünü Google'ın anladığı FAQPage verisi olarak <head>'e ekler (sayfanın dilinde)."""
     import html as H
     import json
-    html = re.sub(r'<script type="application/ld\+json" data-faq>.*?</script>', "", html, flags=re.S)
+    html = re.sub(r'<script type="application/ld\+json" data-faq>.*?</script>\n?', "", html, flags=re.S)
     m = re.search(r'<div class="faq reveal">(.*?)</div>', html, re.S)
     if not m:
         return html
