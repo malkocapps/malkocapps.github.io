@@ -83,7 +83,12 @@
     document.querySelectorAll('.reveal').forEach(function(el){rv?rv.observe(el):el.classList.add('in')});
     // nav
     var nv=document.querySelector('.nav');addEventListener('scroll',function(){nv&&nv.classList.toggle('sc',scrollY>8)},{passive:true});
-    var bg=document.querySelector('.burger');bg&&bg.addEventListener('click',function(){nv.classList.toggle('open')});
+    var bg=document.querySelector('.burger');
+    function menu(on){nv.classList.toggle('open',on);bg.setAttribute('aria-expanded',on?'true':'false')}
+    if(bg){menu(false);bg.addEventListener('click',function(){menu(!nv.classList.contains('open'))});
+      // sayfa içi bağlantı seçilince menü kapanır, yoksa gidilen bölümün üstünü örter
+      nv.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nv.classList.contains('open')){menu(false);bg.focus()}})}
     document.getElementById('y')&&(document.getElementById('y').textContent=new Date().getFullYear());
     // carousel
     var c=document.querySelector('.carousel');
@@ -113,7 +118,8 @@
     })});
     // gallery arrows
     var g=document.querySelector('.gallery');
-    if(g){var st=function(d){g.scrollBy({left:d*(g.clientWidth*.8),behavior:'smooth'})};
+    if(g){g.tabIndex=0;g.setAttribute('role','region');g.setAttribute('aria-label',H.lang==='tr'?'Ekran görüntüleri':'Screenshots'); // klavyeyle de kaydırılabilsin
+      var st=function(d){g.scrollBy({left:d*(g.clientWidth*.8),behavior:'smooth'})};
       document.querySelector('.gp').addEventListener('click',function(){st(-1)});
       document.querySelector('.gn').addEventListener('click',function(){st(1)});}
   });

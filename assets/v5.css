@@ -207,7 +207,7 @@ h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.025em;line-height:1.0
 .doc article h2{font-size:30px;margin:44px 0 18px;display:flex;align-items:center;gap:14px;scroll-margin-top:100px}
 
 .doc article h2 .ic{width:46px;height:46px;border-radius:12px}
-.doc article h3{font-size:19px;margin:22px 0 6px}
+.doc article h3,.doc article #terms h2{font-size:19px;margin:22px 0 6px;display:block}
 .ps{border-top:1px solid var(--line);scroll-margin-top:90px}
 .faq details{background:var(--bg);border-radius:18px;padding:20px 24px;margin-bottom:10px}
 .faq summary{font-weight:800;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
@@ -408,6 +408,20 @@ html{scroll-behavior:smooth}
 .reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:opacity,transform}
 .reveal.in{will-change:auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Telefon menüsü: kısa ekranda kaydırılır, dar bilgisayar ekranında gizlenen "Sosyal medya" burada görünür */
+@media(max-width:980px){
+ .nav.open .links{max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px);overflow-y:auto;overscroll-behavior:contain}
+ .nav.open .links>a:nth-child(3){display:block}
+}
+/* Çok dar ekranlar (375 pikselin altı): menü düğmesi ekrandan taşmasın */
+@media(max-width:374px){
+ .nav .wrap{padding:0 12px;gap:8px}
+ .logo{font-size:22px}
+ .nr{gap:6px}.nr .cta{padding:9px 9px;font-size:12px}
+ .nbmc,.burger{width:36px;height:36px}
+ .dhero .btn.big{font-size:16px;padding:16px 20px}
+}
 
 /* Koyu tema: telefon/bilgisayar koyu moddaysa otomatik */
 @media(prefers-color-scheme:dark){
