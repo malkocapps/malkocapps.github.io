@@ -135,6 +135,11 @@ def faq_jsonld(html, lang):
     return html.replace("</head>", tag + "\n</head>", 1)
 
 
+# Ekran okuyucuların okuduğu düğme adları (görünmez metin) Türkçe sayfada Türkçe olur
+ARIA_TR = {"Support us": "Destek ol", "Menu": "Menü", "Previous": "Önceki", "Next": "Sonraki",
+           "Contents": "İçindekiler", "World map": "Dünya haritası", "Fluent Speak AI": "Akıcı Konuş AI"}
+
+
 def to_tr(html, path, desc):
     title_tr = re.search(r'<meta name="title-tr" content="([^"]*)"', html).group(1)
     html = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % title_tr, html, count=1)
@@ -145,6 +150,9 @@ def to_tr(html, path, desc):
     html = meta(html, "og:locale:alternate", "en_US", "property")
     html = re.sub(r'(<link rel="canonical" href=")[^"]*', r"\g<1>%s/tr%s" % (SITE, path), html, count=1)
     html = meta(html, "og:url", "%s/tr%s" % (SITE, path), "property")
+    for en, tr in ARIA_TR.items():
+        html = html.replace('aria-label="%s"' % en, 'aria-label="%s"' % tr)
+    html = html.replace('alt="Fluent Speak AI"', 'alt="Akıcı Konuş AI"')
     # yerel varlık yolları bir klasör daha yukarıda
     html = re.sub(r'((?:src|href)=")((?:\.\./)*assets/)', r"\1../\2", html)
     return html

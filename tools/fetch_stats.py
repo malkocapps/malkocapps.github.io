@@ -17,7 +17,7 @@ Ortam değişkenleri (GitHub Secrets):
   ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER  (App Store verisi için)
   GOATCOUNTER_TOKEN         (site istatistikleri için)
 """
-import base64, csv, datetime as dt, gzip, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, csv, datetime as dt, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 APPS = {  # Apple ID -> (anahtar, ad)
     "6760704475": ("fluent-speak", "Fluent Speak AI"),
@@ -182,11 +182,28 @@ def update_sales(prev: dict) -> dict:
 
 
 # ---------------------------------------------------------------- herkese açık App Store verisi
+EN_CC = ["us", "gb", "ca", "au", "nz", "ie"]
+STORE_LANG = {"tr": "tr_tr", "us": "en_us"}   # sürüm notu bu dilde istenir
+
+
+def store_order(rows, limit=40):
+    """Sorgulanacak mağazalar: önce TR ve ABD (sitedeki puan, yorum ve sürüm notları bunlardan gelir),
+    sonra diğer İngilizce mağazalar, sonra en çok indirilen ülkeler. Alfabetik kesmek TR ve ABD'yi dışarıda bırakıyordu."""
+    n = {}
+    for r in rows:
+        if r[2]:
+            n[r[2].lower()] = n.get(r[2].lower(), 0) + (r[4] if r[3] == "download" else 0)
+    first = ["tr", "us"] + [c for c in EN_CC[1:] if c in n]
+    return (first + sorted((c for c in n if c not in first), key=lambda c: (-n[c], c)))[:limit]
+
+
 def fetch_ratings(countries):
     out = {}
     for cc in countries:
-        st, body = http(f"https://itunes.apple.com/lookup?id={','.join(APPS)}&country={cc}")
+        lang = f"&lang={STORE_LANG[cc]}" if cc in STORE_LANG else ""
+        st, body = http(f"https://itunes.apple.com/lookup?id={','.join(APPS)}&country={cc}{lang}")
         if st != 200:
+            log(f"  ! App Store {cc}: HTTP {st}")
             continue
         for r in json.loads(body).get("results", []):
             aid = str(r.get("trackId"))
@@ -227,8 +244,30 @@ def fetch_reviews(countries, per_app=20):
 # Herkese açık sitede gösterilecek puan/yorum seçimi (kullanıcı kararı, 17 Ara 2026):
 # sadece ortalaması 4+ olan uygulamada yıldız, seçili 4-5 yıldızlı yorumlar.
 # Değerlendirme ADEDİ ve yorum yazarının adı yazılmaz.
-EN_CC = {"us", "gb", "ca", "au", "nz", "ie"}
 MIN_RATINGS = 3          # tek bir oyla "5,0" iddia etmemek için alt sınır
+
+
+# Sağlık beyanı sayılabilecek yorumlar sitede gösterilmez (Ticari Reklam ve Haksız Ticari Uygulamalar
+# Yönetmeliği md. 28/B): uygulamalar tedavi ya da tıbbi ürün değildir. Şüpheli yorum da elenir.
+# Aranan metin küçük harfe çevrilir, I / İ / ı harflerinin hepsi "i" yapılır.
+HEALTH = re.compile(r"tedavi|terapi|hastali|iyileş|şifa|doktor|hekim|teşhis"
+                    r"|\b(?:treat|therap|doctor|diagnos|cure|curing|heal(?:s|ed|ing)?\b)")
+STUTTER = re.compile(r"kekeme|stutter|stammer")
+RESULT = re.compile(r"geç|bit|azal|düzel|kurtul|yend|iyi gel|fayda|yarar|yardim"
+                    r"|gone|stop|disappear|reduc|improv|better|less|help|benefit")
+
+
+def health_claim(text):
+    t = re.sub("[Iİı]", "i", text).lower()
+    return bool(HEALTH.search(t) or (STUTTER.search(t) and RESULT.search(t)))
+
+
+def is_turkish(text):
+    """Özel adlar dışındaki harflerin en az %2'si ç, ğ, ı, ö, ş, ü ise metin Türkçedir."""
+    for name in ("Akıcı Konuş", "Göz Kulak", "Malkoç", "Türkiye"):
+        text = text.replace(name, "")
+    letters = [ch for ch in text if ch.isalpha()]
+    return bool(letters) and sum(ch in "çğıöşüÇĞİÖŞÜ" for ch in letters) >= len(letters) * 0.02
 
 
 def public_reviews(ratings, reviews):
@@ -242,7 +281,10 @@ def public_reviews(ratings, reviews):
             stars[APPS[aid][0]] = round(avg, 1)
     picked = {"en": [], "tr": []}
     for aid, items in (reviews or {}).items():
-        if aid not in APPS:
+        if aid not in APPS or not items:
+            continue
+        # Yorumların geneli olumlu değilse 4-5 yıldızlı seçki yanıltıcı olur, hiç gösterilmez
+        if sum(it.get("rating", 0) for it in items) / len(items) < 4:
             continue
         per = {"en": 0, "tr": 0}
         for it in sorted(items, key=lambda x: (x.get("rating", 0), x.get("date", "")), reverse=True):
@@ -252,6 +294,8 @@ def public_reviews(ratings, reviews):
             if not lang or it.get("rating", 0) < 4 or not (15 <= len(text) <= 350) or per[lang] >= 3:
                 continue
             if lang == "en" and sum(ord(ch) > 127 for ch in text) > len(text) * 0.1:
+                continue
+            if health_claim((it.get("title") or "") + " " + text):
                 continue
             per[lang] += 1
             picked[lang].append({"app": APPS[aid][0], "r": it["rating"], "t": (it.get("title") or "")[:80], "x": text, "cc": cc})
@@ -264,9 +308,12 @@ def public_reviews(ratings, reviews):
         base = tr if tr.get("version") else us
         if not base.get("version"):
             continue
+        en_txt = (us.get("notes") or "").strip() if us.get("version") == base.get("version") else ""
+        tr_txt = (tr.get("notes") or "").strip()
+        # Her sayfada kendi dili: notu yalnızca Türkçe olan uygulamanın kutusu İngilizce sayfada çıkmaz (ve tersi)
         news[APPS[aid][0]] = {"v": base.get("version"), "d": (base.get("released") or "")[:10],
-                              "en": (us.get("notes") or "").strip() if us.get("version") == base.get("version") else "",
-                              "tr": (tr.get("notes") or "").strip()}
+                              "en": "" if is_turkish(en_txt) else en_txt,
+                              "tr": tr_txt if is_turkish(tr_txt) else ""}
     return {"ratings": stars, "reviews": picked, "whatsnew": news}
 
 
@@ -355,11 +402,14 @@ def main():
         data["sources"]["sales"] = "missing-secrets"
         log("App Store Connect bilgileri eksik; satış verisi atlandı.")
 
-    countries = sorted({"tr", "us"} | {r[2].lower() for r in (data.get("sales") or {}).get("rows", []) if r[2]})[:40]
+    countries = store_order((data.get("sales") or {}).get("rows", []))
     log(f"Puanlar ({len(countries)} ülke) ve yorumlar...")
     data["ratings"] = fetch_ratings(countries) or prev.get("ratings")
     data["reviews"] = fetch_reviews(countries[:12]) or prev.get("reviews")
     data["sources"]["ratings"] = "ok"
+    missing = [v[1] for k, v in APPS.items() if not {"tr", "us"} <= set((data["ratings"] or {}).get(k, {}))]
+    if missing:
+        log(f"  ! TR/ABD mağaza verisi alınamadı: {', '.join(missing)}")
 
     if os.environ.get("GOATCOUNTER_TOKEN"):
         log("GoatCounter...")
