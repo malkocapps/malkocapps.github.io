@@ -34,7 +34,7 @@
       var box=sec.querySelector('.revs');
       list.forEach(function(r){var a=APPN[r.app];if(!a)return;
         var f=document.createElement('figure');f.className='rv';
-        var st=document.createElement('div');st.className='stars';st.setAttribute('aria-label',r.r+'/5');st.textContent='★★★★★'.slice(0,r.r);
+        var st=document.createElement('div');st.className='stars';st.setAttribute('role','img');st.setAttribute('aria-label',r.r+'/5');st.textContent='★★★★★'.slice(0,r.r);
         var b=document.createElement('b');b.textContent=r.t;
         var q=document.createElement('blockquote');q.textContent=r.x;
         var c=document.createElement('figcaption');var im=document.createElement('img');im.src='/assets/store/'+a[2]+'_icon.webp';im.alt='';im.loading='lazy';
