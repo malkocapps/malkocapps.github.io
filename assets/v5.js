@@ -51,6 +51,18 @@
       var m=document.createElement('span');m.textContent=(L==='tr'?'Sürüm ':'Version ')+w.v+(dt?' · '+dt:'');h.appendChild(m);
       var p=document.createElement('p');p.textContent=txt;el.appendChild(h);el.appendChild(p);el.hidden=false});
   }
+  // App Store bağlantısına tıklayanlar: GoatCounter olayı (çerez yok, kişi tanımlanmaz). Ad: app-store/<uygulama>/<yer>
+  var STORE={6760704475:'fluent-speak',6826683851:'minises',6824279128:'heybe',6830566861:'goz-kulak',6834295057:'kadroya',1885822012:'all'};
+  function storeClick(e){
+    if(e.type==='auxclick'&&e.button!==1)return; // orta tuş bağlantıyı açar, sağ tuş açmaz
+    var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"]'),id=a&&a.href.match(/\/id(\d+)/),app=id&&STORE[id[1]],gc=window.goatcounter;
+    if(!app||!gc||!gc.count)return;
+    var p=location.pathname.replace(/^\/tr(?=\/)/,'').replace(/index\.html$/,'');
+    var at=p==='/'?'home':/^\/guides\//.test(p)?'guide':(p.match(/^\/(press|support)\.html/)||[0,'app'])[1];
+    try{gc.count({event:true,path:'app-store/'+app+'/'+at,title:'App Store: '+app,referrer:''})}catch(x){}
+  }
+  document.addEventListener('click',storeClick);document.addEventListener('auxclick',storeClick);
+
   document.addEventListener('DOMContentLoaded',function(){
     set(document.documentElement.getAttribute('data-lang'));
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.l)})});
