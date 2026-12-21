@@ -332,26 +332,46 @@ def fetch_goatcounter(token: str, days=90):
         return json.loads(body)
 
     out = {"start": start.isoformat(), "end": end.isoformat()}
+    h_ = get("stats/hits", "&limit=100")
+    hits = (h_ or {}).get("hits", [])
+    # App Store tıklamaları GoatCounter'da "olay" olarak durur; ziyaret sayılarına karışmasın
+    pages, events = [x for x in hits if not x.get("event")], [x for x in hits if x.get("event")]
+    ev_days = daily_sum(events)
     t = get("stats/total")
     if t:
-        out["total"] = t.get("total")
-        out["daily"] = [[s["day"], s["daily"]] for s in t.get("stats", [])]
-    h_ = get("stats/hits", "&limit=100")
+        out["total"] = (t.get("total") or 0) - (t.get("total_events") or 0)
+        out["daily"] = [[s["day"], max(0, (s.get("daily") or 0) - ev_days.get(s["day"], 0))] for s in t.get("stats", [])]
     if h_:
-        hits = h_.get("hits", [])
-        out["pages"] = [[x.get("path"), x.get("title"), x.get("count")] for x in hits]
+        out["pages"] = [[x.get("path"), x.get("title"), x.get("count")] for x in pages]
+        out["clicks"] = store_clicks(events)
         if "daily" not in out:
             # stats/total bazı sürümlerde 404 dönüyor; günlük toplamı sayfa bazlı veriden hesapla
-            days = {}
-            for x in hits:
-                for st in x.get("stats") or []:
-                    days[st["day"]] = days.get(st["day"], 0) + (st.get("daily") or 0)
-            out["daily"] = sorted(days.items())
-            out["total"] = h_.get("total", sum(days.values()))
+            out["daily"] = sorted(daily_sum(pages).items())
+            out["total"] = sum(x.get("count") or 0 for x in pages)
+    # Ülke, kaynak vb. listeleri de yalnızca sayfalardan gelsin
+    only = "&include_paths=" + ",".join(str(x["path_id"]) for x in pages) if pages and events and not h_.get("more") else ""
     for page in ("locations", "toprefs", "browsers", "systems", "sizes", "languages"):
-        r = get(f"stats/{page}", "&limit=30")
+        r = get(f"stats/{page}", "&limit=30" + only) or (only and get(f"stats/{page}", "&limit=30"))
         if r:
             out[page] = [[x.get("id"), x.get("name"), x.get("count")] for x in r.get("stats", [])]
+    return out
+
+
+def daily_sum(hits):
+    days = {}
+    for x in hits:
+        for st in x.get("stats") or []:
+            days[st["day"]] = days.get(st["day"], 0) + (st.get("daily") or 0)
+    return days
+
+
+def store_clicks(events):
+    """assets/v5.js'in gönderdiği app-store/<uygulama>/<yer> olayları: [uygulama, yer, [[gün, kişi], ...]]"""
+    out = []
+    for x in events:
+        m = re.fullmatch(r"app-store/([a-z-]+)/([a-z]+)", x.get("path") or "")
+        if m:
+            out.append([m.group(1), m.group(2), [[s["day"], s["daily"]] for s in x.get("stats") or [] if s.get("daily")]])
     return out
 
 
