@@ -17,7 +17,7 @@ Ortam değişkenleri (GitHub Secrets):
   ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER  (App Store verisi için)
   GOATCOUNTER_TOKEN         (site istatistikleri için)
 """
-import base64, csv, datetime as dt, gzip, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, csv, datetime as dt, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 APPS = {  # Apple ID -> (anahtar, ad)
     "6760704475": ("fluent-speak", "Fluent Speak AI"),
@@ -247,6 +247,21 @@ def fetch_reviews(countries, per_app=20):
 MIN_RATINGS = 3          # tek bir oyla "5,0" iddia etmemek için alt sınır
 
 
+# Sağlık beyanı sayılabilecek yorumlar sitede gösterilmez (Ticari Reklam ve Haksız Ticari Uygulamalar
+# Yönetmeliği md. 28/B): uygulamalar tedavi ya da tıbbi ürün değildir. Şüpheli yorum da elenir.
+# Aranan metin küçük harfe çevrilir, I / İ / ı harflerinin hepsi "i" yapılır.
+HEALTH = re.compile(r"tedavi|terapi|hastali|iyileş|şifa|doktor|hekim|teşhis"
+                    r"|\b(?:treat|therap|doctor|diagnos|cure|curing|heal(?:s|ed|ing)?\b)")
+STUTTER = re.compile(r"kekeme|stutter|stammer")
+RESULT = re.compile(r"geç|bit|azal|düzel|kurtul|yend|iyi gel|fayda|yarar|yardim"
+                    r"|gone|stop|disappear|reduc|improv|better|less|help|benefit")
+
+
+def health_claim(text):
+    t = re.sub("[Iİı]", "i", text).lower()
+    return bool(HEALTH.search(t) or (STUTTER.search(t) and RESULT.search(t)))
+
+
 def is_turkish(text):
     """Özel adlar dışındaki harflerin en az %2'si ç, ğ, ı, ö, ş, ü ise metin Türkçedir."""
     for name in ("Akıcı Konuş", "Göz Kulak", "Malkoç", "Türkiye"):
@@ -266,7 +281,10 @@ def public_reviews(ratings, reviews):
             stars[APPS[aid][0]] = round(avg, 1)
     picked = {"en": [], "tr": []}
     for aid, items in (reviews or {}).items():
-        if aid not in APPS:
+        if aid not in APPS or not items:
+            continue
+        # Yorumların geneli olumlu değilse 4-5 yıldızlı seçki yanıltıcı olur, hiç gösterilmez
+        if sum(it.get("rating", 0) for it in items) / len(items) < 4:
             continue
         per = {"en": 0, "tr": 0}
         for it in sorted(items, key=lambda x: (x.get("rating", 0), x.get("date", "")), reverse=True):
@@ -276,6 +294,8 @@ def public_reviews(ratings, reviews):
             if not lang or it.get("rating", 0) < 4 or not (15 <= len(text) <= 350) or per[lang] >= 3:
                 continue
             if lang == "en" and sum(ord(ch) > 127 for ch in text) > len(text) * 0.1:
+                continue
+            if health_claim((it.get("title") or "") + " " + text):
                 continue
             per[lang] += 1
             picked[lang].append({"app": APPS[aid][0], "r": it["rating"], "t": (it.get("title") or "")[:80], "x": text, "cc": cc})
