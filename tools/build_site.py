@@ -35,6 +35,7 @@ PAGES = {
     "heybe/legal.html": ("/heybe/legal.html", "Heybe gizlilik politikası, kullanım koşulları ve destek."),
     "minises/legal.html": ("/minises/legal.html", "MiniSes gizlilik politikası, tıbbi uyarı ve destek."),
     "kadroya/legal.html": ("/kadroya/legal.html", "Kadroya gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları ve abonelik koşulları."),
+    "hifzim/legal.html": ("/hifzim/legal.html", "Hıfzım gizlilik politikası, KVKK aydınlatma metni ve destek."),
     "privacy.html": ("/privacy.html", "Malkoç Apps uygulamalarının verilerinizi nasıl işlediği."),
     "support.html": ("/support.html", "Malkoç Apps uygulamaları için yardım ve iletişim."),
     "deck.html": ("/deck.html", "Malkoç Apps sunumunu isteyin: uygulamalarımız, dünyadaki erişimimiz, gelir modelimiz ve iş birliği seçenekleri."),
