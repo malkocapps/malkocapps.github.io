@@ -1,17 +1,22 @@
 (function(){
-  var H=document.documentElement,saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  var fixed=H.getAttribute('data-fixed'),alt=H.getAttribute('data-alt');
+  var H=document.documentElement,saved=null,picked=null;try{saved=localStorage.getItem('lang');picked=localStorage.getItem('langPick')}catch(e){}
+  if(saved!=='en'&&saved!=='tr')saved=null;
+  var fixed=H.getAttribute('data-fixed'),alt=H.getAttribute('data-alt'),more=H.getAttribute('data-more');
   var lang=fixed||saved||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
   // Her dilin kendi adresi var (/ ve /tr/). Türkçe isteyen ziyaretçi İngilizce adrese gelirse /tr/ sürümüne gider.
   if(alt&&!fixed&&lang==='tr'){location.replace(alt+location.search+location.hash);return}
+  // Bazı sayfaların başka dilleri de var (/de/, /es/, /fr/, /ar/). Tarayıcısı o dilde olan ve elle dil seçmemiş ziyaretçi oraya gider.
+  var nl=(navigator.language||'').toLowerCase().slice(0,2);
+  if(more&&!fixed&&!picked&&more.split(',').indexOf(nl)>=0){location.replace('/'+nl+location.pathname.replace(/index\.html$/,'')+location.search+location.hash);return}
   if(alt)lang=H.getAttribute('data-lang');
   function pick(l){
+    try{localStorage.setItem('langPick','1')}catch(e){}
     if(alt&&l!==H.getAttribute('data-lang')){try{localStorage.setItem('lang',l)}catch(e){}location.href=alt+location.hash;return}
     set(l);
   }
   function set(l){
     document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
-    try{localStorage.setItem('lang',l)}catch(e){}
+    if(l==='en'||l==='tr')try{localStorage.setItem('lang',l)}catch(e){} // diğer diller yalnızca kendi sayfalarında geçerli
     document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
     var t=document.querySelector('meta[name="title-'+l+'"]');if(t)document.title=t.content;
   }
@@ -22,7 +27,7 @@
   function showReviews(d){
     var L=document.documentElement.getAttribute('data-lang')==='tr'?'tr':'en',R=d.ratings||{};
     document.querySelectorAll('[data-rt]').forEach(function(el){var v=R[el.dataset.rt];if(!v)return;
-      var n=v.toFixed(1);if(L==='tr')n=n.replace('.',',');
+      var n=v.toFixed(1);if(/^(tr|de|es|fr)$/.test(document.documentElement.lang))n=n.replace('.',',');
       el.innerHTML='<i>★</i> '+n+(el.classList.contains('rt-chip')?' · App Store':'');el.hidden=false});
     var all=(d.reviews||{})[L]||[];
     document.querySelectorAll('[data-revs]').forEach(function(sec){
@@ -57,7 +62,7 @@
     if(e.type==='auxclick'&&e.button!==1)return; // orta tuş bağlantıyı açar, sağ tuş açmaz
     var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"]'),id=a&&a.href.match(/\/id(\d+)/),app=id&&STORE[id[1]],gc=window.goatcounter;
     if(!app||!gc||!gc.count)return;
-    var p=location.pathname.replace(/^\/tr(?=\/)/,'').replace(/index\.html$/,'');
+    var p=location.pathname.replace(/^\/(tr|de|es|fr|ar)(?=\/)/,'').replace(/index\.html$/,'');
     var at=p==='/'?'home':/^\/guides\//.test(p)?'guide':(p.match(/^\/(press|support)\.html/)||[0,'app'])[1];
     try{gc.count({event:true,path:'app-store/'+app+'/'+at,title:'App Store: '+app,referrer:''})}catch(x){}
   }
@@ -65,7 +70,13 @@
 
   document.addEventListener('DOMContentLoaded',function(){
     set(document.documentElement.getAttribute('data-lang'));
-    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.l)})});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
+      // data-href: tek dilli sayfadan (ör. /de/...) İngilizce ya da Türkçe sürüme geçiş
+      if(b.dataset.href){try{localStorage.setItem('lang',b.dataset.l);localStorage.setItem('langPick','1')}catch(e){}location.href=b.dataset.href;return}
+      pick(b.dataset.l)})});
+    // sayfa altındaki dil bağlantıları da elle seçim sayılır (tarayıcı diline geri yönlendirilmez)
+    document.querySelectorAll('.pagelangs a').forEach(function(a){a.addEventListener('click',function(){
+      try{localStorage.setItem('langPick','1');if(a.hreflang==='en'||a.hreflang==='tr')localStorage.setItem('lang',a.hreflang)}catch(e){}})});
     var IO='IntersectionObserver' in window;
     // counters
     var io=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
@@ -130,9 +141,11 @@
     })});
     // gallery arrows
     var g=document.querySelector('.gallery');
-    if(g){g.tabIndex=0;g.setAttribute('role','region');g.setAttribute('aria-label',H.lang==='tr'?'Ekran görüntüleri':'Screenshots'); // klavyeyle de kaydırılabilsin
+    if(g){g.tabIndex=0;g.setAttribute('role','region');g.setAttribute('aria-label',{tr:'Ekran görüntüleri',de:'Screenshots',es:'Capturas de pantalla',fr:"Captures d'écran",ar:'لقطات الشاشة'}[H.lang]||'Screenshots'); // klavyeyle de kaydırılabilsin
       var st=function(d){g.scrollBy({left:d*(g.clientWidth*.8),behavior:'smooth'})};
-      document.querySelector('.gp').addEventListener('click',function(){st(-1)});
-      document.querySelector('.gn').addEventListener('click',function(){st(1)});}
+      var gp=document.querySelector('.gp'),gn=document.querySelector('.gn');
+      gp.addEventListener('click',function(){st(-1)});gn.addEventListener('click',function(){st(1)});
+      // sağdan sola sayfada sol ok ileri gider: düğme adları yer değiştirir
+      if(H.dir==='rtl'){var pl=gp.getAttribute('aria-label');gp.setAttribute('aria-label',gn.getAttribute('aria-label'));gn.setAttribute('aria-label',pl)}}
   });
 })();
