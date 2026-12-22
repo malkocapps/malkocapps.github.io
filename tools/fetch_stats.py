@@ -326,6 +326,9 @@ def fetch_goatcounter(token: str, days=90):
 
     def get(path, extra=""):
         st, body = http(f"{GC_SITE}/api/v0/{path}?{q}{extra}", h)
+        if st == 404:  # GoatCounter ara sıra geçici 404 veriyor; bir kez daha dene
+            time.sleep(5)
+            st, body = http(f"{GC_SITE}/api/v0/{path}?{q}{extra}", h)
         if st != 200:
             log(f"  ! GoatCounter {path}: HTTP {st}")
             return None
@@ -344,6 +347,8 @@ def fetch_goatcounter(token: str, days=90):
     if h_:
         out["pages"] = [[x.get("path"), x.get("title"), x.get("count")] for x in pages]
         out["clicks"] = store_clicks(events)
+        # Yalnızca satır sayıları: bu günlük herkese açık, ziyaret sayısı yazılmaz
+        log(f"  sayfa satırı: {len(pages)}, olay satırı: {len(events)}, App Store tıklama satırı: {len(out['clicks'])}")
         if "daily" not in out:
             # stats/total bazı sürümlerde 404 dönüyor; günlük toplamı sayfa bazlı veriden hesapla
             out["daily"] = sorted(daily_sum(pages).items())
