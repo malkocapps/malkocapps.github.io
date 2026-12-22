@@ -542,6 +542,12 @@
    "es": "Siguiente",
    "fr": "Suivant",
    "ar": "التالي"
+  },
+  "Request our deck": {
+   "de": "Pitch anfordern",
+   "es": "Pedir el pitch",
+   "fr": "Voir le pitch",
+   "ar": "اطلب العرض"
   }
  }
 }

@@ -37,6 +37,7 @@ PAGES = {
     "kadroya/legal.html": ("/kadroya/legal.html", "Kadroya gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları ve abonelik koşulları."),
     "privacy.html": ("/privacy.html", "Malkoç Apps uygulamalarının verilerinizi nasıl işlediği."),
     "support.html": ("/support.html", "Malkoç Apps uygulamaları için yardım ve iletişim."),
+    "deck.html": ("/deck.html", "Malkoç Apps sunumunu isteyin: uygulamalarımız, dünyadaki erişimimiz, gelir modelimiz ve iş birliği seçenekleri."),
     "press.html": ("/press.html", "Malkoç Apps basın kiti: künye, logolar, uygulama simgeleri ve ekran görüntüleri."),
     "guides/index.html": ("/guides/", "Malkoç Apps rehberleri: iPhone'da RAR açma, şifreli arşiv, KPSS çalışma planı ve daha fazlası için kısa, pratik anlatımlar."),
     "guides/open-rar-7z-files-iphone.html": ("/guides/open-rar-7z-files-iphone.html", "iPhone'un Dosyalar uygulaması ZIP'i açar ama RAR ve 7z'yi açamaz. Bu dosyaları doğrudan iPhone'unda nasıl açacağını adım adım anlatıyoruz."),
