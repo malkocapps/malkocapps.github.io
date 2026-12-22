@@ -529,7 +529,7 @@ html[lang=ar]{--f:"Plus Jakarta Sans","Noto Sans Arabic",system-ui,-apple-system
 @media(max-width:640px){.dk-f{padding:24px 20px}.dk h2{font-size:26px}}
 @media(prefers-color-scheme:dark){.dk-f input,.dk-f textarea{background:var(--page);border-color:#6a769b}}
 /* dar ekranda yalnızca simge; yazılı bağlantı açılır menüde */
-@media(max-width:800px),(min-width:981px) and (max-width:1279px){.deckb{width:40px;height:40px;padding:0}.deckb .t{display:none}}
+@media(max-width:800px),(min-width:981px) and (max-width:1060px){.deckb{width:40px;height:40px;padding:0}.deckb .t{display:none}}
 @media(min-width:981px) and (max-width:1340px){[lang=fr] .deckb{width:40px;height:40px;padding:0}[lang=fr] .deckb .t{display:none}}
 @media(max-width:720px),(min-width:981px) and (max-width:1230px){.nbmc{width:40px;height:40px;padding:0;justify-content:center}.nbmc .t{display:none}}
 @media(max-width:480px){.nav .wrap{gap:8px}.logo{font-size:23px}.nr{gap:6px}.nr .cta{padding:10px 10px;font-size:12px}.nbmc,.burger,.deckb{width:36px;height:36px}}

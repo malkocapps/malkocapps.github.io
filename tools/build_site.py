@@ -150,7 +150,7 @@ def faq_jsonld(html, lang):
 
 
 # Ekran okuyucuların okuduğu düğme adları (görünmez metin) Türkçe sayfada Türkçe olur
-ARIA_TR = {"Support us": "Destek ol", "Menu": "Menü", "Previous": "Önceki", "Next": "Sonraki",
+ARIA_TR = {"Support us": "Destek ol", "Request our deck": "Sunumu iste", "Menu": "Menü", "Previous": "Önceki", "Next": "Sonraki",
            "Contents": "İçindekiler", "World map": "Dünya haritası", "Fluent Speak AI": "Akıcı Konuş AI"}
 
 
