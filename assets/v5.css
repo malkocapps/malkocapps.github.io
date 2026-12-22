@@ -106,6 +106,7 @@ h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.025em;line-height:1.0
 .head{text-align:center;max-width:780px;margin:0 auto 46px}
 .kick{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
 .kick.lt{color:rgba(255,255,255,.8)}
+.kick img{display:inline-block}
 .head h2,.privwrap h2,.follow h2{font-size:clamp(32px,3.6vw,50px);margin:14px 0 16px}
 .head p{font-size:19px;color:var(--mut)}
 .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:40px}

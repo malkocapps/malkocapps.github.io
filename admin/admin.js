@@ -123,15 +123,30 @@ function render(){
 /* ---------- web sitesi ---------- */
 function renderSite(){
   var s=D.site;$('#site-missing').hidden=!!s;
-  if(!s){$('#stiles').innerHTML='';$('#visits-chart').innerHTML='<p class="empty">Veri bekleniyor.</p>';['#pages','#slocs','#refs'].forEach(function(id){$(id).innerHTML=''});return}
+  if(!s){$('#stiles').innerHTML='';$('#visits-chart').innerHTML='<p class="empty">Veri bekleniyor.</p>';['#pages','#slocs','#refs','#clk-app','#clk-at'].forEach(function(id){$(id).innerHTML=''});return}
   var daily=(s.daily||[]),n=Math.min(state.days,daily.length),cur=daily.slice(-n),prev=daily.slice(-2*n,-n);
   var sum=function(a){return a.reduce(function(t,x){return t+x[1]},0)};
-  $('#stiles').innerHTML=tile('Ziyaretçi ('+n+' gün)',nf.format(sum(cur)),prev.length===n?delta(sum(cur),sum(prev)):'')+(n<daily.length?tile('Ziyaretçi ('+daily.length+' gün)',nf.format(sum(daily))):'')+tile('Günlük ortalama',nf.format(Math.round(sum(cur)/(n||1))));
+  var cc=clicks(s.clicks,cur),cp=clicks(s.clicks,prev);
+  $('#stiles').innerHTML=tile('Ziyaretçi ('+n+' gün)',nf.format(sum(cur)),prev.length===n?delta(sum(cur),sum(prev)):'')+(n<daily.length?tile('Ziyaretçi ('+daily.length+' gün)',nf.format(sum(daily))):'')+tile('Günlük ortalama',nf.format(Math.round(sum(cur)/(n||1))))+(s.clicks?tile("App Store'a geçen ("+n+' gün)',nf.format(cc.total),cp.total?delta(cc.total,cp.total):''):'');
   stacked($('#visits-chart'),cur.map(function(x){return x[0]}),[{name:'Ziyaretçi',color:'var(--navy)',values:cur.map(function(x){return x[1]})}]);
   var note=state.days<90?'':'';
   bars($('#pages'),(s.pages||[]).map(function(x){return [x[0]||x[1],x[2]]}).slice(0,10));
   bars($('#slocs'),(s.locations||[]).map(function(x){return [x[0]?country(x[0].split('-')[0]):x[1],x[2]]}).slice(0,10));
   bars($('#refs'),(s.toprefs||[]).map(function(x){return [x[1]||'(doğrudan)',x[2]]}).slice(0,10));
+  bars($('#clk-app'),cc.app);bars($('#clk-at'),cc.at);
+}
+/* Verilen günlerde App Store bağlantısına tıklayanlar: list = [[uygulama, yer, [[gün, kişi], ...]], ...] */
+var AT={home:'Ana sayfa',app:'Uygulama sayfası',guide:'Rehberler',press:'Basın kiti',support:'Destek sayfası'};
+function clicks(list,days){
+  var on={},name={all:'Tüm uygulamalar'},app={},at={},total=0;
+  days.forEach(function(d){on[d[0]]=1});
+  Object.keys(D.apps).forEach(function(id){name[D.apps[id].key]=D.apps[id].name});
+  (list||[]).forEach(function(c){
+    var n=c[2].reduce(function(t,d){return t+(on[d[0]]?d[1]:0)},0);if(!n)return;
+    var a=name[c[0]]||c[0],w=AT[c[1]]||c[1];total+=n;app[a]=(app[a]||0)+n;at[w]=(at[w]||0)+n;
+  });
+  var top=function(o){return Object.keys(o).map(function(k){return [k,o[k]]}).sort(function(x,y){return y[1]-x[1]})};
+  return {total:total,app:top(app),at:top(at)};
 }
 
 /* ---------- site kontrolü ---------- */
