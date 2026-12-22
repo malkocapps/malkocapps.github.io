@@ -1,0 +1,547 @@
+{
+ "_": "Akıcı Konuş sayfasının Almanca, İspanyolca, Fransızca ve Arapça metinleri. Anahtar = fluent-speak/index.html içindeki İngilizce metin. Kaynak sayfada bir İngilizce metin değişirse buradaki anahtarı da değiştirin; eksik çeviri olursa tools/build_site.py durur.",
+ "meta": {
+  "title": {
+   "de": "Flüssig Sprechen AI: Hilfe beim Stottern · Malkoç Apps",
+   "es": "Habla Fluida AI: apoyo para la tartamudez · Malkoç Apps",
+   "fr": "Parler Fluide AI : accompagnement du bégaiement · Malkoç Apps",
+   "ar": "تحدث بطلاقة AI: دعم للتأتأة · Malkoç Apps"
+  },
+  "description": {
+   "de": "Ein täglicher Begleiter für Menschen, die stottern. Beruhige deinen Atem, finde deinen Rhythmus und übe echte Gespräche mit deinem persönlichen KI-Coach.",
+   "es": "Un compañero diario para personas que tartamudean. Calma tu respiración, encuentra tu ritmo y ensaya conversaciones reales con tu coach personal de IA.",
+   "fr": "Un compagnon du quotidien pour les personnes qui bégaient. Apaise ta respiration, trouve ton rythme et répète de vraies conversations avec ton coach IA personnel.",
+   "ar": "رفيق يومي لمن يتلعثمون. هدّئ نفَسك، واعثر على إيقاعك، وتدرّب على محادثات من واقع الحياة مع مدربك الشخصي بالذكاء الاصطناعي."
+  },
+  "name": {
+   "de": "Flüssig Sprechen AI",
+   "es": "Habla Fluida AI",
+   "fr": "Parler Fluide AI",
+   "ar": "تحدث بطلاقة AI"
+  },
+  "note": {
+   "de": "Die übrigen Seiten dieser Website sind auf Englisch und Türkisch.",
+   "es": "El resto de las páginas de este sitio están en inglés y turco.",
+   "fr": "Les autres pages de ce site sont en anglais et en turc.",
+   "ar": "بقية صفحات هذا الموقع بالإنجليزية والتركية."
+  },
+  "og": {
+   "de": "Sprich in deinem Tempo.",
+   "es": "Habla a tu ritmo.",
+   "fr": "Parle à ton rythme.",
+   "ar": "تحدّث بالسرعة التي تناسبك."
+  }
+ },
+ "text": {
+  "Independent iOS app studio · Made in Türkiye": {
+   "de": "Unabhängiges iOS-App-Studio · Aus der Türkei",
+   "es": "Estudio independiente de apps para iOS · Hecho en Turquía",
+   "fr": "Studio indépendant d'apps iOS · Conçu en Turquie",
+   "ar": "استوديو مستقل لتطبيقات iOS · صُنع في تركيا"
+  },
+  "Apps": {
+   "de": "Apps",
+   "es": "Apps",
+   "fr": "Apps",
+   "ar": "التطبيقات"
+  },
+  "Fluent Speak AI": {
+   "de": "Flüssig Sprechen AI",
+   "es": "Habla Fluida AI",
+   "fr": "Parler Fluide AI",
+   "ar": "تحدث بطلاقة AI"
+  },
+  "Stuttering support &amp; speaking confidence": {
+   "de": "Hilfe beim Stottern und mehr Sprechsicherheit",
+   "es": "Apoyo para la tartamudez y confianza al hablar",
+   "fr": "Accompagnement du bégaiement et confiance à l'oral",
+   "ar": "دعم للتأتأة وثقة أكبر في الكلام"
+  },
+  "Heybe": {
+   "de": "Heybe",
+   "es": "Heybe",
+   "fr": "Heybe",
+   "ar": "Heybe"
+  },
+  "Zip, RAR &amp; 7z extractor": {
+   "de": "Entpacker für Zip, RAR &amp; 7z",
+   "es": "Extractor de Zip, RAR y 7z",
+   "fr": "Extracteur Zip, RAR et 7z",
+   "ar": "فتح ملفات Zip و RAR و 7z"
+  },
+  "Göz Kulak": {
+   "de": "Göz Kulak",
+   "es": "Göz Kulak",
+   "fr": "Göz Kulak",
+   "ar": "Göz Kulak"
+  },
+  "Family &amp; medication care": {
+   "de": "Familie &amp; Medikamente im Blick",
+   "es": "Cuidado familiar y medicación",
+   "fr": "Famille et suivi des médicaments",
+   "ar": "رعاية العائلة ومتابعة الأدوية"
+  },
+  "MiniSes": {
+   "de": "MiniSes",
+   "es": "MiniSes",
+   "fr": "MiniSes",
+   "ar": "MiniSes"
+  },
+  "Speech &amp; attention games for kids": {
+   "de": "Sprach- und Aufmerksamkeitsspiele für Kinder",
+   "es": "Juegos de habla y atención para niños",
+   "fr": "Jeux de parole et d'attention pour enfants",
+   "ar": "ألعاب نطق وتركيز للأطفال"
+  },
+  "Kadroya": {
+   "de": "Kadroya",
+   "es": "Kadroya",
+   "fr": "Kadroya",
+   "ar": "Kadroya"
+  },
+  "KPSS exam prep for Türkiye": {
+   "de": "Vorbereitung auf die KPSS-Prüfung (Türkei)",
+   "es": "Preparación del examen KPSS (Turquía)",
+   "fr": "Préparation à l'examen KPSS (Turquie)",
+   "ar": "التحضير لاختبار KPSS في تركيا"
+  },
+  "Worldwide": {
+   "de": "Weltweit",
+   "es": "En el mundo",
+   "fr": "Dans le monde",
+   "ar": "حول العالم"
+  },
+  "Social": {
+   "de": "Social Media",
+   "es": "Redes",
+   "fr": "Réseaux",
+   "ar": "التواصل"
+  },
+  "Privacy": {
+   "de": "Datenschutz",
+   "es": "Privacidad",
+   "fr": "Confidentialité",
+   "ar": "الخصوصية"
+  },
+  "Support": {
+   "de": "Support",
+   "es": "Soporte",
+   "fr": "Assistance",
+   "ar": "الدعم"
+  },
+  "Support us": {
+   "de": "Unterstützen",
+   "es": "Apóyanos",
+   "fr": "Nous soutenir",
+   "ar": "ادعمنا"
+  },
+  "Get the apps": {
+   "de": "Apps entdecken",
+   "es": "Descubre las apps",
+   "fr": "Découvrir les apps",
+   "ar": "اكتشف التطبيقات"
+  },
+  "Say what you mean. At your own pace.": {
+   "de": "Sag, was du sagen willst. In deinem Tempo.",
+   "es": "Di lo que quieres decir. A tu ritmo.",
+   "fr": "Dis ce que tu veux dire. À ton rythme.",
+   "ar": "قل ما تريد قوله. بالسرعة التي تناسبك."
+  },
+  "A daily companion for people who stutter. Calm your breath, find your rhythm and rehearse real-life conversations with a private AI coach.": {
+   "de": "Ein täglicher Begleiter für Menschen, die stottern. Beruhige deinen Atem, finde deinen Rhythmus und übe echte Gespräche mit deinem persönlichen KI-Coach.",
+   "es": "Un compañero diario para personas que tartamudean. Calma tu respiración, encuentra tu ritmo y ensaya conversaciones reales con tu coach personal de IA.",
+   "fr": "Un compagnon du quotidien pour les personnes qui bégaient. Apaise ta respiration, trouve ton rythme et répète de vraies conversations avec ton coach IA personnel.",
+   "ar": "رفيق يومي لمن يتلعثمون. هدّئ نفَسك، واعثر على إيقاعك، وتدرّب على محادثات من واقع الحياة مع مدربك الشخصي بالذكاء الاصطناعي."
+  },
+  "18 languages": {
+   "de": "18 Sprachen",
+   "es": "18 idiomas",
+   "fr": "18 langues",
+   "ar": "18 لغة"
+  },
+  "7-day free trial": {
+   "de": "7 Tage kostenlos testen",
+   "es": "7 días de prueba gratis",
+   "fr": "7 jours d'essai gratuit",
+   "ar": "تجربة مجانية 7 أيام"
+  },
+  "iPhone &amp; iPad": {
+   "de": "iPhone &amp; iPad",
+   "es": "iPhone y iPad",
+   "fr": "iPhone et iPad",
+   "ar": "iPhone و iPad"
+  },
+  "Screenshots": {
+   "de": "Screenshots",
+   "es": "Capturas",
+   "fr": "Captures d'écran",
+   "ar": "لقطات الشاشة"
+  },
+  "Take a closer look.": {
+   "de": "Schau genauer hin.",
+   "es": "Míralo de cerca.",
+   "fr": "Regarde de plus près.",
+   "ar": "ألقِ نظرة عن قرب."
+  },
+  "Features": {
+   "de": "Funktionen",
+   "es": "Funciones",
+   "fr": "Fonctionnalités",
+   "ar": "الميزات"
+  },
+  "Everything you need, nothing you don't.": {
+   "de": "Alles, was du brauchst. Nichts, was du nicht brauchst.",
+   "es": "Todo lo que necesitas, nada que te sobre.",
+   "fr": "Tout ce qu'il te faut, rien de superflu.",
+   "ar": "كل ما تحتاجه، ولا شيء زائد."
+  },
+  "A 13-step program with breathing, rhythm and melody techniques, then a 5-module Advanced Program (Premium)": {
+   "de": "Ein 13-Schritte-Programm mit Atem-, Rhythmus- und Melodietechniken, danach ein Fortgeschrittenen-Programm mit 5 Modulen (Premium)",
+   "es": "Un programa de 13 pasos con técnicas de respiración, ritmo y melodía, y después un Programa avanzado de 5 módulos (Premium)",
+   "fr": "Un programme en 13 étapes avec des techniques de respiration, de rythme et de mélodie, puis un Programme avancé en 5 modules (Premium)",
+   "ar": "برنامج من 13 خطوة بتقنيات التنفس والإيقاع واللحن، ثم البرنامج المتقدم المكوّن من 5 وحدات (بريميوم)"
+  },
+  "Voice scan: see your speech rate and compare recordings over time": {
+   "de": "Stimmscan: Sieh dein Sprechtempo und vergleiche deine Aufnahmen im Lauf der Zeit",
+   "es": "Análisis de voz: mira tu velocidad al hablar y compara tus grabaciones con el tiempo",
+   "fr": "Analyse de la voix : découvre ton débit et compare tes enregistrements dans le temps",
+   "ar": "فحص الصوت: اعرف سرعة كلامك وقارن تسجيلاتك مع الوقت"
+  },
+  "AI coach to rehearse interviews and calls, by text or voice": {
+   "de": "KI-Coach zum Üben von Vorstellungsgesprächen und Telefonaten, per Text oder Stimme",
+   "es": "Coach IA para ensayar entrevistas y llamadas, por texto o por voz",
+   "fr": "Coach IA pour répéter entretiens et appels, à l'écrit ou à la voix",
+   "ar": "مدرب الذكاء الاصطناعي للتدرّب على المقابلات والمكالمات، بالكتابة أو بالصوت"
+  },
+  "SOS mode for stressful moments": {
+   "de": "SOS-Modus für angespannte Momente",
+   "es": "Modo SOS para los momentos de tensión",
+   "fr": "Mode SOS pour les moments de tension",
+   "ar": "وضع الطوارئ للحظات المتوترة"
+  },
+  "Parent mode with 5-minute daily activities for families": {
+   "de": "Elternmodus mit täglichen 5-Minuten-Aktivitäten für Familien",
+   "es": "Modo padres con actividades diarias de 5 minutos para familias",
+   "fr": "Mode parent avec des activités de 5 minutes par jour pour les familles",
+   "ar": "وضع الوالدين مع أنشطة يومية من 5 دقائق للعائلات"
+  },
+  "Your data, respected.": {
+   "de": "Deine Daten, respektiert.",
+   "es": "Tus datos, respetados.",
+   "fr": "Tes données, respectées.",
+   "ar": "بياناتك محل احترام."
+  },
+  "Full privacy details": {
+   "de": "Alle Datenschutzdetails (auf Englisch)",
+   "es": "Todos los detalles de privacidad (en inglés)",
+   "fr": "Tous les détails de confidentialité (en anglais)",
+   "ar": "كل تفاصيل الخصوصية (بالإنجليزية)"
+  },
+  "Sign-in": {
+   "de": "Anmeldung",
+   "es": "Inicio de sesión",
+   "fr": "Connexion",
+   "ar": "تسجيل الدخول"
+  },
+  "If you sign in with Apple or Google, the name and email address you share are used to show your profile in the app. Your progress and settings can also be synced through your own iCloud account.": {
+   "de": "Wenn du dich mit Apple oder Google anmeldest, werden der Name und die E-Mail-Adresse, die du teilst, verwendet, um dein Profil in der App anzuzeigen. Dein Fortschritt und deine Einstellungen können außerdem über deinen eigenen iCloud-Account synchronisiert werden.",
+   "es": "Si inicias sesión con Apple o Google, el nombre y el correo electrónico que compartes se usan para mostrar tu perfil en la app. Tu progreso y tus ajustes también pueden sincronizarse a través de tu propia cuenta de iCloud.",
+   "fr": "Si tu te connectes avec Apple ou Google, le nom et l'adresse e-mail que tu partages servent à afficher ton profil dans l'app. Ta progression et tes réglages peuvent aussi être synchronisés via ton propre compte iCloud.",
+   "ar": "إذا سجّلت الدخول عبر Apple أو Google، يُستخدم الاسم وعنوان البريد الإلكتروني اللذان تشاركهما لعرض ملفك الشخصي في التطبيق. ويمكن أيضًا مزامنة تقدمك وإعداداتك عبر حسابك الخاص على iCloud."
+  },
+  "Microphone &amp; speech recognition": {
+   "de": "Mikrofon &amp; Spracherkennung",
+   "es": "Micrófono y reconocimiento de voz",
+   "fr": "Micro et reconnaissance vocale",
+   "ar": "الميكروفون والتعرّف على الكلام"
+  },
+  "Voice scan and exercise recordings are stored only on your device. Speech is turned into text with Apple's speech recognition, and Apple may process the audio on its servers for this. In the Speaking Game, live voice goes to the other player through Apple Game Center and is not stored by us.": {
+   "de": "Aufnahmen aus dem Stimmscan und den Übungen werden nur auf deinem Gerät gespeichert. Sprache wird mit der Spracherkennung von Apple in Text umgewandelt; dafür kann Apple das Audio auf seinen Servern verarbeiten. Im Sprechspiel wird die Live-Stimme über Apple Game Center an die andere Person übertragen und von uns nicht gespeichert.",
+   "es": "Las grabaciones del análisis de voz y de los ejercicios se guardan solo en tu dispositivo. El habla se convierte en texto con el reconocimiento de voz de Apple, y para ello Apple puede procesar el audio en sus servidores. En el juego de habla, la voz en directo llega al otro jugador a través de Apple Game Center y nosotros no la guardamos.",
+   "fr": "Les enregistrements de l'analyse de la voix et des exercices sont stockés uniquement sur ton appareil. La parole est transformée en texte grâce à la reconnaissance vocale d'Apple, et Apple peut traiter l'audio sur ses serveurs pour cela. Dans le Jeu de parole, la voix en direct est transmise à l'autre joueur via Apple Game Center et nous ne la conservons pas.",
+   "ar": "تُحفظ تسجيلات فحص الصوت والتمارين على جهازك فقط. يُحوَّل الكلام إلى نص عبر خدمة التعرّف على الكلام من Apple، وقد تعالج Apple الصوت على خوادمها لهذا الغرض. في لعبة الكلام، ينتقل الصوت المباشر إلى اللاعب الآخر عبر Apple Game Center ولا نحتفظ به."
+  },
+  "AI coach": {
+   "de": "KI-Coach",
+   "es": "Coach IA",
+   "fr": "Coach IA",
+   "ar": "مدرب الذكاء الاصطناعي"
+  },
+  "On supported devices the coach runs on your iPhone with Apple Intelligence. On other devices, your messages to the coach are sent through our server to Google Gemini to generate a reply.": {
+   "de": "Auf unterstützten Geräten läuft der Coach mit Apple Intelligence direkt auf deinem iPhone. Auf anderen Geräten werden deine Nachrichten an den Coach über unseren Server an Google Gemini gesendet, um eine Antwort zu erzeugen.",
+   "es": "En los dispositivos compatibles, el coach funciona en tu iPhone con Apple Intelligence. En los demás, tus mensajes al coach se envían a través de nuestro servidor a Google Gemini para generar una respuesta.",
+   "fr": "Sur les appareils compatibles, le coach fonctionne sur ton iPhone avec Apple Intelligence. Sur les autres appareils, tes messages au coach sont envoyés via notre serveur à Google Gemini pour générer une réponse.",
+   "ar": "على الأجهزة المدعومة يعمل المدرب على iPhone نفسه عبر Apple Intelligence. وعلى الأجهزة الأخرى تُرسل رسائلك إلى المدرب عبر خادمنا إلى Google Gemini لإنشاء الرد."
+  },
+  "Community (16+)": {
+   "de": "Community (ab 16)",
+   "es": "Comunidad (16+)",
+   "fr": "Communauté (16 ans et plus)",
+   "ar": "المجتمع (16+)"
+  },
+  "Your nickname, posts, replies, reports and blocks are stored on Google Firebase servers in the EU, together with a random member ID. Other members can see your nickname, posts and replies. Every text is checked automatically with Google Gemini before it is published. Your posts and replies are deleted when you leave the community or reset the app.": {
+   "de": "Dein Spitzname, deine Beiträge, Antworten, Meldungen und Blockierungen werden zusammen mit einer zufälligen Mitglieds-ID auf Servern von Google Firebase in der EU gespeichert. Andere Mitglieder können deinen Spitznamen, deine Beiträge und Antworten sehen. Jeder Text wird vor der Veröffentlichung automatisch mit Google Gemini geprüft. Deine Beiträge und Antworten werden gelöscht, wenn du die Community verlässt oder die App zurücksetzt.",
+   "es": "Tu apodo, publicaciones, respuestas, denuncias y bloqueos se guardan en servidores de Google Firebase en la UE, junto con un identificador de miembro aleatorio. Los demás miembros pueden ver tu apodo, tus publicaciones y tus respuestas. Cada texto se revisa automáticamente con Google Gemini antes de publicarse. Tus publicaciones y respuestas se eliminan cuando sales de la comunidad o restableces la app.",
+   "fr": "Ton pseudo, tes publications, réponses, signalements et blocages sont stockés sur des serveurs Google Firebase dans l'UE, avec un identifiant de membre aléatoire. Les autres membres peuvent voir ton pseudo, tes publications et tes réponses. Chaque texte est vérifié automatiquement avec Google Gemini avant d'être publié. Tes publications et réponses sont supprimées lorsque tu quittes la communauté ou réinitialises l'app.",
+   "ar": "يُحفظ اسمك المستعار ومنشوراتك وردودك وبلاغاتك وقوائم الحظر على خوادم Google Firebase في الاتحاد الأوروبي، مع معرّف عضوية عشوائي. يستطيع الأعضاء الآخرون رؤية اسمك المستعار ومنشوراتك وردودك. يُفحص كل نص تلقائيًا عبر Google Gemini قبل نشره. تُحذف منشوراتك وردودك عندما تغادر المجتمع أو تعيد ضبط التطبيق."
+  },
+  "Analytics &amp; crash reports": {
+   "de": "Analyse &amp; Absturzberichte",
+   "es": "Analíticas e informes de fallos",
+   "fr": "Statistiques et rapports de plantage",
+   "ar": "التحليلات وتقارير الأعطال"
+  },
+  "We use Google Firebase (Analytics, Crashlytics) to improve the app.": {
+   "de": "Wir nutzen Google Firebase (Analytics, Crashlytics), um die App zu verbessern.",
+   "es": "Usamos Google Firebase (Analytics, Crashlytics) para mejorar la app.",
+   "fr": "Nous utilisons Google Firebase (Analytics, Crashlytics) pour améliorer l'app.",
+   "ar": "نستخدم خدمتي Analytics و Crashlytics من Google Firebase لتحسين التطبيق."
+  },
+  "Advertising": {
+   "de": "Werbung",
+   "es": "Publicidad",
+   "fr": "Publicité",
+   "ar": "الإعلانات"
+  },
+  "Ads in the free version are served by Google AdMob, which may use your device identifier, approximate location and ad interactions. Tracking across other apps happens only if you allow it in the iOS prompt; you can turn it off at any time in iPhone Settings.": {
+   "de": "Werbung in der kostenlosen Version wird von Google AdMob ausgeliefert. Dabei können deine Gerätekennung, dein ungefährer Standort und deine Interaktionen mit Anzeigen verwendet werden. Tracking über andere Apps hinweg findet nur statt, wenn du es in der iOS-Abfrage erlaubst; du kannst es jederzeit in den iPhone-Einstellungen ausschalten.",
+   "es": "Los anuncios de la versión gratuita los ofrece Google AdMob, que puede usar el identificador de tu dispositivo, tu ubicación aproximada y tus interacciones con los anuncios. El seguimiento en otras apps solo ocurre si lo permites en el aviso de iOS; puedes desactivarlo en cualquier momento en los Ajustes del iPhone.",
+   "fr": "Les publicités de la version gratuite sont diffusées par Google AdMob, qui peut utiliser l'identifiant de ton appareil, ta position approximative et tes interactions avec les publicités. Le suivi dans d'autres apps n'a lieu que si tu l'autorises dans la demande d'iOS ; tu peux le désactiver à tout moment dans les Réglages de l'iPhone.",
+   "ar": "تُعرض الإعلانات في النسخة المجانية عبر Google AdMob، التي قد تستخدم معرّف جهازك وموقعك التقريبي وتفاعلك مع الإعلانات. لا يحدث التتبع عبر التطبيقات الأخرى إلا إذا سمحت به في نافذة iOS، ويمكنك إيقافه في أي وقت من إعدادات iPhone."
+  },
+  "Deleting your account": {
+   "de": "Account löschen",
+   "es": "Eliminar tu cuenta",
+   "fr": "Supprimer ton compte",
+   "ar": "حذف حسابك"
+  },
+  "You can delete your account and its data at any time from within the app, or by emailing us.": {
+   "de": "Du kannst deinen Account und die zugehörigen Daten jederzeit in der App löschen oder uns dazu eine E-Mail schreiben.",
+   "es": "Puedes eliminar tu cuenta y sus datos en cualquier momento desde la app o escribiéndonos por correo electrónico.",
+   "fr": "Tu peux supprimer ton compte et ses données à tout moment depuis l'app, ou en nous écrivant par e-mail.",
+   "ar": "يمكنك حذف حسابك وبياناته في أي وقت من داخل التطبيق، أو بمراسلتنا عبر البريد الإلكتروني."
+  },
+  "FAQ": {
+   "de": "FAQ",
+   "es": "Preguntas",
+   "fr": "FAQ",
+   "ar": "أسئلة وأجوبة"
+  },
+  "Frequently asked questions": {
+   "de": "Häufige Fragen",
+   "es": "Preguntas frecuentes",
+   "fr": "Questions fréquentes",
+   "ar": "الأسئلة الشائعة"
+  },
+  "Is Fluent Speak AI free?": {
+   "de": "Ist Flüssig Sprechen AI kostenlos?",
+   "es": "¿Habla Fluida AI es gratis?",
+   "fr": "Parler Fluide AI est-elle gratuite ?",
+   "ar": "هل تطبيق تحدث بطلاقة AI مجاني؟"
+  },
+  "There is a free version with ads, and you can try Premium free for 7 days. Subscriptions are charged by Apple and can be cancelled at any time in your Apple ID settings.": {
+   "de": "Es gibt eine kostenlose Version mit Werbung, und du kannst Premium 7 Tage lang kostenlos testen. Abos werden von Apple abgerechnet und können jederzeit in den Einstellungen deiner Apple-ID gekündigt werden.",
+   "es": "Hay una versión gratuita con anuncios, y puedes probar Premium gratis durante 7 días. Las suscripciones las cobra Apple y puedes cancelarlas en cualquier momento en los ajustes de tu Apple ID.",
+   "fr": "Il existe une version gratuite avec publicités, et tu peux essayer Premium gratuitement pendant 7 jours. Les abonnements sont facturés par Apple et peuvent être annulés à tout moment dans les réglages de ton identifiant Apple.",
+   "ar": "توجد نسخة مجانية مع إعلانات، ويمكنك تجربة بريميوم مجانًا لمدة 7 أيام. تُحصَّل الاشتراكات عبر Apple ويمكن إلغاؤها في أي وقت من إعدادات Apple ID."
+  },
+  "Does it replace speech therapy?": {
+   "de": "Ersetzt die App eine Sprachtherapie?",
+   "es": "¿Sustituye a la logopedia?",
+   "fr": "Remplace-t-elle l'orthophonie ?",
+   "ar": "هل يغني عن علاج النطق؟"
+  },
+  "No. Fluent Speak AI supports daily speech practice, but it is not a medical device and does not replace a speech therapist or doctor.": {
+   "de": "Nein. Flüssig Sprechen AI unterstützt das tägliche Sprechtraining, ist aber kein Medizinprodukt und ersetzt weder Logopäd:innen noch Ärzt:innen.",
+   "es": "No. Habla Fluida AI apoya la práctica diaria del habla, pero no es un producto sanitario y no sustituye a un logopeda ni a un médico.",
+   "fr": "Non. Parler Fluide AI accompagne l'entraînement quotidien à la parole, mais ce n'est pas un dispositif médical et elle ne remplace ni un orthophoniste ni un médecin.",
+   "ar": "لا. يدعم تحدث بطلاقة AI التدرّب اليومي على الكلام، لكنه ليس جهازًا طبيًا ولا يغني عن أخصائي النطق أو الطبيب."
+  },
+  "Where does the AI coach run?": {
+   "de": "Wo läuft der KI-Coach?",
+   "es": "¿Dónde funciona el coach IA?",
+   "fr": "Où fonctionne le coach IA ?",
+   "ar": "أين يعمل مدرب الذكاء الاصطناعي؟"
+  },
+  "On supported devices it runs on your phone with Apple Intelligence. On other devices, your messages to the coach are sent through our server to Google Gemini to generate a reply.": {
+   "de": "Auf unterstützten Geräten läuft er mit Apple Intelligence direkt auf deinem iPhone. Auf anderen Geräten werden deine Nachrichten an den Coach über unseren Server an Google Gemini gesendet, um eine Antwort zu erzeugen.",
+   "es": "En los dispositivos compatibles funciona en tu teléfono con Apple Intelligence. En los demás, tus mensajes al coach se envían a través de nuestro servidor a Google Gemini para generar una respuesta.",
+   "fr": "Sur les appareils compatibles, il fonctionne sur ton téléphone avec Apple Intelligence. Sur les autres appareils, tes messages au coach sont envoyés via notre serveur à Google Gemini pour générer une réponse.",
+   "ar": "على الأجهزة المدعومة يعمل على هاتفك عبر Apple Intelligence. وعلى الأجهزة الأخرى تُرسل رسائلك إلى المدرب عبر خادمنا إلى Google Gemini لإنشاء الرد."
+  },
+  "Which devices and languages are supported?": {
+   "de": "Welche Geräte und Sprachen werden unterstützt?",
+   "es": "¿Qué dispositivos e idiomas son compatibles?",
+   "fr": "Quels appareils et quelles langues sont pris en charge ?",
+   "ar": "ما الأجهزة واللغات المدعومة؟"
+  },
+  "iPhone and iPad, in 18 languages: English, Turkish, German, Spanish, French, Portuguese, Italian, Dutch, Polish, Russian, Ukrainian, Azerbaijani, Arabic, Hindi, Indonesian, Chinese, Japanese and Korean.": {
+   "de": "iPhone und iPad, in 18 Sprachen: Englisch, Türkisch, Deutsch, Spanisch, Französisch, Portugiesisch, Italienisch, Niederländisch, Polnisch, Russisch, Ukrainisch, Aserbaidschanisch, Arabisch, Hindi, Indonesisch, Chinesisch, Japanisch und Koreanisch.",
+   "es": "iPhone y iPad, en 18 idiomas: inglés, turco, alemán, español, francés, portugués, italiano, neerlandés, polaco, ruso, ucraniano, azerbaiyano, árabe, hindi, indonesio, chino, japonés y coreano.",
+   "fr": "iPhone et iPad, en 18 langues : anglais, turc, allemand, espagnol, français, portugais, italien, néerlandais, polonais, russe, ukrainien, azerbaïdjanais, arabe, hindi, indonésien, chinois, japonais et coréen.",
+   "ar": "iPhone و iPad، بـ 18 لغة: الإنجليزية، التركية، الألمانية، الإسبانية، الفرنسية، البرتغالية، الإيطالية، الهولندية، البولندية، الروسية، الأوكرانية، الأذربيجانية، العربية، الهندية، الإندونيسية، الصينية، اليابانية والكورية."
+  },
+  "How do I delete my account?": {
+   "de": "Wie lösche ich meinen Account?",
+   "es": "¿Cómo elimino mi cuenta?",
+   "fr": "Comment supprimer mon compte ?",
+   "ar": "كيف أحذف حسابي؟"
+  },
+  "You can delete your account and data at any time from inside the app, or email us at <a href=\"mailto:malkocapps@gmail.com\">malkocapps@gmail.com</a>.": {
+   "de": "Du kannst deinen Account und deine Daten jederzeit in der App löschen oder uns an <a href=\"mailto:malkocapps@gmail.com\">malkocapps@gmail.com</a> schreiben.",
+   "es": "Puedes eliminar tu cuenta y tus datos en cualquier momento desde la app, o escribirnos a <a href=\"mailto:malkocapps@gmail.com\">malkocapps@gmail.com</a>.",
+   "fr": "Tu peux supprimer ton compte et tes données à tout moment depuis l'app, ou nous écrire à <a href=\"mailto:malkocapps@gmail.com\">malkocapps@gmail.com</a>.",
+   "ar": "يمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق، أو مراسلتنا على <a href=\"mailto:malkocapps@gmail.com\">malkocapps@gmail.com</a>."
+  },
+  "More help on our <a href=\"../support.html\">Support</a> page.": {
+   "de": "Mehr Hilfe findest du auf unserer <a href=\"../support.html\">Support-Seite</a> (auf Englisch).",
+   "es": "Más ayuda en nuestra página de <a href=\"../support.html\">Soporte</a> (en inglés).",
+   "fr": "Plus d'aide sur notre page <a href=\"../support.html\">Assistance</a> (en anglais).",
+   "ar": "مساعدة أكثر في صفحة <a href=\"../support.html\">الدعم</a> (بالإنجليزية)."
+  },
+  "Guide: <a href=\"../guides/phone-calls-when-you-stutter.html\">Phone calls when you stutter: how to prepare</a>": {
+   "de": "Ratgeber (auf Englisch): <a href=\"../guides/phone-calls-when-you-stutter.html\">Telefonieren, wenn du stotterst: so bereitest du dich vor</a>",
+   "es": "Guía (en inglés): <a href=\"../guides/phone-calls-when-you-stutter.html\">Llamadas telefónicas cuando tartamudeas: cómo prepararte</a>",
+   "fr": "Guide (en anglais) : <a href=\"../guides/phone-calls-when-you-stutter.html\">Téléphoner quand on bégaie : comment se préparer</a>",
+   "ar": "دليل (بالإنجليزية): <a href=\"../guides/phone-calls-when-you-stutter.html\">المكالمات الهاتفية مع التأتأة: كيف تستعد</a>"
+  },
+  "More from Malkoç Apps": {
+   "de": "Mehr von Malkoç Apps",
+   "es": "Más de Malkoç Apps",
+   "fr": "D'autres apps de Malkoç Apps",
+   "ar": "المزيد من Malkoç Apps"
+  },
+  "An independent iOS studio making apps that make everyday life lighter.": {
+   "de": "Ein unabhängiges iOS-Studio, das Apps entwickelt, die den Alltag leichter machen.",
+   "es": "Un estudio independiente de iOS que crea apps para hacer más ligero el día a día.",
+   "fr": "Un studio iOS indépendant qui crée des apps pour alléger le quotidien.",
+   "ar": "استوديو iOS مستقل يصنع تطبيقات تجعل الحياة اليومية أخف."
+  },
+  "Company": {
+   "de": "Unternehmen",
+   "es": "Empresa",
+   "fr": "Entreprise",
+   "ar": "الشركة"
+  },
+  "About us": {
+   "de": "Über uns",
+   "es": "Sobre nosotros",
+   "fr": "À propos",
+   "ar": "من نحن"
+  },
+  "Terms": {
+   "de": "Nutzungsbedingungen",
+   "es": "Términos",
+   "fr": "Conditions",
+   "ar": "الشروط"
+  },
+  "Press kit": {
+   "de": "Pressekit",
+   "es": "Kit de prensa",
+   "fr": "Kit presse",
+   "ar": "الملف الصحفي"
+  },
+  "Guides": {
+   "de": "Ratgeber",
+   "es": "Guías",
+   "fr": "Guides",
+   "ar": "الأدلة"
+  },
+  "Contact": {
+   "de": "Kontakt",
+   "es": "Contacto",
+   "fr": "Contact",
+   "ar": "اتصل بنا"
+  },
+  "Follow": {
+   "de": "Folgen",
+   "es": "Síguenos",
+   "fr": "Nous suivre",
+   "ar": "تابعنا"
+  },
+  "Apple, App Store, iPhone and iPad are trademarks of Apple Inc.": {
+   "de": "Apple, App Store, iPhone und iPad sind Marken von Apple Inc.",
+   "es": "Apple, App Store, iPhone y iPad son marcas comerciales de Apple Inc.",
+   "fr": "Apple, App Store, iPhone et iPad sont des marques d'Apple Inc.",
+   "ar": "Apple و App Store و iPhone و iPad علامات تجارية لشركة Apple Inc.‎"
+  },
+  "This page in other languages:": {
+   "de": "Diese Seite in anderen Sprachen:",
+   "es": "Esta página en otros idiomas:",
+   "fr": "Cette page dans d'autres langues :",
+   "ar": "هذه الصفحة بلغات أخرى:"
+  },
+  "Download on the App Store": {
+   "de": "Laden im App Store",
+   "es": "Descárgalo en el App Store",
+   "fr": "Télécharger dans l'App Store",
+   "ar": "تنزيل من App Store"
+  },
+  "Home screen with the daily plan and quick access to every tool": {
+   "de": "Startbildschirm mit Tagesplan und Schnellzugriff auf alle Werkzeuge",
+   "es": "Pantalla de inicio con el plan diario y acceso rápido a todas las herramientas",
+   "fr": "Écran d'accueil avec le plan du jour et un accès rapide à tous les outils",
+   "ar": "الشاشة الرئيسية مع الخطة اليومية ووصول سريع إلى كل الأدوات"
+  },
+  "Voice scan comparing your first recording with day 14": {
+   "de": "Stimmscan: Vergleich der ersten Aufnahme mit Tag 14",
+   "es": "Análisis de voz que compara tu primera grabación con el día 14",
+   "fr": "Analyse de la voix comparant ton premier enregistrement au jour 14",
+   "ar": "فحص الصوت يقارن تسجيلك الأول باليوم 14"
+  },
+  "Voice chat with the AI coach": {
+   "de": "Sprachchat mit dem KI-Coach",
+   "es": "Chat de voz con el coach IA",
+   "fr": "Conversation vocale avec le coach IA",
+   "ar": "محادثة صوتية مع مدرب الذكاء الاصطناعي"
+  },
+  "The 13-step roadmap": {
+   "de": "Der Fahrplan in 13 Schritten",
+   "es": "La hoja de ruta de 13 pasos",
+   "fr": "La feuille de route en 13 étapes",
+   "ar": "خارطة الطريق من 13 خطوة"
+  },
+  "Help screen for tough moments: breathing, grounding and affirmations": {
+   "de": "Hilfe für schwere Momente: Atmung, Erdung und Affirmationen",
+   "es": "Pantalla de ayuda para los momentos difíciles: respiración, anclaje y afirmaciones",
+   "fr": "Écran d'aide pour les moments difficiles : respiration, ancrage et affirmations",
+   "ar": "شاشة المساعدة للحظات الصعبة: تنفس وتأريض وعبارات إيجابية"
+  },
+  "Breathing exercises such as 4-7-8 and 7+11": {
+   "de": "Atemübungen wie 4-7-8 und 7+11",
+   "es": "Ejercicios de respiración como 4-7-8 y 7+11",
+   "fr": "Exercices de respiration comme 4-7-8 et 7+11",
+   "ar": "تمارين تنفس مثل 4-7-8 و 7+11"
+  },
+  "Parent mode with a 5-minute activity for today": {
+   "de": "Elternmodus mit einer 5-Minuten-Aktivität für heute",
+   "es": "Modo padres con una actividad de 5 minutos para hoy",
+   "fr": "Mode parent avec une activité de 5 minutes pour aujourd'hui",
+   "ar": "وضع الوالدين مع نشاط اليوم لمدة 5 دقائق"
+  },
+  "Language list: the app is available in 18 languages": {
+   "de": "Sprachliste: Die App ist in 18 Sprachen verfügbar",
+   "es": "Lista de idiomas: la app está disponible en 18 idiomas",
+   "fr": "Liste des langues : l'app est disponible en 18 langues",
+   "ar": "قائمة اللغات: التطبيق متاح بـ 18 لغة"
+  },
+  "Menu": {
+   "de": "Menü",
+   "es": "Menú",
+   "fr": "Menu",
+   "ar": "القائمة"
+  },
+  "Previous": {
+   "de": "Zurück",
+   "es": "Anterior",
+   "fr": "Précédent",
+   "ar": "السابق"
+  },
+  "Next": {
+   "de": "Weiter",
+   "es": "Siguiente",
+   "fr": "Suivant",
+   "ar": "التالي"
+  }
+ }
+}
