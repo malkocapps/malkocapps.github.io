@@ -30,7 +30,7 @@ PAGES = {
     "heybe/index.html": ("/heybe/", "iPhone'unda arşivleri aç, önizle ve oluştur. Sen göndermedikçe dosyaların cihazından çıkmaz."),
     "goz-kulak/index.html": ("/goz-kulak/", "Ayrı yaşayan aileler için gönül rahatlığı. Anne babanızın ilacını aldığını bilin, gerektiğinde onlara hızla yardım ulaştırın."),
     "minises/index.html": ("/minises/", "Çocukların kelimeleri söyleyerek oynadığı sesli oyunlar: pasif ekran süresi yerine konuşma ve dikkat pratiği."),
-    "kadroya/index.html": ("/kadroya/", "KPSS'ye odaklı pratik ve iPhone'unda gizlice çalışan bir AI hoca ile hazırlan."),
+    "kadroya/index.html": ("/kadroya/", "KPSS, AGS, ALES ve DGS'ye kişisel günlük plan ve iPhone'unda gizlice çalışan bir AI hoca ile hazırlan."),
     "goz-kulak/legal.html": ("/goz-kulak/legal.html", "Göz Kulak gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları, tıbbi uyarı ve destek."),
     "heybe/legal.html": ("/heybe/legal.html", "Heybe gizlilik politikası, kullanım koşulları ve destek."),
     "minises/legal.html": ("/minises/legal.html", "MiniSes gizlilik politikası, tıbbi uyarı ve destek."),
