@@ -215,29 +215,47 @@ def fetch_ratings(countries):
     return out
 
 
-def fetch_reviews(countries, per_app=20):
-    out = {}
+# Apple'ın yorum akışı ara sıra bir uygulama için boş liste döndürür (HTTP 200, yorum yok);
+# aynı adresin başka yazılışları o sırada dolu gelir. Sırayla denenir.
+REVIEW_FEEDS = ("page=1/id={aid}/sortby=mostrecent", "id={aid}/sortby=mostrecent", "id={aid}")
+
+
+def review_entries(cc, aid, forms=REVIEW_FEEDS):
+    for form in forms:
+        st, body = http(f"https://itunes.apple.com/{cc}/rss/customerreviews/{form.format(aid=aid)}/json")
+        time.sleep(0.5)
+        if st != 200:
+            continue
+        try:
+            entries = json.loads(body).get("feed", {}).get("entry", [])
+        except ValueError:
+            continue
+        if isinstance(entries, dict):
+            entries = [entries]
+        entries = [e for e in entries if "im:rating" in e]
+        if entries:
+            return entries
+    return []
+
+
+def fetch_reviews(countries, per_app=20, ratings=None, prev=None):
+    """ratings verilirse akışın diğer yazılışları yalnızca uygulamanın oy aldığı ülkelerde denenir.
+    Bir uygulama için hiç yorum gelmezse önceki çalışmanın yorumları (prev) korunur."""
+    out, kept = {}, 0
     for aid in APPS:
         items = []
         for cc in countries:
-            st, body = http(f"https://itunes.apple.com/{cc}/rss/customerreviews/page=1/id={aid}/sortby=mostrecent/json")
-            if st != 200:
-                continue
-            try:
-                entries = json.loads(body).get("feed", {}).get("entry", [])
-            except ValueError:
-                continue
-            if isinstance(entries, dict):
-                entries = [entries]
-            for e in entries:
-                if "im:rating" not in e:
-                    continue
+            voted = ratings is None or ((ratings.get(aid) or {}).get(cc) or {}).get("count")
+            for e in review_entries(cc, aid, REVIEW_FEEDS if voted else REVIEW_FEEDS[:1]):
                 items.append({"cc": cc, "rating": int(e["im:rating"]["label"]), "title": e.get("title", {}).get("label", ""),
                               "text": e.get("content", {}).get("label", "")[:600], "author": e.get("author", {}).get("name", {}).get("label", ""),
                               "version": e.get("im:version", {}).get("label", ""), "date": e.get("updated", {}).get("label", "")})
-            time.sleep(0.5)
         items.sort(key=lambda x: x["date"], reverse=True)
+        if not items and (prev or {}).get(aid):
+            items, kept = prev[aid], kept + 1
         out[aid] = items[:per_app]
+    if kept:
+        log(f"  yorum akışı boş geldi, önceki yorumlar korundu: {kept} uygulama")
     return out
 
 
@@ -430,7 +448,7 @@ def main():
     countries = store_order((data.get("sales") or {}).get("rows", []))
     log(f"Puanlar ({len(countries)} ülke) ve yorumlar...")
     data["ratings"] = fetch_ratings(countries) or prev.get("ratings")
-    data["reviews"] = fetch_reviews(countries[:12]) or prev.get("reviews")
+    data["reviews"] = fetch_reviews(countries[:12], ratings=data["ratings"], prev=prev.get("reviews")) or prev.get("reviews")
     data["sources"]["ratings"] = "ok"
     missing = [v[1] for k, v in APPS.items() if not {"tr", "us"} <= set((data["ratings"] or {}).get(k, {}))]
     if missing:
