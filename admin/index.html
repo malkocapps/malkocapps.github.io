@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -27,58 +27,52 @@
 </section>
 
 <div id="app" hidden>
-<nav class="tabs" id="tabs"><button data-t="dl" class="on">İndirmeler</button><button data-t="sale">Satış ve kazanç</button><button data-t="rev">Puan ve yorumlar</button><button data-t="site">Web sitesi</button><button data-t="check">Site kontrolü</button></nav>
-<div class="filters">
-<div class="seg" id="range"><button data-d="7">7 gün</button><button data-d="30" class="on">30 gün</button><button data-d="90">90 gün</button><button data-d="0">Tümü</button></div>
-<select id="appf" aria-label="Uygulama"><option value="">Tüm uygulamalar</option></select>
-<select id="ccf" aria-label="Ülke"><option value="">Tüm ülkeler</option></select>
-</div>
-
+<nav class="tabs" id="tabs"><a href="#" data-t="home">Uygulamalar</a><a href="#site" data-t="site">Web sitesi</a><a href="#kontrol" data-t="check">Site kontrolü</a></nav>
 <div id="sales-missing" class="note" hidden>App Store Connect bağlantısı henüz kurulmadı. Anahtar eklenince indirme ve gelir verileri burada görünecek.</div>
-<section data-tab="dl">
-<div class="tiles" id="tiles"></div>
-<div class="grid2">
-<div class="card"><h3>Günlük ilk indirmeler</h3><div id="dl-chart" class="chart"></div><div id="dl-legend" class="legend"></div></div>
-<div class="card"><h3>Ülkeler <small>(ilk indirme) <span id="ccount"></span></small></h3><div id="countries" class="bars"></div></div>
-</div>
-<div class="card"><h3>Hangi uygulama hangi ülkede indirildi <small>(ilk indirme; ülkeye dokununca panel o ülkeye süzülür)</small></h3><div class="tw tall"><table id="pivot" class="fix"></table></div></div>
-<div class="card" id="dlog"><h3>Gün gün indirmeler</h3>
-<div class="seg"><button data-k="first" class="on">İlk indirmeler</button><button data-k="all">Tümü</button></div>
-<p class="fine sum"></p>
-<div class="tw"><table></table></div>
-<button class="more" hidden>Daha fazla göster</button>
-</div>
-<p class="fine">Apple indirmenin ülkesini ve gününü bildirir; şehir ve saat bilgisi bu raporlarda yoktur.</p>
+
+<section data-tab="home" hidden>
+<div class="tiles" id="totals"></div>
+<div class="apps" id="cards"></div>
 </section>
 
-<section data-tab="sale" hidden>
-<div class="card total"><h3>Bugüne kadar toplam <small>(uygulama yayına girdiğinden beri; yukarıdaki süzgeçlerden etkilenmez)</small></h3><div class="tw"><table id="lifetime" class="fix"></table></div></div>
-<h2>Seçilen dönem</h2>
+<section data-tab="app" hidden>
+<a class="back" href="#">‹ Tüm uygulamalar</a>
+<div class="ahero" id="ahero"></div>
+<div class="filters"><div class="seg" data-range><button data-d="7">7 gün</button><button data-d="30">30 gün</button><button data-d="90">90 gün</button><button data-d="0" class="on">Tümü</button></div></div>
+
+<h2>App Store yolculuğu</h2>
+<div class="funnel" id="funnel"></div>
+<p class="fine" id="viewnote"></p>
+
+<div class="card"><div class="chead"><h3>Gün gün</h3><div class="seg" id="metric"><button data-m="dl" class="on">İndirme</button><button data-m="view">Sayfaya giren</button><button data-m="earn">Kazanç</button></div></div><div id="chart" class="chart"></div></div>
+
+<div class="grid2">
+<div class="card"><h3>Ülkeler <small id="ccount"></small></h3><div class="tw tall"><table id="ctable" class="fix"></table></div></div>
+<div class="card"><h3>Uygulamayı nereden buldular <small>(sayfaya girenler)</small></h3><div id="sources" class="bars"></div><p class="fine" id="fromsite"></p></div>
+</div>
+
+<h2>Satış ve kazanç</h2>
 <div class="tiles" id="mtiles"></div>
+<div class="card"><h3>Satılan ürünler</h3><div class="tw"><table id="products" class="fix"></table></div><p class="fine" id="fxnote"></p></div>
+
+<h2>Puan ve yorumlar</h2>
 <div class="grid2">
-<div class="card"><h3>Günlük kazanç <small>(TL, Apple payı düşülmüş)</small></h3><div id="m-chart" class="chart"></div><div id="m-legend" class="legend"></div></div>
-<div class="card"><h3>Kazanç getiren ülkeler</h3><div id="m-countries" class="bars"></div></div>
+<div class="card"><h3>Son yorumlar</h3><div id="reviews" class="reviews"></div></div>
+<div class="card"><h3>Puanlar <small>(ülke bazında)</small></h3><div class="tw"><table id="ratings"></table></div></div>
 </div>
-<div class="card"><h3>Uygulamaya göre</h3><div class="tw"><table id="apptable" class="fix"></table></div></div>
-<div class="card"><h3>Satılan ürünler</h3><div class="tw"><table id="products" class="fix"></table></div></div>
-<div class="card" id="slog"><h3>Gün gün satışlar</h3>
-<div class="seg"><button data-k="sale" class="on">Satışlar</button><button data-k="free">Ücretsiz denemeler</button></div>
+
+<h2>Kayıtlar</h2>
+<div class="card" id="log"><div class="chead"><div class="seg"><button data-k="first" class="on">İndirmeler</button><button data-k="sale">Satışlar</button><button data-k="all">Tümü</button></div><select id="ccf" aria-label="Ülke"></select></div>
 <p class="fine sum"></p>
 <div class="tw"><table></table></div>
 <button class="more" hidden>Daha fazla göster</button>
-</div>
-<p class="fine" id="fxnote"></p>
-</section>
-
-<section data-tab="rev" hidden>
-<div class="grid2">
-<div class="card"><h3>Puanlar <small>(App Store, ülke bazında)</small></h3><div class="tw"><table id="ratings"></table></div></div>
-<div class="card"><h3>Son yorumlar</h3><div id="reviews" class="reviews"></div></div>
+<p class="fine">Apple indirmenin ülkesini ve gününü bildirir; şehir ve saat bilgisi vermez.</p>
 </div>
 </section>
 
 <section data-tab="site" hidden>
 <div id="site-missing" class="note" hidden>GoatCounter bağlantısı henüz kurulmadı. Anahtar eklenince ziyaretçi verileri burada görünecek. Şimdilik <a href="https://malkocapps.goatcounter.com" target="_blank" rel="noopener">GoatCounter panelini</a> kullanabilirsin.</div>
+<div class="filters"><div class="seg" data-range><button data-d="7">7 gün</button><button data-d="30">30 gün</button><button data-d="90">90 gün</button><button data-d="0" class="on">Tümü</button></div></div>
 <div class="tiles" id="stiles"></div>
 <div class="card"><h3>Günlük ziyaret</h3><div id="visits-chart" class="chart"></div></div>
 <div class="grid3">
@@ -110,5 +104,5 @@
 </div>
 </main>
 <div id="tip" class="tip" hidden></div>
-<script src="admin.js?v=2"></script>
+<script src="admin.js?v=3"></script>
 </body></html>
