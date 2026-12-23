@@ -4,6 +4,7 @@
 GitHub Actions'ta günde bir kez çalışır (.github/workflows/stats.yml).
 Kaynaklar:
   * App Store Connect API  -> günlük satış/indirme özeti (SALES / SUMMARY / DAILY)
+  * Analytics Reports API  -> App Store'da görülme ve ürün sayfasına girme (günlük)
   * iTunes Lookup API      -> App Store puanı ve puan sayısı (herkese açık)
   * App Store RSS          -> son kullanıcı yorumları (herkese açık)
   * GoatCounter API        -> site ziyaretçi istatistikleri
@@ -16,6 +17,8 @@ düz veri asla diske/loga yazılmaz.
 Ortam değişkenleri (GitHub Secrets):
   ADMIN_PASSWORD            (zorunlu) panel şifresi
   ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER  (App Store verisi için)
+  ASC_ADMIN_KEY_ID, ASC_ADMIN_PRIVATE_KEY  (yalnızca bir kez: görüntülenme raporlarını başlatmak için
+                            Admin rolü gerekir; sonra anahtar iptal edilip bu ikisi silinebilir)
   GOATCOUNTER_TOKEN         (site istatistikleri için)
 """
 import base64, csv, datetime as dt, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -68,12 +71,12 @@ def decrypt(env: dict, password: str):
 
 
 # ---------------------------------------------------------------- HTTP
-def http(url, headers=None, retries=3):
+def http(url, headers=None, retries=3, data=None):
     """(status, body_bytes) döndürür; ağ hatalarında tekrar dener."""
     h = {"User-Agent": UA, **(headers or {})}
     for i in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h, data=data), timeout=60) as r:
                 return r.status, r.read()
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and i < retries - 1:
@@ -87,12 +90,12 @@ def http(url, headers=None, retries=3):
 
 
 # ---------------------------------------------------------------- App Store Connect
-def asc_token():
+def asc_token(prefix="ASC"):
     import jwt  # PyJWT
-    key = os.environ["ASC_PRIVATE_KEY"].replace("\\n", "\n").strip()
+    key = os.environ[prefix + "_PRIVATE_KEY"].replace("\\n", "\n").strip()
     now = int(time.time())
     return jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
-                      key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+                      key, algorithm="ES256", headers={"kid": os.environ[prefix + "_KEY_ID"].strip(), "typ": "JWT"})
 
 
 def kind_of(ptype: str) -> str:
@@ -190,6 +193,128 @@ def update_sales(prev: dict) -> dict:
             log(f"  {fetched} gün sorgulandı")
     log(f"  satış: {fetched} gün sorgulandı, toplam {len(done)} gün kayıtlı")
     return {"days": dict(sorted(done.items())), "rows": sorted(rows)}
+
+
+# ---------------------------------------------------------------- App Store görüntülenmeleri
+ASC = "https://api.appstoreconnect.apple.com"
+ENGAGEMENT = "App Store Discovery and Engagement Standard"
+PAGES = {"product page", "store sheet"}
+
+
+def request_view_reports(requests):
+    """Admin anahtarıyla her uygulama için rapor isteği açar: ONE_TIME_SNAPSHOT geçmişi, ONGOING her günü getirir."""
+    token = asc_token("ASC_ADMIN")
+    for aid, (_, name) in APPS.items():
+        for kind in ("ONE_TIME_SNAPSHOT", "ONGOING"):
+            if (requests.get(aid) or {}).get(kind):
+                continue
+            body = json.dumps({"data": {"type": "analyticsReportRequests", "attributes": {"accessType": kind},
+                                        "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}}).encode()
+            st, res = http(ASC + "/v1/analyticsReportRequests", {"Authorization": "Bearer " + token, "Content-Type": "application/json"}, data=body)
+            if st == 201:
+                requests.setdefault(aid, {})[kind] = json.loads(res)["data"]["id"]
+            log(f"  rapor isteği {name} {kind}: " + {201: "açıldı", 409: "zaten var"}.get(st, f"HTTP {st}"))
+        if len(requests.get(aid) or {}) < 2:   # daha önce açılmış isteklerin kimliği Admin anahtarıyla okunur
+            st, found = asc_list(f"/v1/apps/{aid}/analyticsReportRequests?limit=50", token)
+            for x in found:
+                if not x["attributes"].get("stoppedDueToInactivity"):
+                    requests.setdefault(aid, {}).setdefault(x["attributes"].get("accessType"), x["id"])
+
+
+def asc_list(path, token):
+    """Sayfalı listeyi sonuna kadar okur; hata olursa (durum, okunanlar) döner."""
+    url, out = ASC + path, []
+    while url:
+        st, body = http(url, {"Authorization": "Bearer " + token})
+        if st != 200:
+            return st, out
+        page = json.loads(body)
+        out += page.get("data", [])
+        url = (page.get("links") or {}).get("next")
+    return 200, out
+
+
+def parse_engagement_tsv(text):
+    """{gün: {(ülke, kaynak): [görülme, gören kişi, sayfa açılışı, sayfaya giren kişi, Al'a basan kişi, zaten yüklü olan kişi]}}"""
+    days = {}
+    for r in csv.DictReader(io.StringIO(text), delimiter="\t"):
+        event, page, act = ((r.get(k) or "").strip().lower() for k in ("Event", "Page Type", "Engagement Type"))
+        n, u = int(float(r.get("Counts") or 0)), int(float(r.get("Unique Counts") or 0))
+        if event == "impression":
+            add = [n, u, 0, 0, 0, 0]
+        elif event == "page view" and page in PAGES:
+            add = [0, 0, n, u, 0, 0]
+        elif event == "tap" and page in PAGES and act == "get":
+            add = [0, 0, 0, 0, u, 0]
+        elif event == "tap" and page in PAGES and act in ("open", "update", "redownload"):
+            add = [0, 0, 0, 0, 0, u]
+        else:
+            continue
+        cell = days.setdefault(r.get("Date", ""), {}).setdefault((r.get("Territory", ""), r.get("Source Type", "")), [0] * 6)
+        for i, v in enumerate(add):
+            cell[i] += v
+    return days
+
+
+def update_views(prev):
+    """Günlük görüntülenme raporlarını birleştirir. Satır: [gün, uygulama_id, ülke, kaynak, + parse_engagement_tsv'deki 6 sayı].
+    Aynı günü birden çok rapor içerirse Apple'ın kuralı gereği en yeni işlenme tarihli olan geçerlidir."""
+    v = json.loads(json.dumps(prev or {"requests": {}, "days": {}, "seen": [], "rows": []}))
+    if os.environ.get("ASC_ADMIN_KEY_ID") and os.environ.get("ASC_ADMIN_PRIVATE_KEY"):
+        request_view_reports(v["requests"])
+    token, seen, new = asc_token(), set(v["seen"]), 0
+    live = set()
+    for aid, (_, name) in APPS.items():
+        ids = list((v["requests"].get(aid) or {}).values())
+        if not ids:
+            st, found = asc_list(f"/v1/apps/{aid}/analyticsReportRequests?limit=50", token)
+            ids = [x["id"] for x in found]
+            if st != 200:
+                log(f"  ! {name} rapor istekleri okunamadı: HTTP {st}")
+        jobs = []
+        for rid in ids:
+            st, reports = asc_list(f"/v1/analyticsReportRequests/{rid}/reports?filter[category]=APP_STORE_ENGAGEMENT&limit=200", token)
+            if st != 200:
+                log(f"  ! {name} raporları okunamadı: HTTP {st}")
+            for rep in reports:
+                if rep["attributes"].get("name") == ENGAGEMENT:
+                    st, inst = asc_list(f"/v1/analyticsReports/{rep['id']}/instances?filter[granularity]=DAILY&limit=200", token)
+                    jobs += [(i["attributes"]["processingDate"], i["id"]) for i in inst]
+        live |= {i for _, i in jobs}
+        done = v["days"].setdefault(aid, {})
+        for processed, iid in sorted(jobs):
+            if iid in seen:
+                continue
+            st, segs = asc_list(f"/v1/analyticsReportInstances/{iid}/segments?limit=200", token)
+            merged, ok = {}, st == 200
+            for s in segs:
+                st, body = http(s["attributes"]["url"])   # imzalı adres; anahtar gönderilmez
+                if st != 200:
+                    ok = False
+                    break
+                try:
+                    body = gzip.decompress(body)
+                except OSError:
+                    pass   # sıkıştırılmamış gelirse olduğu gibi okunur
+                for d, cells in parse_engagement_tsv(body.decode("utf-8", "replace")).items():
+                    for k, nums in cells.items():
+                        c = merged.setdefault(d, {}).setdefault(k, [0] * 6)
+                        for i, x in enumerate(nums):
+                            c[i] += x
+            if not ok:
+                log(f"  ! {name} {processed}: rapor indirilemedi, sonraki çalışmada yeniden denenecek")
+                continue
+            fresh = {d for d in merged if done.get(d, "") <= processed}
+            v["rows"] = [r for r in v["rows"] if not (r[1] == aid and r[0] in fresh)]
+            for d in fresh:
+                done[d] = processed
+                v["rows"] += [[d, aid, cc, src, *nums] for (cc, src), nums in merged[d].items()]
+            seen.add(iid)
+            new += 1
+    v["seen"] = sorted(seen & live) if live else sorted(seen)
+    v["rows"].sort()
+    log(f"  görüntülenme: {new} yeni rapor, {len({d for a in v['days'].values() for d in a})} gün kayıtlı")
+    return v
 
 
 def fetch_rates(prev):
@@ -488,6 +613,14 @@ def main():
         log("App Store Connect bilgileri eksik; satış verisi atlandı.")
 
     data["fx"] = fetch_rates(prev.get("fx"))
+
+    data["views"] = prev.get("views")
+    if data["sources"]["sales"] == "ok":
+        log("App Store görüntülenmeleri...")
+        try:
+            data["views"] = update_views(prev.get("views"))
+        except Exception as e:  # görüntülenme alınamasa da günün geri kalanı güncellensin
+            log(f"  ! görüntülenme verisi alınamadı ({type(e).__name__}); önceki veri korundu")
 
     countries = store_order((data.get("sales") or {}).get("rows", []))
     log(f"Puanlar ({len(countries)} ülke) ve yorumlar...")

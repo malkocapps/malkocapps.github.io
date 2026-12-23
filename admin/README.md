@@ -12,6 +12,7 @@ GitHub → Settings → Secrets and variables → Actions altında gereken gizli
 | `ASC_KEY_ID` | API anahtarının Key ID'si |
 | `ASC_PRIVATE_KEY` | İndirilen `.p8` dosyasının tüm içeriği |
 | `ASC_VENDOR_NUMBER` | Ödemeler ve Finansal Raporlar sayfasındaki vendor numarası |
+| `ASC_ADMIN_KEY_ID`, `ASC_ADMIN_PRIVATE_KEY` | Yalnızca bir kez: Admin rollü anahtar, görüntülenme raporlarını başlatır. “açıldı” kayıtlarından sonra anahtar iptal edilip ikisi silinebilir; yeni uygulama eklenince yeniden gerekir |
 | `GOATCOUNTER_TOKEN` | GoatCounter → kullanıcı menüsü → API, "Read statistics" izinli anahtar |
 
 Paneldeki “App Store'a geçenler”, `assets/v5.js`'in App Store bağlantısına tıklanınca GoatCounter'a gönderdiği `app-store/<uygulama>/<yer>` olaylarıdır.
