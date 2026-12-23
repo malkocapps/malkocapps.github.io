@@ -7,6 +7,7 @@ Kaynaklar:
   * iTunes Lookup API      -> App Store puanı ve puan sayısı (herkese açık)
   * App Store RSS          -> son kullanıcı yorumları (herkese açık)
   * GoatCounter API        -> site ziyaretçi istatistikleri
+  * ExchangeRate-API       -> güncel kurlar (paneldeki yaklaşık TL karşılıkları için)
 
 Çıktı: admin/data.enc.json. İçerik AES-256-GCM ile şifrelenir; anahtar
 ADMIN_PASSWORD'den PBKDF2-SHA256 ile türetilir. Depo herkese açık olduğu için
@@ -34,6 +35,7 @@ GEO = os.path.join(os.path.dirname(__file__), "geo.json")
 GC_SITE = "https://malkocapps.goatcounter.com"
 PBKDF2_ITER = 310_000
 BACKFILL_DAYS = 365      # Apple günlük raporları ~1 yıl saklar
+ROW_LEN = 12             # parse_sales_tsv satırındaki alan sayısı
 RECHECK_DAYS = 4         # son günler geç gelebilir; tekrar sorgula
 UA = "malkocapps-admin/1.0"
 
@@ -95,6 +97,8 @@ def asc_token():
 
 def kind_of(ptype: str) -> str:
     p = ptype.upper()
+    if p == "IA3":
+        return "restore"  # eski satın almayı geri yükleme; yeni satış değil
     if p.startswith("IA") or p.startswith("FI"):
         return "iap"
     if p in ("3", "3F", "3T", "F3"):
@@ -108,7 +112,9 @@ def kind_of(ptype: str) -> str:
 
 def parse_sales_tsv(text: str):
     """Özet satış raporunu satır listesine çevirir:
-    [tarih, uygulama_id, ülke, tür, adet, gelir, gelir_para_birimi, sku, parent_sku]"""
+    [tarih, uygulama_id, ülke, tür, adet, gelir, gelir_para_birimi, sku, parent_sku,
+     ürün, müşterinin_ödediği, müşteri_para_birimi]
+    İadelerde adet, gelir ve ödenen tutar eksi olur."""
     rows = []
     for r in csv.DictReader(io.StringIO(text), delimiter="\t"):
         if not r.get("Units"):
@@ -119,9 +125,12 @@ def parse_sales_tsv(text: str):
         except ValueError:
             day = b
         units = int(float(r["Units"]))
-        proceeds = round(float(r.get("Developer Proceeds") or 0) * units, 4)
+        # Birim tutarlar iadede eksi gelebilir; işareti her zaman adet belirler
+        proceeds = round(abs(float(r.get("Developer Proceeds") or 0)) * units, 4)
+        paid = round(abs(float(r.get("Customer Price") or 0)) * units, 4)
         rows.append([day, r.get("Apple Identifier", ""), r.get("Country Code", ""), kind_of(r.get("Product Type Identifier", "")),
-                     units, proceeds, r.get("Currency of Proceeds", ""), r.get("SKU", ""), r.get("Parent Identifier", "")])
+                     units, proceeds, r.get("Currency of Proceeds", ""), r.get("SKU", ""), (r.get("Parent Identifier") or "").strip(),
+                     r.get("Title", ""), paid, r.get("Customer Currency", "")])
     return rows
 
 
@@ -160,13 +169,15 @@ def update_sales(prev: dict) -> dict:
     sales = prev.get("sales") or {"days": {}, "rows": []}
     done = sales["days"]  # gün -> "ok" | "empty"
     rows = [r for r in sales["rows"]]
+    # Ürün adı ve ödenen tutar eklenmeden önce kaydedilen günler bir kez yeniden sorgulanır
+    old = {r[0] for r in rows if len(r) < ROW_LEN}
     today = dt.datetime.now(dt.timezone.utc).date()
     token, tok_t = asc_token(), time.time()
     fetched = 0
     for back in range(BACKFILL_DAYS, 0, -1):
         day = today - dt.timedelta(days=back)
         key = day.isoformat()
-        if key in done and back > RECHECK_DAYS:
+        if key in done and key not in old and back > RECHECK_DAYS:
             continue
         if time.time() - tok_t > 900:
             token, tok_t = asc_token(), time.time()
@@ -179,6 +190,19 @@ def update_sales(prev: dict) -> dict:
             log(f"  {fetched} gün sorgulandı")
     log(f"  satış: {fetched} gün sorgulandı, toplam {len(done)} gün kayıtlı")
     return {"days": dict(sorted(done.items())), "rows": sorted(rows)}
+
+
+def fetch_rates(prev):
+    """1 ABD dolarının diğer para birimlerindeki karşılığı. Alınamazsa önceki kurlar kalır."""
+    st, body = http("https://open.er-api.com/v6/latest/USD")
+    try:
+        r = json.loads(body) if st == 200 else {}
+    except ValueError:
+        r = {}
+    if r.get("result") != "success" or not (r.get("rates") or {}).get("TRY"):
+        log(f"  ! kurlar alınamadı (HTTP {st}); önceki kurlar kullanılıyor")
+        return prev
+    return {"date": dt.datetime.fromtimestamp(r["time_last_update_unix"], dt.timezone.utc).date().isoformat(), "usd": r["rates"]}
 
 
 # ---------------------------------------------------------------- herkese açık App Store verisi
@@ -462,6 +486,8 @@ def main():
         data["sales"] = prev.get("sales")
         data["sources"]["sales"] = "missing-secrets"
         log("App Store Connect bilgileri eksik; satış verisi atlandı.")
+
+    data["fx"] = fetch_rates(prev.get("fx"))
 
     countries = store_order((data.get("sales") or {}).get("rows", []))
     log(f"Puanlar ({len(countries)} ülke) ve yorumlar...")
