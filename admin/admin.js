@@ -105,6 +105,7 @@ function salesRows(){return (D.sales&&D.sales.rows)||[]}
 function viewRows(a){return ((D.views&&D.views.rows)||[]).filter(function(r){return r[1]===a})}
 function appRows(a){var all=salesRows(),m={};all.forEach(function(r){if(D.apps[r[1]]&&r[7])m[r[7]]=r[1]});return all.filter(function(r){return appOf(r,m)===a})}
 function info(a){var t=(D.ratings||{})[a]||{},n=0,s=0;Object.keys(t).forEach(function(c){if(t[c].count){n+=t[c].count;s+=t[c].avg*t[c].count}});var b=t.tr||t.us||{};return {n:n,avg:n?s/n:0,version:b.version,released:(b.released||'').slice(0,10)}}
+function revCount(a){var n=((D.reviews||{})[a]||[]).length;return n>=20?'20+':nf.format(n)}   // günlük iş uygulama başına en yeni 20 yorumu saklar
 function stars(i){return i.n?i.avg.toFixed(1).replace('.',',')+' ★ <small>('+nf.format(i.n)+' oy)</small>':'Henüz puan yok'}
 
 /* ---------- ay ay ---------- */
@@ -134,16 +135,17 @@ function renderHome(){
     var t=blank(),per={},i=info(a);
     appRows(a).forEach(function(r){tally(t,r);tally(sum,r);if(r[3]==='download')per[r[0]]=(per[r[0]]||0)+r[4]});
     viewRows(a).forEach(function(r){tallyView(t,r);tallyView(sum,r)});
+    var hv=viewRows(a).length>0,wait='<small>bekleniyor</small>',cell=function(l,v){return '<div><dt>'+l+'</dt><dd>'+v+'</dd></div>'};
     var last=days.reduce(function(s,d){return s+(per[d]||0)},0);
     return '<a class="appc" href="#'+D.apps[a].key+'" style="--ac:'+COLORS[APP_ORDER.indexOf(a)]+'"><div class="ah">'+icon(a,'big')+'<div><b>'+esc(D.apps[a].name)+'</b><span>'+stars(i)+'</span></div><i class="go">›</i></div>'+
-      '<dl>'+(any?'<div><dt>Sayfasına giren</dt><dd>'+nf.format(t.view)+'</dd></div>':'')+'<div><dt>İndirme</dt><dd>'+nf.format(t.download)+'</dd></div><div><dt>Ücretli satış</dt><dd>'+nf.format(t.sold)+'</dd></div><div><dt>Kazanç</dt><dd>'+tl0(t.earn)+'</dd></div></dl>'+
+      '<dl>'+cell('Görülme',hv?nf.format(t.seen):wait)+cell('Sayfasına giren',hv?nf.format(t.view):wait)+cell('İndirme',nf.format(t.download))+cell('Ücretli satış',nf.format(t.sold))+cell('Kazanç',tl0(t.earn))+cell('Yorum',revCount(a))+'</dl>'+
       spark(days.map(function(d){return Math.max(0,per[d]||0)}))+'<p>Son 30 günde '+nf.format(last)+' indirme</p></a>'}).join('');
   // ay ay kazanç: satırlar ay, sütunlar uygulama
   var end=lastDay(),apps=APP_ORDER.filter(function(a){return D.apps[a]}),per={},tot={},firstDay=end;
   apps.forEach(function(a){appRows(a).forEach(function(r){if(r[0]<firstDay)firstDay=r[0];if(!r[5])return;var k=r[0].slice(0,7);per[k]=per[k]||{};add(per[k][a]=per[k][a]||{},r[6],r[5]);add(per[k].all=per[k].all||{},r[6],r[5]);add(tot[a]=tot[a]||{},r[6],r[5]);add(tot.all=tot.all||{},r[6],r[5])})});
   $('#hmonths').innerHTML=salesRows().length?'<tr><th>Ay</th>'+apps.map(function(a){return '<th class="n">'+esc(D.apps[a].name)+'</th>'}).join('')+'<th class="n">Toplam</th></tr>'+monthKeys(firstDay,end).map(function(k){var p=per[k]||{};
     return '<tr><td>'+monthName(k,end)+'</td>'+apps.map(function(a){return earnTd(p[a]||{})}).join('')+'<td class="n"><b>'+fmTL(p.all||{})+'</b></td></tr>'}).join('')+'<tr class="sum"><td>Toplam</td>'+apps.map(function(a){return earnTd(tot[a]||{})}).join('')+'<td class="n">'+fmTL(tot.all||{})+'</td></tr>':'<tr><td class="empty">Henüz veri yok.</td></tr>';
-  $('#totals').innerHTML=(any?tile("App Store'da görülme",nf.format(sum.seen)):'')+tile('Toplam indirme',nf.format(sum.download))+tile('Ücretli satış',nf.format(sum.sold))+tile('Toplam kazanç',tileTL(sum.earn));
+  $('#totals').innerHTML=(any?tile("App Store'da görülme",nf.format(sum.seen))+tile('Sayfaya giren',nf.format(sum.view)):'')+tile('Toplam indirme',nf.format(sum.download))+tile('Ücretli satış',nf.format(sum.sold))+tile('Toplam kazanç',tileTL(sum.earn));
 }
 function tl0(m){var t=toTL(m);return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(t.tl)+(t.rest.length?' +':'')}
 
@@ -177,7 +179,7 @@ function renderApp(){
   var hasV=views.length>0,color=COLORS[APP_ORDER.indexOf(a)];
 
   $('#ahero').style.setProperty('--ac',color);
-  $('#ahero').innerHTML=icon(a,'huge')+'<div class="at"><h1>'+esc(D.apps[a].name)+'</h1><p>'+stars(i)+(i.version?' · Sürüm '+esc(i.version)+(i.released?', '+day(i.released):''):'')+'</p></div><div class="al"><a href="https://apps.apple.com/app/id'+a+'" target="_blank" rel="noopener">App Store</a><a href="../'+D.apps[a].key+'/" target="_blank" rel="noopener">Tanıtım sayfası</a></div>';
+  $('#ahero').innerHTML=icon(a,'huge')+'<div class="at"><h1>'+esc(D.apps[a].name)+'</h1><p>'+stars(i)+' · '+revCount(a)+' yorum'+(i.version?' · Sürüm '+esc(i.version)+(i.released?', '+day(i.released):''):'')+'</p></div><div class="al"><a href="https://apps.apple.com/app/id'+a+'" target="_blank" rel="noopener">App Store</a><a href="../'+D.apps[a].key+'/" target="_blank" rel="noopener">Tanıtım sayfası</a></div>';
 
   // yolculuk
   var step=function(l,v,s){return '<div class="step"><span>'+l+'</span><b>'+v+'</b><em>'+(s||'&nbsp;')+'</em></div>'},left=Math.max(0,cur.left);
