@@ -16,3 +16,5 @@ GitHub → Settings → Secrets and variables → Actions altında gereken gizli
 
 Paneldeki “App Store'a geçenler”, `assets/v5.js`'in App Store bağlantısına tıklanınca GoatCounter'a gönderdiği `app-store/<uygulama>/<yer>` olaylarıdır.
 Yeni uygulama eklerken Apple ID'sini oradaki `STORE` listesine de ekleyin.
+
+TL karşılıkları `open.er-api.com` kurlarıyla yaklaşık hesaplanır; bu kaynağı kullanırken paneldeki “Rates By Exchange Rate API” bağlantısı kalmalı.
