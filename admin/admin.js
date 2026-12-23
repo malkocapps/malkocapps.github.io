@@ -8,7 +8,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var nf=new Intl.NumberFormat('tr-TR');
 var cn;try{cn=new Intl.DisplayNames(['tr'],{type:'region'})}catch(e){}
 function country(cc){if(!cc)return '?';try{return (cn&&cn.of(cc.toUpperCase()))||cc}catch(e){return cc}}
-var D=null, state={days:30,app:'',cc:'',kind:'download'}, LOG=[], LOGN=50;
+var D=null, state={days:30,app:'',cc:''}, LOG=[], LOGS={dlog:{kind:'first',n:50},slog:{kind:'sale',n:50}};
 
 /* ---------- şifre çözme ---------- */
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -35,6 +35,7 @@ async function open(pw,remember){
 /* ---------- yardımcılar ---------- */
 function iso(d){return d.toISOString().slice(0,10)}
 function daysBack(n,end){var out=[],e=new Date(end+'T00:00:00Z');for(var i=n-1;i>=0;i--){out.push(iso(new Date(e.getTime()-i*864e5)))}return out}
+function sinceFirst(){var d=lastDay(),f=((D.sales&&D.sales.rows)||[]).reduce(function(m,r){return r[0]<m?r[0]:m},d);return Math.max(1,Math.round((new Date(d)-new Date(f))/864e5)+1)}
 function lastDay(){var ds=Object.keys((D.sales&&D.sales.days)||{}).sort();return ds.length?ds[ds.length-1]:iso(new Date(Date.now()-864e5))}
 function appOf(row,skuMap){if(D.apps[row[1]])return row[1];return skuMap[row[8]]||skuMap[row[7]]||null}
 function tile(label,val,sub){return '<div class="tile"><span>'+esc(label)+'</span><b>'+val+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'}
@@ -153,13 +154,18 @@ function render(){
   var ms=appIds.map(function(a){return {name:D.apps[a].name,color:COLORS[APP_ORDER.indexOf(a)],values:days.map(function(d){return toTL((earnDay[a]||{})[d]||{}).tl})}});
   if(has){stacked($('#m-chart'),days,ms,function(v){return money(v,'TRY')});legend($('#m-legend'),ms)}else{$('#m-chart').innerHTML=wait;$('#m-legend').innerHTML=''}
   bars($('#m-countries'),Object.keys(byCountry).map(function(c){return [country(c)+' ('+nf.format(byCountry[c].all.sold)+' satış)',toTL(byCountry[c].all.earn).tl]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,15),function(v){return money(v,'TRY')});
-  var earnCell=function(t){var o=originals(t.earn);return '<td class="n"><b>'+fmTL(t.earn)+'</b>'+(o?'<br><small class="o">'+o+'</small>':'')+'</td>'};
-  $('#apptable').innerHTML='<tr><th>Uygulama</th><th class="n">Kazancın</th><th class="n">Müşterilerin ödediği</th><th class="n">Ücretli satış</th><th class="n">İade</th><th class="n">İlk indirme</th></tr>'+appIds.map(function(a){var b=byApp[a]||blank();
-    return '<tr><td>'+appCell(a)+'</td>'+earnCell(b)+'<td class="n">'+paidOf(b)+'</td><td class="n">'+num(b.sold)+'</td><td class="n">'+num(b.refund)+'</td><td class="n">'+num(b.download)+'</td></tr>'}).join('');
+  var earnCell=function(t){var o=originals(t.earn);return '<td class="n"><b>'+fmTL(t.earn)+'</b>'+(o?o.indexOf(' · ')<0?'<br><small>'+o+'</small>':'<details><summary>'+o.split(' · ').length+' para birimi</summary>'+o.split(' · ').map(function(x){return '<span>'+x+'</span>'}).join('')+'</details>':'')+'</td>'};
+  // bugüne kadar toplam: dönem, uygulama ve ülke süzgeçlerine bakmaz
+  var life={},sum=blank(),first={};
+  all.forEach(function(r){var a=appOf(r,skuMap);if(!a)return;tally(life[a]=life[a]||blank(),r);tally(sum,r);if((r[5]||r[10])&&r[4]>0&&(!first[a]||r[0]<first[a]))first[a]=r[0]});
+  var lifeRow=function(name,t,f,cls){return '<tr'+(cls||'')+'><td>'+name+'</td>'+earnCell(t)+'<td class="n">'+paidOf(t)+'</td><td class="n">'+num(t.sold)+'</td><td class="n">'+num(t.refund)+'</td><td class="n">'+(f?day(f):'–')+'</td></tr>'};
+  $('#lifetime').innerHTML='<tr><th>Uygulama</th><th class="n">Kazancın</th><th class="n">Müşterilerin ödediği</th><th class="n">Ücretli satış</th><th class="n">İade</th><th class="n">İlk satış</th></tr>'+APP_ORDER.map(function(a){return lifeRow(appCell(a),life[a]||blank(),first[a])}).join('')+lifeRow('Toplam',sum,'',' class="sum"');
+  $('#apptable').innerHTML='<tr><th>Uygulama</th><th class="n">Kazancın</th><th class="n">Müşterilerin ödediği</th><th class="n">Ücretli satış</th><th class="n">İade</th></tr>'+appIds.map(function(a){var b=byApp[a]||blank();
+    return '<tr><td>'+appCell(a)+'</td>'+earnCell(b)+'<td class="n">'+paidOf(b)+'</td><td class="n">'+num(b.sold)+'</td><td class="n">'+num(b.refund)+'</td></tr>'}).join('');
   var pl=Object.keys(prods).map(function(k){return prods[k]}).sort(function(x,y){return toTL(y.t.earn).tl-toTL(x.t.earn).tl});
   $('#products').innerHTML=pl.length?'<tr><th>Ürün</th><th>Uygulama</th><th class="n">Kazancın</th><th class="n">Müşterilerin ödediği</th><th class="n">Satış</th><th class="n">İade</th></tr>'+pl.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+esc(D.apps[p.app].name)+'</td>'+earnCell(p.t)+'<td class="n">'+paidOf(p.t)+'</td><td class="n">'+num(p.t.sold)+'</td><td class="n">'+num(p.t.refund)+'</td></tr>'}).join(''):'<tr><td class="empty">Bu dönemde ücretli satış yok.</td></tr>';
   $('#fxnote').innerHTML=D.fx?'TL tutarları '+day(D.fx.date)+' kuruyla yaklaşık hesaplanır; Apple ödemeyi kendi kuruyla yapar. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>':'TL dışındaki satışların TL karşılığı bir sonraki günlük güncellemeden sonra görünecek.';
-  LOGN=50;renderLog();
+  Object.keys(LOGS).forEach(function(id){LOGS[id].n=50;renderLog(id)});
 
   // puanlar
   var rr=[];appIds.forEach(function(a){var rt=(D.ratings||{})[a]||{};Object.keys(rt).forEach(function(cc){if(rt[cc].count&&inCC(cc))rr.push([a,cc,rt[cc]])})});
@@ -178,13 +184,19 @@ function kindName(g){
   if(g.kind==='iap'||g.sale)return g.n<0?'İade':g.sale?'Satış':'Ücretsiz deneme / hediye';
   return {download:'İlk indirme',redownload:'Yeniden indirme',update:'Güncelleme',restore:'Satın almayı geri yükleme'}[g.kind]||'Diğer';
 }
-function renderLog(){
-  var L=LOG.filter(function(g){return !state.kind||(state.kind==='sale'?g.sale:g.kind===state.kind)}),money=state.kind!=='download';
-  $('#logsum').textContent=L.length?nf.format(L.length)+' kayıt, en yeni üstte':'';
-  $('#log').innerHTML=L.length?'<tr><th>Tarih</th><th>Uygulama</th><th>Ülke</th><th>İşlem</th><th class="n">Adet</th>'+(money?'<th>Ürün</th><th class="n">Müşterinin ödediği</th><th class="n">Kazancın</th>':'')+'</tr>'+L.slice(0,LOGN).map(function(g){
-    var amt=function(m){var o=originals(m),t=fmTL(m);return Object.keys(m).length?t+(o&&o!==t?' <small>('+o+')</small>':''):'–'};
-    return '<tr><td>'+day(g.d,state.days>90?null:{day:'numeric',month:'short',weekday:'short'})+'</td><td>'+appCell(g.a)+'</td><td>'+esc(country(g.cc))+'</td><td>'+kindName(g)+'</td><td class="n">'+nf.format(g.n)+'</td>'+(money?'<td>'+esc(g.prod||'–')+'</td><td class="n">'+amt(g.paid)+'</td><td class="n">'+amt(g.earn)+'</td>':'')+'</tr>'}).join(''):'<tr><td class="empty">Bu dönemde kayıt yok.</td></tr>';
-  $('#logmore').hidden=L.length<=LOGN;
+var SHOW={
+  first:function(g){return g.kind==='download'},
+  all:function(g){return /^(download|redownload|update)$/.test(g.kind)},
+  sale:function(g){return g.sale},
+  free:function(g){return g.kind==='iap'&&!g.sale}
+};
+function renderLog(id){
+  var v=LOGS[id],box=$('#'+id),L=LOG.filter(SHOW[v.kind]),cash=id==='slog';
+  box.querySelector('.sum').textContent=L.length?nf.format(L.length)+' kayıt, en yeni üstte':'';
+  var amt=function(m){var o=originals(m),t=fmTL(m);return Object.keys(m).length?t+(o&&o!==t?' <small>('+o+')</small>':''):'–'};
+  box.querySelector('table').innerHTML=L.length?'<tr><th>Tarih</th><th>Uygulama</th><th>Ülke</th><th>İşlem</th><th class="n">Adet</th>'+(cash?'<th class="n">Kazancın</th><th class="n">Müşterinin ödediği</th><th>Ürün</th>':'')+'</tr>'+L.slice(0,v.n).map(function(g){
+    return '<tr><td>'+day(g.d,state.days>90?null:{day:'numeric',month:'short',weekday:'short'})+'</td><td>'+appCell(g.a)+'</td><td>'+esc(country(g.cc))+'</td><td>'+kindName(g)+'</td><td class="n">'+nf.format(g.n)+'</td>'+(cash?'<td class="n">'+amt(g.earn)+'</td><td class="n">'+amt(g.paid)+'</td><td>'+esc(g.prod||'–')+'</td>':'')+'</tr>'}).join(''):'<tr><td class="empty">Bu dönemde kayıt yok.</td></tr>';
+  box.querySelector('.more').hidden=L.length<=v.n;
 }
 
 /* ---------- web sitesi ---------- */
@@ -239,12 +251,18 @@ function siteControl(){
 document.addEventListener('DOMContentLoaded',function(){
   $('#lf').addEventListener('submit',function(e){e.preventDefault();open($('#pw').value,$('#rem').checked)});
   $('#logout').addEventListener('click',function(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(_){}location.reload()});
-  $('#range').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.days=+b.dataset.d;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+  $('#range').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.days=+b.dataset.d||sinceFirst();this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});render()});
   $('#appf').addEventListener('change',function(){state.app=this.value;render()});
   $('#ccf').addEventListener('change',function(){state.cc=this.value;render()});
   $('#pivot').addEventListener('click',function(e){var b=e.target.closest('.cc');if(!b)return;state.cc=state.cc===b.dataset.cc?'':b.dataset.cc;$('#ccf').value=state.cc;render()});
-  $('#logkind').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.kind=b.dataset.k;LOGN=50;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});renderLog()});
-  $('#logmore').addEventListener('click',function(){LOGN+=100;renderLog()});
+  Object.keys(LOGS).forEach(function(id){var box=$('#'+id),v=LOGS[id];
+    box.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;v.kind=b.dataset.k;v.n=50;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});renderLog(id)});
+    box.querySelector('.more').addEventListener('click',function(){v.n+=100;renderLog(id)})});
+  $('#tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('[data-tab]').forEach(function(x){x.hidden=x.dataset.tab!==t});
+    document.querySelector('.filters').hidden=t==='check';$('#range').hidden=t==='rev';$('#appf').hidden=$('#ccf').hidden=t==='site';
+    scrollTo(0,0);render()});   // grafikler ancak görünürken doğru genişliği alır
   var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(D)render()},200)});
   var pw=null;try{pw=sessionStorage.getItem(KEY)||localStorage.getItem(KEY)}catch(_){}
   if(pw)open(pw,false);
