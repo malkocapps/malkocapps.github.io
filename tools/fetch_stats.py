@@ -238,24 +238,42 @@ def review_entries(cc, aid, forms=REVIEW_FEEDS):
     return []
 
 
+KEEP_DAYS = 14   # akışta görünmeyen yorum en çok bu kadar gün korunur (silinmiş yorum sitede kalmasın)
+
+
 def fetch_reviews(countries, per_app=20, ratings=None, prev=None):
     """ratings verilirse akışın diğer yazılışları yalnızca uygulamanın oy aldığı ülkelerde denenir.
-    Bir uygulama için hiç yorum gelmezse önceki çalışmanın yorumları (prev) korunur."""
+    Akış bir ülke için boş gelirse o ülkenin önceki çalışmada görülen yorumları (prev) KEEP_DAYS gün korunur;
+    Apple'ın akışı aynı gün içinde bile bir dolu bir boş geldiği için yorumlar sitede gidip gelmesin."""
+    today = dt.date.today()
     out, kept = {}, 0
     for aid in APPS:
+        old = (prev or {}).get(aid) or []
         items = []
         for cc in countries:
             voted = ratings is None or ((ratings.get(aid) or {}).get(cc) or {}).get("count")
-            for e in review_entries(cc, aid, REVIEW_FEEDS if voted else REVIEW_FEEDS[:1]):
-                items.append({"cc": cc, "rating": int(e["im:rating"]["label"]), "title": e.get("title", {}).get("label", ""),
-                              "text": e.get("content", {}).get("label", "")[:600], "author": e.get("author", {}).get("name", {}).get("label", ""),
-                              "version": e.get("im:version", {}).get("label", ""), "date": e.get("updated", {}).get("label", "")})
+            got = [{"cc": cc, "rating": int(e["im:rating"]["label"]), "title": e.get("title", {}).get("label", ""),
+                    "text": e.get("content", {}).get("label", "")[:600], "author": e.get("author", {}).get("name", {}).get("label", ""),
+                    "version": e.get("im:version", {}).get("label", ""), "date": e.get("updated", {}).get("label", ""),
+                    "seen": today.isoformat()}
+                   for e in review_entries(cc, aid, REVIEW_FEEDS if voted else REVIEW_FEEDS[:1])]
+            if not got:
+                for o in old:
+                    if o.get("cc") != cc:
+                        continue
+                    o.setdefault("seen", today.isoformat())
+                    try:
+                        age = (today - dt.date.fromisoformat(o["seen"])).days
+                    except ValueError:
+                        age = KEEP_DAYS + 1
+                    if age <= KEEP_DAYS:
+                        got.append(o)
+                kept += bool(got)
+            items += got
         items.sort(key=lambda x: x["date"], reverse=True)
-        if not items and (prev or {}).get(aid):
-            items, kept = prev[aid], kept + 1
         out[aid] = items[:per_app]
     if kept:
-        log(f"  yorum akışı boş geldi, önceki yorumlar korundu: {kept} uygulama")
+        log(f"  yorum akışı boş geldi, önceki yorumlar korundu: {kept} uygulama/ülke")
     return out
 
 
