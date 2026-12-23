@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=3">
+<link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -33,6 +33,8 @@
 <section data-tab="home" hidden>
 <div class="tiles" id="totals"></div>
 <div class="apps" id="cards"></div>
+<h2>Ay ay kazanç</h2>
+<div class="card"><div class="tw"><table id="hmonths" class="fix"></table></div><p class="fine">Her ay yalnızca o ayın kazancıdır, önceki aylar eklenmez. Apple payı ve vergiler düşülmüş tutarlar.</p></div>
 </section>
 
 <section data-tab="app" hidden>
@@ -53,7 +55,8 @@
 
 <h2>Satış ve kazanç</h2>
 <div class="tiles" id="mtiles"></div>
-<div class="card"><h3>Satılan ürünler</h3><div class="tw"><table id="products" class="fix"></table></div><p class="fine" id="fxnote"></p></div>
+<div class="card"><h3>Ay ay <small>(her ay yalnızca o ayın rakamı; yukarıdaki dönem seçiminden etkilenmez)</small></h3><div class="tw"><table id="months" class="fix"></table></div></div>
+<div class="card"><h3>Satılan ürünler <small>(seçilen dönem)</small></h3><div class="tw"><table id="products" class="fix"></table></div><p class="fine" id="fxnote"></p></div>
 
 <h2>Puan ve yorumlar</h2>
 <div class="grid2">
@@ -104,5 +107,5 @@
 </div>
 </main>
 <div id="tip" class="tip" hidden></div>
-<script src="admin.js?v=3"></script>
+<script src="admin.js?v=4"></script>
 </body></html>

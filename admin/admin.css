@@ -43,6 +43,7 @@ h3{font-size:15px;margin-bottom:12px}h3 small{font-weight:500;color:var(--mut)}
 .step em{font-style:normal;font-size:12px;color:var(--mut)}
 .step:not(.out)+.step:not(.out)::before{content:"›";position:absolute;left:-11px;top:50%;transform:translateY(-50%);width:10px;text-align:center;font-weight:700;color:var(--mut)}
 .step.out{background:#fff8f2;border-color:#ffd9bd}
+tr.sum td{border-top:2px solid var(--navy);font-weight:700;color:var(--ink)}
 .chead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.chead h3{margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
 .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}

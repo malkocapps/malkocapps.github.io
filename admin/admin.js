@@ -107,6 +107,12 @@ function appRows(a){var all=salesRows(),m={};all.forEach(function(r){if(D.apps[r
 function info(a){var t=(D.ratings||{})[a]||{},n=0,s=0;Object.keys(t).forEach(function(c){if(t[c].count){n+=t[c].count;s+=t[c].avg*t[c].count}});var b=t.tr||t.us||{};return {n:n,avg:n?s/n:0,version:b.version,released:(b.released||'').slice(0,10)}}
 function stars(i){return i.n?i.avg.toFixed(1).replace('.',',')+' ★ <small>('+nf.format(i.n)+' oy)</small>':'Henüz puan yok'}
 
+/* ---------- ay ay ---------- */
+function monthName(k,end){return new Date(k+'-01T00:00:00Z').toLocaleDateString('tr-TR',{month:'long',year:'numeric',timeZone:'UTC'})+(k===end.slice(0,7)?' <small>(devam ediyor)</small>':'')}
+/* ilk kayıttan son güne kadar bütün aylar, en yenisi üstte; kaydı olmayan ay da sıfır olarak görünür */
+function monthKeys(first,end){var out=[],y=+first.slice(0,4),m=+first.slice(5,7);while(true){var k=y+'-'+(m<10?'0':'')+m;if(k>end.slice(0,7))break;out.unshift(k);if(++m>12){m=1;y++}}return out}
+function earnTd(m){return '<td class="n">'+(Object.keys(m).length?fmTL(m):num(0))+'</td>'}
+
 /* ---------- sayfa seçimi: # = uygulamalar, #<anahtar> = tek uygulama, #site, #kontrol ---------- */
 function route(){
   var h=location.hash.slice(1),id=APP_ORDER.filter(function(a){return D.apps[a]&&D.apps[a].key===h})[0]||'',tab=id?'app':h==='site'?'site':h==='kontrol'?'check':'home';
@@ -132,6 +138,11 @@ function renderHome(){
     return '<a class="appc" href="#'+D.apps[a].key+'" style="--ac:'+COLORS[APP_ORDER.indexOf(a)]+'"><div class="ah">'+icon(a,'big')+'<div><b>'+esc(D.apps[a].name)+'</b><span>'+stars(i)+'</span></div><i class="go">›</i></div>'+
       '<dl>'+(any?'<div><dt>Sayfasına giren</dt><dd>'+nf.format(t.view)+'</dd></div>':'')+'<div><dt>İndirme</dt><dd>'+nf.format(t.download)+'</dd></div><div><dt>Ücretli satış</dt><dd>'+nf.format(t.sold)+'</dd></div><div><dt>Kazanç</dt><dd>'+tl0(t.earn)+'</dd></div></dl>'+
       spark(days.map(function(d){return Math.max(0,per[d]||0)}))+'<p>Son 30 günde '+nf.format(last)+' indirme</p></a>'}).join('');
+  // ay ay kazanç: satırlar ay, sütunlar uygulama
+  var end=lastDay(),apps=APP_ORDER.filter(function(a){return D.apps[a]}),per={},tot={},firstDay=end;
+  apps.forEach(function(a){appRows(a).forEach(function(r){if(r[0]<firstDay)firstDay=r[0];if(!r[5])return;var k=r[0].slice(0,7);per[k]=per[k]||{};add(per[k][a]=per[k][a]||{},r[6],r[5]);add(per[k].all=per[k].all||{},r[6],r[5]);add(tot[a]=tot[a]||{},r[6],r[5]);add(tot.all=tot.all||{},r[6],r[5])})});
+  $('#hmonths').innerHTML=salesRows().length?'<tr><th>Ay</th>'+apps.map(function(a){return '<th class="n">'+esc(D.apps[a].name)+'</th>'}).join('')+'<th class="n">Toplam</th></tr>'+monthKeys(firstDay,end).map(function(k){var p=per[k]||{};
+    return '<tr><td>'+monthName(k,end)+'</td>'+apps.map(function(a){return earnTd(p[a]||{})}).join('')+'<td class="n"><b>'+fmTL(p.all||{})+'</b></td></tr>'}).join('')+'<tr class="sum"><td>Toplam</td>'+apps.map(function(a){return earnTd(tot[a]||{})}).join('')+'<td class="n">'+fmTL(tot.all||{})+'</td></tr>':'<tr><td class="empty">Henüz veri yok.</td></tr>';
   $('#totals').innerHTML=(any?tile("App Store'da görülme",nf.format(sum.seen)):'')+tile('Toplam indirme',nf.format(sum.download))+tile('Ücretli satış',nf.format(sum.sold))+tile('Toplam kazanç',tileTL(sum.earn));
 }
 function tl0(m){var t=toTL(m);return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(t.tl)+(t.rest.length?' +':'')}
@@ -197,6 +208,13 @@ function renderApp(){
   // satış ve kazanç
   var paidKnown=salesRows().some(function(r){return r.length>10}),ce=toTL(cur.earn).tl,pe=toTL(prev.earn).tl;
   $('#mtiles').innerHTML=tile('Kazanç <small>(Apple payı ve vergiler düşülmüş)</small>',tileTL(cur.earn),pe>0?dlt(ce,pe):'')+tile('Müşterilerin ödediği',paidKnown?tileTL(cur.paid):'–')+tile('Ücretli satış',nf.format(cur.sold),dlt(cur.sold,prev.sold))+tile('İade',nf.format(cur.refund));
+  // ay ay (dönem seçiminden bağımsız)
+  var mo={},mt=blank();
+  rows.forEach(function(r){tally(mo[r[0].slice(0,7)]=mo[r[0].slice(0,7)]||blank(),r);tally(mt,r)});
+  views.forEach(function(r){tallyView(mo[r[0].slice(0,7)]=mo[r[0].slice(0,7)]||blank(),r);tallyView(mt,r)});
+  var vm=views.reduce(function(m,r){return r[0]<m?r[0]:m},'9').slice(0,7);   // Apple'ın veri vermeye başladığı ay; öncesi 0 değil, bilinmiyor
+  var mrow=function(name,t,cls,k){return '<tr'+(cls||'')+'><td>'+name+'</td>'+earnTd(t.earn)+'<td class="n">'+(paidKnown?Object.keys(t.paid).length?fmTL(t.paid):num(0):'–')+'</td><td class="n">'+num(t.sold)+'</td><td class="n">'+num(t.refund)+'</td><td class="n">'+num(t.download)+'</td>'+(hasV?'<td class="n">'+(k&&k<vm?'–':num(t.view))+'</td>':'')+'</tr>'};
+  $('#months').innerHTML=rows.length||views.length?'<tr><th>Ay</th><th class="n">Kazanç</th><th class="n">Müşterilerin ödediği</th><th class="n">Ücretli satış</th><th class="n">İade</th><th class="n">İndirme</th>'+(hasV?'<th class="n">Sayfaya giren</th>':'')+'</tr>'+monthKeys(first,end).map(function(k){return mrow(monthName(k,end),mo[k]||blank(),'',k)}).join('')+mrow('Toplam',mt,' class="sum"'):'<tr><td class="empty">Henüz veri yok.</td></tr>';
   var pl=Object.keys(prods).sort(function(x,y){return toTL(prods[y].earn).tl-toTL(prods[x].earn).tl});
   $('#products').innerHTML=pl.length?'<tr><th>Ürün</th><th class="n">Kazanç</th><th class="n">Müşterilerin ödediği</th><th class="n">Satış</th><th class="n">İade</th></tr>'+pl.map(function(k){var t=prods[k],o=originals(t.earn),os=o?o.split(' · '):[];
     return '<tr><td>'+esc(k)+'</td><td class="n"><b>'+fmTL(t.earn)+'</b>'+(os.length===1?'<br><small>'+o+'</small>':os.length?'<details><summary>'+os.length+' para birimi</summary>'+os.map(function(x){return '<span>'+x+'</span>'}).join('')+'</details>':'')+'</td><td class="n">'+(paidKnown?fmTL(t.paid):'–')+'</td><td class="n">'+num(t.sold)+'</td><td class="n">'+num(t.refund)+'</td></tr>'}).join(''):'<tr><td class="empty">Bu dönemde ücretli satış yok.</td></tr>';
