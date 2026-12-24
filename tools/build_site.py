@@ -18,6 +18,7 @@ sonra çalıştırın:
     python3 tools/build_site.py
 """
 import os
+import posixpath
 import re
 import shutil
 
@@ -49,10 +50,19 @@ PAGES = {
     "guides/screen-time-into-speaking-practice.html": ("/guides/screen-time-into-speaking-practice.html", "Çocuğun ekran süresini daha aktif hale getirmek isteyen ebeveynler için kısa, oyunlu konuşma ve dikkat fikirleri."),
     "guides/kpss-study-plan-iphone.html": ("/guides/kpss-study-plan-iphone.html", "iPhone'unda kısa pratik oturumlarıyla KPSS'ye hazırlanmak için basit ve gerçekçi bir günlük rutin."),
     "terms.html": ("/terms.html", "Malkoç Apps web sitesi ve iOS uygulamaları için kullanım koşulları."),
+    "about.html": ("/about.html", "Malkoç Apps'in hikâyesi: gündelik ihtiyaçlardan doğan beş iOS uygulaması ve Temmuz 2026'dan bugüne gerçek tarihlerle kilometre taşları."),
+    "updates.html": ("/updates.html", "Malkoç Apps uygulamalarının bütün sürüm notları: Akıcı Konuş AI, Heybe, Göz Kulak, MiniSes ve Kadroya, doğrudan App Store'dan."),
 }
 # İngilizce ve Türkçe dışında dilleri de olan sayfalar: kaynak dosya -> diller.
 # Her dil /<dil>/<yol> adresinde yayınlanır; metinler tools/i18n/<klasör>.json içindedir.
-MORE = {"fluent-speak/index.html": ["de", "es", "fr", "ar"]}
+MORE = {
+    "index.html": ["de", "es", "fr", "ar"],
+    "fluent-speak/index.html": ["de", "es", "fr", "ar"],
+    "heybe/index.html": ["de", "es", "fr", "ar"],
+}
+# Mağazada her dilde ayrı ekran görüntüsü olan uygulamalar (dosya adı öneki). Bunların görseli eksikse derleme durur;
+# diğer uygulamaların o dilde mağaza görseli yoktur, sayfada İngilizce mağazadaki görsel kalır.
+LOCAL_SHOTS = ("ak_",)
 LANG_NAMES = {"en": "English", "tr": "Türkçe", "de": "Deutsch", "es": "Español", "fr": "Français", "ar": "العربية"}
 OG_LOCALE = {"de": "de_DE", "es": "es_ES", "fr": "fr_FR", "ar": "ar_AR"}
 RTL = {"ar"}
@@ -218,14 +228,74 @@ def page_langs(html, path, more, cur=None, note=""):
     return re.sub(r'<p class="faqmore pagelangs">.*?</p>', lambda m: block, html, count=1, flags=re.S)
 
 
+SPAN_TAG = re.compile(r"<(/?)span\b[^>]*>")
+
+
+def sub_spans(html, lang, fn):
+    """<span lang="..."> öğelerini (içlerinde başka span olsa da) fn(iç metin) sonucuyla değiştirir."""
+    out, pos = [], 0
+    for m in re.finditer(r'<span lang="%s">' % lang, html):
+        if m.start() < pos:
+            continue
+        depth = 1
+        for t in SPAN_TAG.finditer(html, m.end()):
+            depth += -1 if t.group(1) else 1
+            if not depth:
+                out.append(html[pos:m.start()])
+                out.append(fn(html[m.end():t.start()]))
+                pos = t.end()
+                break
+        else:
+            raise SystemExit("Kapanmayan span: " + html[m.start():m.start() + 80])
+    return "".join(out) + html[pos:]
+
+
+def localized(lang):
+    """Bu dilde sürümü olan sayfaların yolları, ör. {"/", "/fluent-speak/", "/heybe/"}."""
+    return {PAGES[s][0] for s, ls in MORE.items() if lang in ls}
+
+
+def relink(html, path, lang):
+    """Sayfa /<dil>/<yol> adresinde yayınlanır: göreli bağlantılar yeni konuma göre yeniden yazılır.
+    Bu dilde sürümü olan sayfalara giden bağlantılar dilde kalır, diğerleri İngilizce siteye gider."""
+    here = posixpath.dirname(path) or "/"
+    new_here = "/" + lang + (here if here != "/" else "")
+    loc = localized(lang)
+
+    def fix(m):
+        url = m.group(2)
+        if not url or re.match(r"(?:[a-z][a-z0-9+.-]*:|/|#|\?)", url, re.I):
+            return m.group(0)
+        target, tail = re.match(r"([^?#]*)(.*)", url, re.S).groups()
+        absu = posixpath.normpath(posixpath.join(here, target))
+        if target.endswith("/") and absu != "/":
+            absu += "/"
+        if absu in loc:
+            absu = "/" + lang + absu
+        rel = posixpath.relpath(absu, new_here)
+        if absu.endswith("/") and not rel.endswith("/"):
+            rel += "/"
+        return '%s="%s%s"' % (m.group(1), rel, tail)
+
+    return re.sub(r'\b(src|href)="([^"]*)"', fix, html)
+
+
 def to_lang(html, src, path, lang, more):
     """İngilizce kaynak sayfadan tek dilli (de, es, fr, ar...) sürüm üretir.
     Metinler tools/i18n/<klasör>.json dosyasından gelir; eksik çeviri varsa derleme durur."""
     import html as H
     import json
-    key = src.split("/")[0]
-    data = json.load(open(os.path.join(ROOT, "tools", "i18n", key + ".json"), encoding="utf-8"))
-    T, M = data["text"], data["meta"]
+    key = src.split("/")[0] if "/" in src else "home"
+    i18n = os.path.join(ROOT, "tools", "i18n")
+    data = json.load(open(os.path.join(i18n, key + ".json"), encoding="utf-8"))
+    # Ortak metinler (menü, alt bilgi, uygulama adları) her dosyada yinelenmez: sayfanın kendi dosyasında
+    # olmayan metin diğer dosyalardan alınır.
+    T = {}
+    for fn in sorted(os.listdir(i18n)):
+        if fn.endswith(".json") and fn != key + ".json":
+            T.update(json.load(open(os.path.join(i18n, fn), encoding="utf-8"))["text"])
+    T.update(data["text"])
+    M = data["meta"]
     missing = []
 
     def tr(en):
@@ -239,14 +309,15 @@ def to_lang(html, src, path, lang, more):
     html = re.sub(r'<div class="wn reveal" data-wn="[^"]*" hidden></div>\n?', "", html)
     html = page_langs(html, path, more, lang, M["note"][lang])
     # Türkçe metin ve görseller çıkar, İngilizce metnin yerine çeviri gelir
-    html = re.sub(r'<span lang="tr">(?:(?!<span).)*?</span>', "", html, flags=re.S)
+    html = sub_spans(html, "tr", lambda inner: "")
     html = re.sub(r'<img [^>]*\blang="?tr"?[ >][^>]*>|<img [^>]*\blang="?tr"?>', "", html)
-    html = re.sub(
-        r'<span lang="en">((?:(?!<span).)*?)</span>',
-        lambda m: '<span lang="%s">%s</span>' % (lang, tr(m.group(1))),
-        html,
-        flags=re.S,
-    )
+    html = sub_spans(html, "en", lambda inner: '<span lang="%s">%s</span>' % (lang, tr(inner)))
+    # haritadaki ülke adları (SVG metni)
+    html = re.sub(r'<tspan lang="tr">[^<]*</tspan>', "", html)
+    html = re.sub(r'<tspan lang="en">([^<]*)</tspan>', lambda m: '<tspan lang="%s">%s</tspan>' % (lang, tr(m.group(1))), html)
+    # yalnızca bu dilde gösterilecek kısa not (ör. uygulama o ülkenin mağazasında yoksa)
+    note = M.get("hero_note", {}).get(lang)
+    html = html.replace("<!--snote-->", '<p class="snote">%s</p>' % note if note else "")
 
     def img(mo):
         tag = mo.group(0)
@@ -260,11 +331,12 @@ def to_lang(html, src, path, lang, more):
                 rel = rel[: -len("-en" + ext)] + "-" + lang + ext
                 w, h = re.search(r'<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', open(cand, encoding="utf-8").read()).groups()
                 tag = re.sub(r' width="\d+"', ' width="%d"' % round(float(w) / float(h) * 48), tag)
-        else:  # ekran görüntüsü: <ad>_<dil>.<uzantı>
+        else:  # ekran görüntüsü: <ad>_<dil>.<uzantı>; o dilde mağaza görseli olmayan uygulamada İngilizcesi kalır
             cand = base + "_" + lang + ext
-            if not os.path.exists(cand):
+            if os.path.exists(cand):
+                rel = rel[: -len(ext)] + "_" + lang + ext
+            elif os.path.basename(base).startswith(LOCAL_SHOTS):
                 raise SystemExit("Görsel yok: " + cand)
-            rel = rel[: -len(ext)] + "_" + lang + ext
         tag = tag.replace(srcm.group(0), 'src="%s"' % rel)
         tag = re.sub(r'\blang="?en"?', 'lang="%s"' % lang, tag)
         altm = re.search(r'alt="([^"]+)"', tag)
@@ -310,11 +382,10 @@ def to_lang(html, src, path, lang, more):
         count=1,
         flags=re.S,
     )
-    # Sayfa bir klasör daha derinde; diğer sayfaların bu dilde sürümü olmadığı için bağlantılar İngilizce siteye gider
-    html = re.sub(r'((?:src|href)=")\.\./', r"\1../../", html)
-    me = path.strip("/")  # sayfanın kendine verdiği bağlantı bu dilde kalır
-    html = html.replace('href="../../%s/"' % me, 'href="../%s/"' % me)
+    html = relink(html, path, lang)
     rtl = ' dir="rtl"' if lang in RTL else ""
+    if rtl:  # "@malkocapps" sağdan sola metinde "malkocapps@" görünmesin
+        html = re.sub(r">(@[\w.]+)<", r"><bdi>\1</bdi><", html)
     html = re.sub(r"<html[^>]*>", '<html lang="%s"%s data-lang="%s" data-fixed="%s">' % (lang, rtl, lang, lang), html, count=1)
     return html
 
@@ -333,6 +404,8 @@ def main():
         html = hreflang(html, path, more)
         if more:
             html = page_langs(html, path, more)
+        base = html  # diğer diller için kaynak (not yer tutucusuyla)
+        html = html.replace("<!--snote-->", "")
         en = set_html_tag(lazy(html, "en"), "en", "/tr" + path, more)
         en = faq_jsonld(og_image(en, src, "en"), "en")
         out = os.path.join(ROOT, src)
@@ -346,7 +419,7 @@ def main():
         open(out, "w", encoding="utf-8").write(only_lang(tr, "tr"))
 
         for lang in more:
-            x = lazy(to_lang(html, src, path, lang, more), lang)
+            x = lazy(to_lang(base, src, path, lang, more), lang)
             x = faq_jsonld(og_image(x, src, lang), lang)
             out = os.path.join(ROOT, lang, src)
             os.makedirs(os.path.dirname(out), exist_ok=True)

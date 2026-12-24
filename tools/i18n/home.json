@@ -1,0 +1,529 @@
+{
+ "_": "Ana sayfanın Almanca, İspanyolca, Fransızca ve Arapça metinleri. Anahtar = tools/src/index.tpl içindeki İngilizce metin (görsel açıklamaları dahil). Menü, alt bilgi ve uygulama adları gibi ortak metinler fluent-speak.json ve heybe.json dosyalarından alınır. Kaynakta bir İngilizce metin değişirse anahtarı da değiştirin; eksik çeviri olursa tools/build_site.py durur.",
+ "meta": {
+  "title": {
+   "de": "Malkoç Apps: iOS-Apps, die den Alltag leichter machen",
+   "es": "Malkoç Apps: apps para iOS que hacen más ligera la vida diaria",
+   "fr": "Malkoç Apps : des apps iOS qui allègent le quotidien",
+   "ar": "Malkoç Apps: تطبيقات iOS تجعل الحياة اليومية أخف"
+  },
+  "description": {
+   "de": "Malkoç Apps ist das unabhängige iOS-Studio hinter Flüssig Sprechen AI, MiniSes, Heybe, Göz Kulak und Kadroya.",
+   "es": "Malkoç Apps es el estudio independiente de iOS que está detrás de Habla Fluida AI, MiniSes, Heybe, Göz Kulak y Kadroya.",
+   "fr": "Malkoç Apps est le studio iOS indépendant à l'origine de Parler Fluide AI, MiniSes, Heybe, Göz Kulak et Kadroya.",
+   "ar": "Malkoç Apps استوديو iOS مستقل يقف وراء تحدث بطلاقة AI و MiniSes و Heybe و Göz Kulak و Kadroya."
+  },
+  "note": {
+   "de": "Einige Seiten dieser Website gibt es nur auf Englisch und Türkisch.",
+   "es": "Algunas páginas de este sitio solo están en inglés y turco.",
+   "fr": "Certaines pages de ce site n'existent qu'en anglais et en turc.",
+   "ar": "بعض صفحات هذا الموقع متاحة بالإنجليزية والتركية فقط."
+  }
+ },
+ "text": {
+  "Speak at your own pace.": {
+   "de": "Sprich in deinem Tempo.",
+   "es": "Habla a tu ritmo.",
+   "fr": "Parle à ton rythme.",
+   "ar": "تحدّث بالسرعة التي تناسبك."
+  },
+  "Breathing, rhythm and a private AI coach for people who stutter. In 18 languages.": {
+   "de": "Atmung, Rhythmus und ein persönlicher KI-Coach für Menschen, die stottern. In 18 Sprachen.",
+   "es": "Respiración, ritmo y un coach personal de IA para personas que tartamudean. En 18 idiomas.",
+   "fr": "Respiration, rythme et un coach IA personnel pour les personnes qui bégaient. En 18 langues.",
+   "ar": "تنفّس وإيقاع ومدرب شخصي بالذكاء الاصطناعي لمن يتلعثمون. بـ 18 لغة."
+  },
+  "Discover": {
+   "de": "Entdecken",
+   "es": "Descubrir",
+   "fr": "Découvrir",
+   "ar": "اكتشف"
+  },
+  "Open any archive. Lock it with <span class=\"nb\">AES-256</span>.": {
+   "de": "Öffne jedes Archiv. Sichere es mit <span class=\"nb\">AES-256</span>.",
+   "es": "Abre cualquier archivo. Protégelo con <span class=\"nb\">AES-256</span>.",
+   "fr": "Ouvre toutes les archives. Verrouille-les avec <span class=\"nb\">AES-256</span>.",
+   "ar": "افتح أي أرشيف. واقفله بتشفير <span class=\"nb\">AES-256</span>."
+  },
+  "Zip, RAR, 7z and PDF tools on iPhone, iPad and Mac. Fast, private, no account needed.": {
+   "de": "Zip, RAR, 7z und PDF-Werkzeuge auf iPhone, iPad und Mac. Schnell, privat, ohne Account.",
+   "es": "Zip, RAR, 7z y herramientas PDF en iPhone, iPad y Mac. Rápido, privado y sin necesidad de cuenta.",
+   "fr": "Zip, RAR, 7z et outils PDF sur iPhone, iPad et Mac. Rapide, privé, sans compte.",
+   "ar": "Zip و RAR و 7z وأدوات PDF على iPhone و iPad و Mac. سريع وخاص ولا يحتاج إلى حساب."
+  },
+  "Far away, never out of touch.": {
+   "de": "Weit weg und doch ganz nah.",
+   "es": "Lejos, pero siempre cerca.",
+   "fr": "Loin, mais toujours proche.",
+   "ar": "بعيد عنهم، لكنك دائمًا بقربهم."
+  },
+  "Medication reminders, an emergency button and a private family circle.": {
+   "de": "Medikamenten-Erinnerungen, ein Notfallknopf und ein privater Familienkreis.",
+   "es": "Recordatorios de medicación, un botón de emergencia y un círculo familiar privado.",
+   "fr": "Rappels de médicaments, un bouton d'urgence et un cercle familial privé.",
+   "ar": "تذكير بالأدوية، وزر للطوارئ، ودائرة عائلية خاصة."
+  },
+  "Little voices, big progress.": {
+   "de": "Kleine Stimmen, große Fortschritte.",
+   "es": "Voces pequeñas, grandes avances.",
+   "fr": "Petites voix, grands progrès.",
+   "ar": "أصوات صغيرة، وتقدّم كبير."
+  },
+  "16 worlds of speech games where children play by saying words out loud.": {
+   "de": "16 Welten voller Sprachspiele, in denen Kinder spielen, indem sie Wörter laut aussprechen.",
+   "es": "16 mundos de juegos de habla en los que los niños juegan diciendo palabras en voz alta.",
+   "fr": "16 mondes de jeux de parole où les enfants jouent en prononçant des mots à voix haute.",
+   "ar": "16 عالمًا من ألعاب النطق يلعب فيها الأطفال بنطق الكلمات بصوت مسموع."
+  },
+  "NEW": {
+   "de": "NEU",
+   "es": "NUEVO",
+   "fr": "NOUVEAU",
+   "ar": "جديد"
+  },
+  "Your exam plan, ready every day.": {
+   "de": "Dein Prüfungsplan, jeden Tag bereit.",
+   "es": "Tu plan de examen, listo cada día.",
+   "fr": "Ton plan de révision, prêt chaque jour.",
+   "ar": "خطة اختبارك جاهزة كل يوم."
+  },
+  "Daily plan, explained questions and an on-device AI tutor for Türkiye's KPSS, AGS, ALES and DGS exams.": {
+   "de": "Tagesplan, erklärte Fragen und ein KI-Tutor direkt auf dem Gerät für die türkischen Prüfungen KPSS, AGS, ALES und DGS.",
+   "es": "Plan diario, preguntas explicadas y un tutor de IA en el dispositivo para los exámenes KPSS, AGS, ALES y DGS de Turquía.",
+   "fr": "Plan quotidien, questions expliquées et tuteur IA sur l'appareil pour les examens turcs KPSS, AGS, ALES et DGS.",
+   "ar": "خطة يومية وأسئلة مشروحة ومعلّم ذكاء اصطناعي يعمل على الجهاز لاختبارات KPSS و AGS و ALES و DGS في تركيا."
+  },
+  "Our apps": {
+   "de": "Unsere Apps",
+   "es": "Nuestras apps",
+   "fr": "Nos apps",
+   "ar": "تطبيقاتنا"
+  },
+  "App Store": {
+   "de": "App Store",
+   "es": "App Store",
+   "fr": "App Store",
+   "ar": "App Store"
+  },
+  "Five apps. One promise: make life lighter.": {
+   "de": "Fünf Apps. Ein Versprechen: das Leben leichter machen.",
+   "es": "Cinco apps. Una promesa: hacer la vida más ligera.",
+   "fr": "Cinq apps. Une promesse : rendre la vie plus légère.",
+   "ar": "خمسة تطبيقات. ووعد واحد: أن نجعل الحياة أخف."
+  },
+  "Each app solves one real problem, and solves it with care.": {
+   "de": "Jede App löst ein echtes Problem, und zwar mit Sorgfalt.",
+   "es": "Cada app resuelve un problema real, y lo hace con cuidado.",
+   "fr": "Chaque app résout un vrai problème, et le fait avec soin.",
+   "ar": "كل تطبيق يحل مشكلة حقيقية واحدة، ويحلّها بعناية."
+  },
+  "All apps": {
+   "de": "Alle Apps",
+   "es": "Todas",
+   "fr": "Toutes",
+   "ar": "الكل"
+  },
+  "Health &amp; care": {
+   "de": "Gesundheit &amp; Pflege",
+   "es": "Salud y cuidado",
+   "fr": "Santé et soin",
+   "ar": "الصحة والرعاية"
+  },
+  "Kids": {
+   "de": "Kinder",
+   "es": "Niños",
+   "fr": "Enfants",
+   "ar": "الأطفال"
+  },
+  "Education": {
+   "de": "Bildung",
+   "es": "Educación",
+   "fr": "Éducation",
+   "ar": "التعليم"
+  },
+  "Tools": {
+   "de": "Werkzeuge",
+   "es": "Herramientas",
+   "fr": "Outils",
+   "ar": "الأدوات"
+  },
+  "Details": {
+   "de": "Details",
+   "es": "Ver más",
+   "fr": "Détails",
+   "ar": "التفاصيل"
+  },
+  "Download on the": {
+   "de": "Laden im",
+   "es": "Consíguelo en el",
+   "fr": "Télécharger dans l'",
+   "ar": "تنزيل من"
+  },
+  "7 languages": {
+   "de": "7 Sprachen",
+   "es": "7 idiomas",
+   "fr": "7 langues",
+   "ar": "7 لغات"
+  },
+  "Free, optional Pro": {
+   "de": "Kostenlos, optional Pro",
+   "es": "Gratis, Pro opcional",
+   "fr": "Gratuit, Pro en option",
+   "ar": "مجاني، مع Pro اختياري"
+  },
+  "iPhone, iPad &amp; Mac": {
+   "de": "iPhone, iPad &amp; Mac",
+   "es": "iPhone, iPad y Mac",
+   "fr": "iPhone, iPad et Mac",
+   "ar": "iPhone و iPad و Mac"
+  },
+  "English &amp; Turkish": {
+   "de": "Englisch &amp; Türkisch",
+   "es": "Inglés y turco",
+   "fr": "Anglais et turc",
+   "ar": "الإنجليزية والتركية"
+  },
+  "14-day free trial": {
+   "de": "14 Tage kostenlos testen",
+   "es": "14 días de prueba gratis",
+   "fr": "14 jours d'essai gratuit",
+   "ar": "تجربة مجانية 14 يومًا"
+  },
+  "Turkish language": {
+   "de": "Auf Türkisch",
+   "es": "En turco",
+   "fr": "En turc",
+   "ar": "باللغة التركية"
+  },
+  "For Türkiye": {
+   "de": "Für die Türkei",
+   "es": "Para Turquía",
+   "fr": "Pour la Turquie",
+   "ar": "لتركيا"
+  },
+  "Free to download": {
+   "de": "Kostenloser Download",
+   "es": "Descarga gratuita",
+   "fr": "Téléchargement gratuit",
+   "ar": "تنزيل مجاني"
+  },
+  "A closer look": {
+   "de": "Näher betrachtet",
+   "es": "Más de cerca",
+   "fr": "De plus près",
+   "ar": "نظرة عن قرب"
+  },
+  "What's inside each one?": {
+   "de": "Was steckt in jeder App?",
+   "es": "¿Qué hay en cada una?",
+   "fr": "Que contient chacune ?",
+   "ar": "ماذا في كل تطبيق؟"
+  },
+  "Explore the app": {
+   "de": "App ansehen",
+   "es": "Ver la app",
+   "fr": "Voir l'app",
+   "ar": "استكشف التطبيق"
+  },
+  "A family dashboard that shows it all": {
+   "de": "Ein Familien-Dashboard, das alles zeigt",
+   "es": "Un panel familiar que lo muestra todo",
+   "fr": "Un tableau de bord familial qui montre tout",
+   "ar": "لوحة عائلية تعرض كل شيء"
+  },
+  "Medicine box reader": {
+   "de": "Scanner für Medikamentenschachteln",
+   "es": "Lector de cajas de medicamentos",
+   "fr": "Lecteur de boîtes de médicaments",
+   "ar": "قارئ علب الأدوية"
+  },
+  "Daily “I’m fine” check-in and SOS": {
+   "de": "Tägliches „Mir geht's gut“ und SOS",
+   "es": "Aviso diario «Estoy bien» y SOS",
+   "fr": "Message quotidien « Je vais bien » et SOS",
+   "ar": "تأكيد يومي «أنا بخير» وزر الطوارئ"
+  },
+  "Say it, the owl listens": {
+   "de": "Sag es, die Eule hört zu",
+   "es": "Dilo, el búho escucha",
+   "fr": "Dis-le, le hibou écoute",
+   "ar": "قلها، والبومة تسمعك"
+  },
+  "16 speaking worlds": {
+   "de": "16 Sprechwelten",
+   "es": "16 mundos para hablar",
+   "fr": "16 mondes de parole",
+   "ar": "16 عالمًا للنطق"
+  },
+  "Focus Forest: attention games": {
+   "de": "Fokus-Wald: Aufmerksamkeitsspiele",
+   "es": "Bosque de la Atención: juegos de concentración",
+   "fr": "Forêt de l'attention : jeux de concentration",
+   "ar": "غابة التركيز: ألعاب الانتباه"
+  },
+  "Study smarter for your exam.": {
+   "de": "Lerne klüger für deine Prüfung.",
+   "es": "Estudia de forma más inteligente para tu examen.",
+   "fr": "Révise plus intelligemment pour ton examen.",
+   "ar": "ذاكر لاختبارك بذكاء أكبر."
+  },
+  "Your day is already planned": {
+   "de": "Dein Tag ist schon geplant",
+   "es": "Tu día ya está planificado",
+   "fr": "Ta journée est déjà planifiée",
+   "ar": "يومك مخطَّط مسبقًا"
+  },
+  "4,100+ questions, each with its solution": {
+   "de": "Über 4.100 Fragen, jede mit Lösung",
+   "es": "Más de 4.100 preguntas, cada una con su solución",
+   "fr": "Plus de 4 100 questions, chacune avec sa solution",
+   "ar": "أكثر من 4100 سؤال، لكل منها حلّه"
+  },
+  "Full practice exams in the real format": {
+   "de": "Komplette Probeprüfungen im echten Format",
+   "es": "Simulacros completos con el formato real",
+   "fr": "Examens blancs complets au format réel",
+   "ar": "اختبارات تجريبية كاملة بالصيغة الحقيقية"
+  },
+  "Made in Türkiye. Speaking to the world.": {
+   "de": "Aus der Türkei. Für die ganze Welt.",
+   "es": "Hecho en Turquía. Para todo el mundo.",
+   "fr": "Conçu en Turquie. Pour le monde entier.",
+   "ar": "صُنع في تركيا. ويخاطب العالم."
+  },
+  "Downloaded in <b data-pub=\"countries\">46</b> countries on <b data-pub=\"continents\">6</b> continents, from Istanbul to Tokyo, and speaking the language of people in more than 55 countries.": {
+   "de": "In <b data-pub=\"countries\">46</b> Ländern auf <b data-pub=\"continents\">6</b> Kontinenten heruntergeladen, von Istanbul bis Tokio, und in der Sprache der Menschen in mehr als 55 Ländern.",
+   "es": "Descargadas en <b data-pub=\"countries\">46</b> países de <b data-pub=\"continents\">6</b> continentes, de Estambul a Tokio, y en el idioma de la gente de más de 55 países.",
+   "fr": "Téléchargées dans <b data-pub=\"countries\">46</b> pays sur <b data-pub=\"continents\">6</b> continents, d'Istanbul à Tokyo, et dans la langue des habitants de plus de 55 pays.",
+   "ar": "نُزّلت في <b data-pub=\"countries\">46</b> دولة في <b data-pub=\"continents\">6</b> قارات، من إسطنبول إلى طوكيو، وتتحدث لغة الناس في أكثر من 55 دولة."
+  },
+  "Countries our users download from": {
+   "de": "Länder, in denen unsere Apps geladen werden",
+   "es": "Países desde los que nos descargan",
+   "fr": "Pays d'où nos apps sont téléchargées",
+   "ar": "دول ينزّل منها مستخدمونا"
+  },
+  "Countries where our apps speak the local language": {
+   "de": "Länder, in denen unsere Apps die Landessprache sprechen",
+   "es": "Países donde nuestras apps hablan el idioma local",
+   "fr": "Pays où nos apps parlent la langue locale",
+   "ar": "دول تتحدث فيها تطبيقاتنا اللغة المحلية"
+  },
+  "Live App Store data, updated daily": {
+   "de": "Echte App Store-Daten, täglich aktualisiert",
+   "es": "Datos reales del App Store, actualizados a diario",
+   "fr": "Données réelles de l'App Store, mises à jour chaque jour",
+   "ar": "بيانات حقيقية من App Store تُحدَّث يوميًا"
+  },
+  "apps on the App Store": {
+   "de": "Apps im App Store",
+   "es": "apps en el App Store",
+   "fr": "apps sur l'App Store",
+   "ar": "تطبيقات في App Store"
+  },
+  "countries downloaded in": {
+   "de": "Länder mit Downloads",
+   "es": "países con descargas",
+   "fr": "pays avec des téléchargements",
+   "ar": "دولة نُزّلت فيها"
+  },
+  "languages supported": {
+   "de": "unterstützte Sprachen",
+   "es": "idiomas disponibles",
+   "fr": "langues prises en charge",
+   "ar": "لغة مدعومة"
+  },
+  "countries in their own language": {
+   "de": "Länder in eigener Sprache",
+   "es": "países en su propio idioma",
+   "fr": "pays dans leur propre langue",
+   "ar": "دولة بلغتها"
+  },
+  "continents": {
+   "de": "Kontinente",
+   "es": "continentes",
+   "fr": "continents",
+   "ar": "قارات"
+  },
+  "Everyday problems. Thoughtful solutions.": {
+   "de": "Alltagsprobleme. Durchdachte Lösungen.",
+   "es": "Problemas cotidianos. Soluciones bien pensadas.",
+   "fr": "Des problèmes du quotidien. Des solutions réfléchies.",
+   "ar": "مشكلات يومية. وحلول مدروسة."
+  },
+  "Malkoç Apps is an independent iOS app studio founded by developer Mehmet Malkoç in Türkiye.": {
+   "de": "Malkoç Apps ist ein unabhängiges iOS-App-Studio, das der Entwickler Mehmet Malkoç in der Türkei gegründet hat.",
+   "es": "Malkoç Apps es un estudio independiente de apps para iOS fundado en Turquía por el desarrollador Mehmet Malkoç.",
+   "fr": "Malkoç Apps est un studio indépendant d'apps iOS fondé en Turquie par le développeur Mehmet Malkoç.",
+   "ar": "Malkoç Apps استوديو مستقل لتطبيقات iOS أسّسه المطوّر Mehmet Malkoç في تركيا."
+  },
+  "We build apps for the challenges people face every day: speaking with confidence when you stutter, caring for parents who live far away, helping children practise speech through play, preparing for public exams such as the KPSS and AGS and opening any archive on your iPhone. Each app does one job and does it well.": {
+   "de": "Wir entwickeln Apps für die Herausforderungen des Alltags: selbstbewusst sprechen, wenn man stottert, sich um Eltern kümmern, die weit weg wohnen, Kindern spielerisch beim Sprechen helfen, sich auf staatliche Prüfungen wie KPSS und AGS vorbereiten und jedes Archiv auf dem iPhone öffnen. Jede App hat eine Aufgabe und erledigt sie gut.",
+   "es": "Creamos apps para los retos de cada día: hablar con confianza cuando tartamudeas, cuidar de unos padres que viven lejos, ayudar a los niños a practicar el habla jugando, preparar exámenes públicos como el KPSS y el AGS y abrir cualquier archivo en tu iPhone. Cada app hace una sola cosa y la hace bien.",
+   "fr": "Nous créons des apps pour les défis du quotidien : parler avec assurance quand on bégaie, veiller sur des parents qui vivent loin, aider les enfants à s'exercer à parler en jouant, préparer des concours publics comme le KPSS et l'AGS et ouvrir n'importe quelle archive sur ton iPhone. Chaque app fait une seule chose et la fait bien.",
+   "ar": "نبني تطبيقات للتحديات التي يواجهها الناس كل يوم: التحدث بثقة مع التأتأة، ورعاية الوالدين اللذين يعيشان بعيدًا، ومساعدة الأطفال على التدرّب على النطق باللعب، والتحضير للاختبارات العامة مثل KPSS و AGS، وفتح أي أرشيف على iPhone. كل تطبيق يؤدي مهمة واحدة ويؤديها جيدًا."
+  },
+  "Privacy comes first: four of our five apps keep your data on your device or in iCloud, where we cannot see it, with no tracking. Our apps speak up to 18 languages and are used in dozens of countries, yet every message we receive is still read and answered personally by the developer.": {
+   "de": "Datenschutz steht an erster Stelle: Vier unserer fünf Apps speichern deine Daten auf deinem Gerät oder in iCloud, wo wir sie nicht sehen können, ganz ohne Tracking. Unsere Apps sprechen bis zu 18 Sprachen und werden in Dutzenden Ländern genutzt, und trotzdem liest und beantwortet der Entwickler jede Nachricht persönlich.",
+   "es": "La privacidad es lo primero: cuatro de nuestras cinco apps guardan tus datos en tu dispositivo o en iCloud, donde no podemos verlos, y sin rastreo. Nuestras apps hablan hasta 18 idiomas y se usan en decenas de países, y aun así el desarrollador lee y responde personalmente cada mensaje.",
+   "fr": "La confidentialité passe avant tout : quatre de nos cinq apps gardent tes données sur ton appareil ou dans iCloud, où nous ne pouvons pas les voir, sans aucun pistage. Nos apps parlent jusqu'à 18 langues et sont utilisées dans des dizaines de pays, et pourtant chaque message reçu est lu par le développeur, qui y répond personnellement.",
+   "ar": "الخصوصية أولًا: أربعة من تطبيقاتنا الخمسة تحفظ بياناتك على جهازك أو في iCloud حيث لا نستطيع رؤيتها، ومن دون أي تتبّع. تتحدث تطبيقاتنا حتى 18 لغة وتُستخدم في عشرات الدول، ومع ذلك يقرأ المطوّر كل رسالة تصلنا ويرد عليها بنفسه."
+  },
+  "Mehmet Malkoç, founder &amp; developer": {
+   "de": "Mehmet Malkoç, Gründer &amp; Entwickler",
+   "es": "Mehmet Malkoç, fundador y desarrollador",
+   "fr": "Mehmet Malkoç, fondateur et développeur",
+   "ar": "Mehmet Malkoç، المؤسس والمطوّر"
+  },
+  "Read our story": {
+   "de": "Unsere Geschichte lesen",
+   "es": "Lee nuestra historia",
+   "fr": "Lire notre histoire",
+   "ar": "اقرأ قصتنا"
+  },
+  "Why Malkoç Apps": {
+   "de": "Warum Malkoç Apps",
+   "es": "Por qué Malkoç Apps",
+   "fr": "Pourquoi Malkoç Apps",
+   "ar": "لماذا Malkoç Apps"
+  },
+  "Built with care, down to the details.": {
+   "de": "Mit Sorgfalt gebaut, bis ins Detail.",
+   "es": "Hechas con cuidado, hasta el último detalle.",
+   "fr": "Conçues avec soin, jusque dans les détails.",
+   "ar": "مصنوعة بعناية حتى أدق التفاصيل."
+  },
+  "Privacy first": {
+   "de": "Datenschutz zuerst",
+   "es": "La privacidad primero",
+   "fr": "La confidentialité d'abord",
+   "ar": "الخصوصية أولًا"
+  },
+  "Four of our five apps keep your data on your device or in iCloud, where we cannot see it. No tracking.": {
+   "de": "Vier unserer fünf Apps speichern deine Daten auf deinem Gerät oder in iCloud, wo wir sie nicht sehen können. Kein Tracking.",
+   "es": "Cuatro de nuestras cinco apps guardan tus datos en tu dispositivo o en iCloud, donde no podemos verlos. Sin rastreo.",
+   "fr": "Quatre de nos cinq apps gardent tes données sur ton appareil ou dans iCloud, où nous ne pouvons pas les voir. Aucun pistage.",
+   "ar": "أربعة من تطبيقاتنا الخمسة تحفظ بياناتك على جهازك أو في iCloud حيث لا نستطيع رؤيتها. بلا تتبّع."
+  },
+  "Real problems": {
+   "de": "Echte Probleme",
+   "es": "Problemas reales",
+   "fr": "De vrais problèmes",
+   "ar": "مشكلات حقيقية"
+  },
+  "Stuttering, caring for parents, kids' speech, exams, files. Each app has one clear job.": {
+   "de": "Stottern, Fürsorge für die Eltern, Kindersprache, Prüfungen, Dateien. Jede App hat eine klare Aufgabe.",
+   "es": "Tartamudez, cuidado de los padres, habla infantil, exámenes, archivos. Cada app tiene una tarea clara.",
+   "fr": "Bégaiement, soin des parents, parole des enfants, examens, fichiers. Chaque app a une mission claire.",
+   "ar": "التأتأة، ورعاية الوالدين، ونطق الأطفال، والاختبارات، والملفات. لكل تطبيق مهمة واحدة واضحة."
+  },
+  "Made for everyone": {
+   "de": "Für alle gemacht",
+   "es": "Hechas para todos",
+   "fr": "Pensées pour tous",
+   "ar": "مصنوعة للجميع"
+  },
+  "Up to 18 languages, iPhone and iPad, and every email answered by the developer.": {
+   "de": "Bis zu 18 Sprachen, iPhone und iPad, und jede E-Mail beantwortet der Entwickler selbst.",
+   "es": "Hasta 18 idiomas, iPhone y iPad, y cada correo lo responde el desarrollador.",
+   "fr": "Jusqu'à 18 langues, iPhone et iPad, et chaque e-mail reçoit une réponse du développeur.",
+   "ar": "حتى 18 لغة، على iPhone و iPad، وكل رسالة بريد يرد عليها المطوّر."
+  },
+  "Follow the journey.": {
+   "de": "Begleite uns auf dem Weg.",
+   "es": "Sigue el viaje.",
+   "fr": "Suis l'aventure.",
+   "ar": "تابع الرحلة."
+  },
+  "New apps, updates and short videos.": {
+   "de": "Neue Apps, Updates und kurze Videos.",
+   "es": "Nuevas apps, novedades y vídeos cortos.",
+   "fr": "Nouvelles apps, mises à jour et courtes vidéos.",
+   "ar": "تطبيقات جديدة وتحديثات ومقاطع قصيرة."
+  },
+  "Let's talk.": {
+   "de": "Lass uns reden.",
+   "es": "Hablemos.",
+   "fr": "Parlons-en.",
+   "ar": "لنتحدث."
+  },
+  "Questions, ideas or partnerships. Every message is read by the developer.": {
+   "de": "Fragen, Ideen oder Kooperationen. Jede Nachricht liest der Entwickler selbst.",
+   "es": "Preguntas, ideas o colaboraciones. El desarrollador lee cada mensaje.",
+   "fr": "Questions, idées ou partenariats. Chaque message est lu par le développeur.",
+   "ar": "أسئلة أو أفكار أو شراكات. المطوّر يقرأ كل رسالة."
+  },
+  "Family dashboard with alerts and today’s medicines": {
+   "de": "Familien-Dashboard mit Hinweisen und den Medikamenten von heute",
+   "es": "Panel familiar con avisos y los medicamentos de hoy",
+   "fr": "Tableau de bord familial avec alertes et médicaments du jour",
+   "ar": "لوحة العائلة مع التنبيهات وأدوية اليوم"
+  },
+  "Medicine box reader showing the name and when to take it": {
+   "de": "Der Schachtel-Scanner zeigt den Namen und die Einnahmezeit",
+   "es": "Lector de cajas que muestra el nombre y cuándo tomarlo",
+   "fr": "Lecteur de boîtes affichant le nom et l'heure de prise",
+   "ar": "قارئ العلب يعرض اسم الدواء وموعد تناوله"
+  },
+  "The owl asks for the animal’s name and listens": {
+   "de": "Die Eule fragt nach dem Namen des Tieres und hört zu",
+   "es": "El búho pregunta el nombre del animal y escucha",
+   "fr": "Le hibou demande le nom de l'animal et écoute",
+   "ar": "البومة تسأل عن اسم الحيوان وتستمع"
+  },
+  "Five games in the Farm world": {
+   "de": "Fünf Spiele in der Bauernhof-Welt",
+   "es": "Cinco juegos en el mundo de la Granja",
+   "fr": "Cinq jeux dans le monde de la Ferme",
+   "ar": "خمس ألعاب في عالم المزرعة"
+  },
+  "A question with its explained answer": {
+   "de": "Eine Frage mit erklärter Lösung",
+   "es": "Una pregunta con su respuesta explicada",
+   "fr": "Une question avec sa réponse expliquée",
+   "ar": "سؤال مع إجابته المشروحة"
+  },
+  "Timed full practice exams in the real exam format": {
+   "de": "Komplette Probeprüfungen mit Zeitmessung im echten Prüfungsformat",
+   "es": "Simulacros completos con tiempo, en el formato real del examen",
+   "fr": "Examens blancs complets et chronométrés, au format réel",
+   "ar": "اختبارات تجريبية كاملة بتوقيت وبصيغة الاختبار الحقيقية"
+  },
+  "World map": {
+   "de": "Weltkarte",
+   "es": "Mapa del mundo",
+   "fr": "Carte du monde",
+   "ar": "خريطة العالم"
+  },
+  "Türkiye": {
+   "de": "Türkei",
+   "es": "Turquía",
+   "fr": "Turquie",
+   "ar": "تركيا"
+  },
+  "United States": {
+   "de": "USA",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "ar": "الولايات المتحدة"
+  },
+  "Brazil": {
+   "de": "Brasilien",
+   "es": "Brasil",
+   "fr": "Brésil",
+   "ar": "البرازيل"
+  },
+  "Germany": {
+   "de": "Deutschland",
+   "es": "Alemania",
+   "fr": "Allemagne",
+   "ar": "ألمانيا"
+  },
+  "Japan": {
+   "de": "Japan",
+   "es": "Japón",
+   "fr": "Japon",
+   "ar": "اليابان"
+  }
+ }
+}
