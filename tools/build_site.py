@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Site derleme adımı: İngilizce kaynak sayfalardan /tr/ kopyalarını üretir.
+"""Site derleme adımı: iki dilli kaynaklardan tek dilli sayfalar üretir.
 
-Kaynak sayfalar (index.html, uygulama sayfaları, privacy/support/terms) iki dili
-birlikte içerir; dil CSS ile gizlenir. Google sadece İngilizceyi gördüğü için her
-sayfanın Türkçe sürümü /tr/ altında ayrı bir adreste yayınlanır.
+Kaynaklar tools/src/ içindedir (ör. tools/src/heybe/index.tpl) ve İngilizce ile Türkçe
+metni yan yana içerir (lang="en" / lang="tr"). Yayınlanan her sayfada yalnızca kendi
+dilinin metni kalır: iki dil birden kalırsa Google /tr/ sayfalarını İngilizcenin
+kopyası sayıp dizine eklemez.
 
 Bu betik:
-  * kaynak sayfalara hreflang etiketlerini, yerel font önyüklemesini ve
-    gecikmeli görsel yüklemeyi ekler (tekrar çalıştırılabilir),
-  * tr/ klasörünü baştan üretir,
+  * kök klasördeki İngilizce sayfaları ve tr/ klasörünü baştan üretir,
+  * hreflang etiketlerini, yerel font önyüklemesini ve gecikmeli görsel yüklemeyi ekler,
   * MORE listesindeki sayfaların diğer dillerini (de/, es/, fr/, ar/) tools/i18n/ içindeki
     çevirilerle baştan üretir,
   * sitemap.xml dosyasını tüm dillerle yazar.
 
-Kaynak sayfalardan birini değiştirdikten sonra çalıştırın:
+Üretilen .html dosyaları elle düzenlenmez. tools/src/ içindeki kaynağı değiştirdikten
+sonra çalıştırın:
     python3 tools/build_site.py
 """
 import os
@@ -21,9 +22,10 @@ import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "tools", "src")
 SITE = "https://www.malkocapps.com"
 
-# kaynak dosya -> (yayın yolu, Türkçe açıklama)
+# sayfa -> (yayın yolu, Türkçe açıklama)
 PAGES = {
     "index.html": ("/", "Malkoç Apps; Akıcı Konuş AI, MiniSes, Heybe, Göz Kulak ve Kadroya'yı geliştiren bağımsız bir iOS uygulama stüdyosudur."),
     "fluent-speak/index.html": ("/fluent-speak/", "Kekemelikle yaşayanlar için günlük yol arkadaşı. Nefesini sakinleştir, ritmini bul ve gerçek konuşmaları kişisel AI koçla prova et."),
@@ -114,6 +116,34 @@ def set_html_tag(html, lang, alt, more=()):
         html,
         count=1,
     )
+
+
+VOID = {"img", "br", "meta", "link", "input", "source", "hr"}
+
+
+def only_lang(html, lang):
+    """Diğer dilin (en/tr) öğelerini içeriğiyle birlikte sayfadan çıkarır."""
+    other = "tr" if lang == "en" else "en"
+    html = re.sub(r'<meta name="title-%s" content="[^"]*">' % other, "", html)
+    is_other = re.compile(r'\slang="?%s"?(?=[\s/>])' % other)
+    out, pos = [], 0
+    for m in re.finditer(r"<([a-zA-Z][\w-]*)\b[^>]*>", html):
+        name = m.group(1).lower()
+        if m.start() < pos or name == "html" or not is_other.search(m.group(0)):
+            continue
+        end = m.end()
+        if name not in VOID:
+            depth = 1
+            for t in re.compile(r"<(/?)%s\b[^>]*>" % name, re.I).finditer(html, m.end()):
+                depth += -1 if t.group(1) else 1
+                if not depth:
+                    end = t.end()
+                    break
+            else:
+                raise SystemExit("Kapanmayan etiket: " + m.group(0))
+        out.append(html[pos:m.start()])
+        pos = end
+    return "".join(out) + html[pos:]
 
 
 def meta(html, name, value, attr="name"):
@@ -295,7 +325,7 @@ def main():
         if os.path.isdir(d):
             shutil.rmtree(d)
     for src, (path, desc) in PAGES.items():
-        fp = os.path.join(ROOT, src)
+        fp = os.path.join(SRC, src[: -len(".html")] + ".tpl")
         depth = src.count("/")
         html = open(fp, encoding="utf-8").read()
         more = MORE.get(src, [])
@@ -305,13 +335,15 @@ def main():
             html = page_langs(html, path, more)
         en = set_html_tag(lazy(html, "en"), "en", "/tr" + path, more)
         en = faq_jsonld(og_image(en, src, "en"), "en")
-        open(fp, "w", encoding="utf-8").write(en)
+        out = os.path.join(ROOT, src)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w", encoding="utf-8").write(only_lang(en, "en"))
 
         tr = to_tr(set_html_tag(lazy(html, "tr"), "tr", path), path, desc)
         tr = faq_jsonld(og_image(tr, src, "tr"), "tr")
         out = os.path.join(trdir, src)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(tr)
+        open(out, "w", encoding="utf-8").write(only_lang(tr, "tr"))
 
         for lang in more:
             x = lazy(to_lang(html, src, path, lang, more), lang)
