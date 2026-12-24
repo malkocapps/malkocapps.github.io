@@ -1,0 +1,460 @@
+{
+ "_": "Heybe sayfasının Almanca, İspanyolca, Fransızca ve Arapça metinleri. Anahtar = tools/src/heybe/index.tpl içindeki İngilizce metin (görsel açıklamaları dahil). Terimler uygulamanın o dildeki App Store açıklamasından alındı. meta.hero_note: yalnızca o dilde, düğmelerin altında görünen kısa not (Heybe Fransa mağazasında yok). Kaynakta bir İngilizce metin değişirse anahtarı da değiştirin; eksik çeviri olursa tools/build_site.py durur.",
+ "meta": {
+  "title": {
+   "de": "Heybe: Zip, RAR &amp; 7z Entpacker · Malkoç Apps",
+   "es": "Heybe: abrir Zip, RAR y 7z · Malkoç Apps",
+   "fr": "Heybe : ouvrir Zip, RAR et 7z · Malkoç Apps",
+   "ar": "Heybe: فتح Zip و RAR و 7z · Malkoç Apps"
+  },
+  "description": {
+   "de": "Öffne, prüfe und erstelle Archive direkt auf deinem iPhone. Deine Dateien verlassen dein Gerät nur, wenn du sie selbst verschickst.",
+   "es": "Abre, previsualiza y crea archivos comprimidos directamente en tu iPhone. Tus archivos nunca salen de tu dispositivo a menos que los envíes tú.",
+   "fr": "Ouvre, prévisualise et crée des archives directement sur ton iPhone. Tes fichiers ne quittent jamais ton appareil, sauf si tu les envoies.",
+   "ar": "افتح الأرشيفات وعاينها وأنشئها مباشرة على iPhone. ملفاتك لا تغادر جهازك إلا إذا أرسلتها أنت."
+  },
+  "name": {
+   "de": "Heybe",
+   "es": "Heybe",
+   "fr": "Heybe",
+   "ar": "Heybe"
+  },
+  "note": {
+   "de": "Einige Seiten dieser Website gibt es nur auf Englisch und Türkisch.",
+   "es": "Algunas páginas de este sitio solo están en inglés y turco.",
+   "fr": "Certaines pages de ce site n'existent qu'en anglais et en turc.",
+   "ar": "بعض صفحات هذا الموقع متاحة بالإنجليزية والتركية فقط."
+  },
+  "og": {
+   "de": "Öffne jedes Archiv. Sichere es mit AES-256.",
+   "es": "Abre cualquier archivo. Protégelo con AES-256.",
+   "fr": "Ouvre toutes les archives. Verrouille-les avec AES-256.",
+   "ar": "افتح أي أرشيف. واقفله بتشفير AES-256."
+  },
+  "hero_note": {
+   "fr": "Heybe n'est pas disponible sur l'App Store en France pour le moment."
+  }
+ },
+ "text": {
+  "Every archive, opened in seconds.": {
+   "de": "Jedes Archiv, in Sekunden geöffnet.",
+   "es": "Cualquier archivo, abierto en segundos.",
+   "fr": "Toutes les archives, ouvertes en quelques secondes.",
+   "ar": "كل أرشيف يُفتح في ثوانٍ."
+  },
+  "Open, preview and create archives right on your iPhone. Your files never leave your device unless you send them.": {
+   "de": "Öffne, prüfe und erstelle Archive direkt auf deinem iPhone. Deine Dateien verlassen dein Gerät nur, wenn du sie selbst verschickst.",
+   "es": "Abre, previsualiza y crea archivos comprimidos directamente en tu iPhone. Tus archivos nunca salen de tu dispositivo a menos que los envíes tú.",
+   "fr": "Ouvre, prévisualise et crée des archives directement sur ton iPhone. Tes fichiers ne quittent jamais ton appareil, sauf si tu les envoies.",
+   "ar": "افتح الأرشيفات وعاينها وأنشئها مباشرة على iPhone. ملفاتك لا تغادر جهازك إلا إذا أرسلتها أنت."
+  },
+  "Who is Heybe for?": {
+   "de": "Für wen ist Heybe?",
+   "es": "¿Para quién es Heybe?",
+   "fr": "À qui s'adresse Heybe ?",
+   "ar": "لمن صُمّم Heybe؟"
+  },
+  "Anyone who receives archive files": {
+   "de": "Alle, die Archivdateien bekommen",
+   "es": "Quienes reciben archivos comprimidos",
+   "fr": "Ceux qui reçoivent des archives",
+   "ar": "كل من تصله أرشيفات"
+  },
+  "Open the Zip, RAR or 7z you got by email or chat right on your iPhone, with no computer needed.": {
+   "de": "Öffne das Zip, RAR oder 7z, das du per E-Mail oder Chat bekommen hast, direkt auf deinem iPhone, ganz ohne Computer.",
+   "es": "Abre en tu iPhone el Zip, RAR o 7z que te llegó por correo o chat, sin necesidad de ordenador.",
+   "fr": "Ouvre directement sur ton iPhone le Zip, RAR ou 7z reçu par e-mail ou messagerie, sans ordinateur.",
+   "ar": "افتح ملف Zip أو RAR أو 7z الذي وصلك بالبريد أو المحادثة مباشرة على iPhone، من دون حاسوب."
+  },
+  "People who handle documents on their phone": {
+   "de": "Alle, die Dokumente am Handy erledigen",
+   "es": "Quienes gestionan documentos desde el móvil",
+   "fr": "Ceux qui gèrent leurs documents sur leur téléphone",
+   "ar": "من ينجز مستنداته على الهاتف"
+  },
+  "Make PDFs from photos, merge PDFs and convert between Word and PDF.": {
+   "de": "Erstelle PDFs aus Fotos, füge PDFs zusammen und wandle zwischen Word und PDF um.",
+   "es": "Crea PDF a partir de fotos, combina PDF y convierte entre Word y PDF.",
+   "fr": "Crée des PDF à partir de photos, fusionne des PDF et convertis entre Word et PDF.",
+   "ar": "حوّل الصور إلى PDF، وادمج ملفات PDF، وحوّل بين Word و PDF."
+  },
+  "Anyone who protects files before sharing": {
+   "de": "Alle, die Dateien vor dem Teilen schützen",
+   "es": "Quienes protegen sus archivos antes de compartirlos",
+   "fr": "Ceux qui protègent leurs fichiers avant de les partager",
+   "ar": "من يحمي ملفاته قبل مشاركتها"
+  },
+  "Lock your archive with AES-256 and remove location data from photos before you send them.": {
+   "de": "Sichere dein Archiv mit AES-256 und entferne Ortsdaten aus Fotos, bevor du sie verschickst.",
+   "es": "Protege tu archivo con AES-256 y elimina la ubicación de las fotos antes de enviarlas.",
+   "fr": "Verrouille ton archive avec AES-256 et supprime la localisation des photos avant de les envoyer.",
+   "ar": "اقفل أرشيفك بتشفير AES-256 واحذف بيانات الموقع من الصور قبل إرسالها."
+  },
+  "Open almost any archive": {
+   "de": "Fast jedes Archiv öffnen",
+   "es": "Abre casi cualquier archivo",
+   "fr": "Ouvre presque toutes les archives",
+   "ar": "افتح أي أرشيف تقريبًا"
+  },
+  "ZIP, RAR, 7z, TAR, GZ and more, plus ISO and IMG disk images. Browse folders and preview files before you extract. Password-protected and multi-part archives open too.": {
+   "de": "ZIP, RAR, 7z, TAR, GZ und mehr, dazu ISO- und IMG-Disk-Images. Durchsuche Ordner und sieh dir Dateien vor dem Entpacken an. Auch passwortgeschützte und mehrteilige Archive lassen sich öffnen.",
+   "es": "ZIP, RAR, 7z, TAR, GZ y más, además de imágenes de disco ISO e IMG. Explora carpetas y previsualiza archivos antes de extraer. También se abren los archivos protegidos con contraseña y los divididos en varias partes.",
+   "fr": "ZIP, RAR, 7z, TAR, GZ et plus, ainsi que les images disque ISO et IMG. Parcours les dossiers et prévisualise les fichiers avant d'extraire. Les archives protégées par mot de passe et en plusieurs parties s'ouvrent aussi.",
+   "ar": "ZIP و RAR و 7z و TAR و GZ وغيرها، إضافة إلى صور أقراص ISO و IMG. تصفّح المجلدات وعاين الملفات قبل الاستخراج. وتُفتح كذلك الأرشيفات المحمية بكلمة سر والمتعددة الأجزاء."
+  },
+  "Create your own encrypted archives": {
+   "de": "Eigene verschlüsselte Archive erstellen",
+   "es": "Crea tus propios archivos cifrados",
+   "fr": "Crée tes propres archives chiffrées",
+   "ar": "أنشئ أرشيفاتك المشفرة"
+  },
+  "Lock ZIP and 7z archives with AES-256; in 7z you can hide the file names too. Split large archives into parts, or shrink them to the size you need for email and messages.": {
+   "de": "Sichere ZIP- und 7z-Archive mit AES-256; in 7z kannst du auch die Dateinamen verbergen. Teile große Archive in mehrere Teile auf oder verkleinere sie auf die Größe, die du für E-Mail und Nachrichten brauchst.",
+   "es": "Protege archivos ZIP y 7z con AES-256; en 7z también puedes ocultar los nombres de archivo. Divide los archivos grandes en partes o redúcelos al tamaño que necesites para el correo y los mensajes.",
+   "fr": "Verrouille tes archives ZIP et 7z avec AES-256 ; en 7z, tu peux aussi masquer les noms de fichiers. Découpe les grosses archives en plusieurs parties ou réduis-les à la taille voulue pour l'e-mail et la messagerie.",
+   "ar": "اقفل أرشيفات ZIP و 7z بتشفير AES-256، وفي 7z يمكنك إخفاء أسماء الملفات أيضًا. قسّم الأرشيفات الكبيرة إلى أجزاء، أو صغّرها إلى الحجم الذي تحتاجه للبريد والرسائل."
+  },
+  "A security check before you extract": {
+   "de": "Ein Sicherheitscheck vor dem Entpacken",
+   "es": "Una comprobación de seguridad antes de extraer",
+   "fr": "Un contrôle de sécurité avant d'extraire",
+   "ar": "فحص أمان قبل الاستخراج"
+  },
+  "Heybe spots disguised programs, risky scripts and zip bombs before you extract. For this check it reads only file names and sizes; it does not open your files.": {
+   "de": "Heybe erkennt getarnte Programme, riskante Skripte und Zip-Bomben, bevor du entpackst. Für diesen Check liest die App nur Dateinamen und Dateigrößen; deine Dateien öffnet sie nicht.",
+   "es": "Heybe detecta programas disfrazados, scripts peligrosos y bombas zip antes de extraer. Para esta comprobación solo lee los nombres y tamaños de los archivos; no abre tus archivos.",
+   "fr": "Heybe repère les programmes déguisés, les scripts risqués et les bombes zip avant l'extraction. Pour ce contrôle, l'app ne lit que les noms et les tailles des fichiers ; elle n'ouvre pas tes fichiers.",
+   "ar": "يكشف Heybe البرامج المتنكرة والنصوص البرمجية الخطرة وقنابل zip قبل الاستخراج. ولهذا الفحص يقرأ أسماء الملفات وأحجامها فقط، ولا يفتح ملفاتك."
+  },
+  "Word ⇄ PDF, offline": {
+   "de": "Word ⇄ PDF, offline",
+   "es": "Word ⇄ PDF, sin conexión",
+   "fr": "Word ⇄ PDF, hors ligne",
+   "ar": "Word ⇄ PDF، بلا إنترنت"
+  },
+  "Turn .docx and .doc files into PDF, and PDFs into editable Word documents. Scanned pages are read with text recognition. Everything runs on your device.": {
+   "de": "Wandle .docx- und .doc-Dateien in PDF um und PDFs in bearbeitbare Word-Dokumente. Gescannte Seiten werden per Texterkennung gelesen. Alles läuft auf deinem Gerät.",
+   "es": "Convierte archivos .docx y .doc en PDF, y los PDF en documentos de Word editables. Las páginas escaneadas se leen con reconocimiento de texto. Todo funciona en tu dispositivo.",
+   "fr": "Transforme les fichiers .docx et .doc en PDF, et les PDF en documents Word modifiables. Les pages scannées sont lues grâce à la reconnaissance de texte. Tout se passe sur ton appareil.",
+   "ar": "حوّل ملفات ‎.docx و ‎.doc إلى PDF، وملفات PDF إلى مستندات Word قابلة للتعديل. تُقرأ الصفحات الممسوحة ضوئيًا بتقنية التعرّف على النص. كل شيء يعمل على جهازك."
+  },
+  "PDF tools": {
+   "de": "PDF-Werkzeuge",
+   "es": "Herramientas PDF",
+   "fr": "Outils PDF",
+   "ar": "أدوات PDF"
+  },
+  "Read and search PDFs, make PDFs from photos and merge them, all free. With Heybe Pro you can also password-protect and shrink PDFs, and split or delete pages.": {
+   "de": "PDFs lesen und durchsuchen, PDFs aus Fotos erstellen und zusammenfügen, alles kostenlos. Mit Heybe Pro kannst du PDFs außerdem mit einem Passwort schützen und verkleinern sowie Seiten aufteilen oder löschen.",
+   "es": "Lee y busca en PDF, crea PDF a partir de fotos y combínalos, todo gratis. Con Heybe Pro también puedes proteger los PDF con contraseña, reducir su tamaño y dividir o eliminar páginas.",
+   "fr": "Lis tes PDF et fais-y des recherches, crée des PDF à partir de photos et fusionne-les, le tout gratuitement. Avec Heybe Pro, tu peux aussi protéger les PDF par mot de passe, réduire leur taille et séparer ou supprimer des pages.",
+   "ar": "اقرأ ملفات PDF وابحث فيها، وحوّل الصور إلى PDF وادمجها، وكل ذلك مجانًا. ومع Heybe Pro يمكنك أيضًا حماية ملفات PDF بكلمة سر وتصغير حجمها وتقسيم الصفحات أو حذفها."
+  },
+  "Files app, Share menu and drag and drop": {
+   "de": "Dateien-App, Teilen-Menü und Drag &amp; Drop",
+   "es": "App Archivos, hoja de compartir y arrastrar y soltar",
+   "fr": "App Fichiers, feuille de partage et glisser-déposer",
+   "ar": "تطبيق الملفات وورقة المشاركة والسحب والإفلات"
+  },
+  "On Mac: Finder menu and Quick Look": {
+   "de": "Auf dem Mac: Finder-Menü und Übersicht",
+   "es": "En Mac: menú del Finder y Vista rápida",
+   "fr": "Sur Mac : menu du Finder et Coup d'œil",
+   "ar": "على Mac: قائمة Finder والنظرة السريعة"
+  },
+  "Shortcuts and Spotlight": {
+   "de": "Kurzbefehle und Spotlight",
+   "es": "Atajos y Spotlight",
+   "fr": "Raccourcis et Spotlight",
+   "ar": "الاختصارات و Spotlight"
+  },
+  "Face ID lock for saved passwords": {
+   "de": "Face ID-Sperre für gespeicherte Passwörter",
+   "es": "Bloqueo con Face ID para las contraseñas guardadas",
+   "fr": "Verrouillage Face ID des mots de passe enregistrés",
+   "ar": "قفل Face ID لكلمات السر المحفوظة"
+  },
+  "Send the file to Heybe": {
+   "de": "Schick die Datei an Heybe",
+   "es": "Envía el archivo a Heybe",
+   "fr": "Envoie le fichier à Heybe",
+   "ar": "أرسل الملف إلى Heybe"
+  },
+  "From the Files app, the Share menu or by drag and drop.": {
+   "de": "Aus der Dateien-App, über das Teilen-Menü oder per Drag &amp; Drop.",
+   "es": "Desde la app Archivos, la hoja de compartir o arrastrando y soltando.",
+   "fr": "Depuis l'app Fichiers, la feuille de partage ou par glisser-déposer.",
+   "ar": "من تطبيق الملفات أو ورقة المشاركة أو بالسحب والإفلات."
+  },
+  "Look inside": {
+   "de": "Schau hinein",
+   "es": "Mira dentro",
+   "fr": "Regarde à l'intérieur",
+   "ar": "انظر ما بداخله"
+  },
+  "Browse the folders and preview files before extracting anything.": {
+   "de": "Durchsuche die Ordner und sieh dir Dateien an, bevor du etwas entpackst.",
+   "es": "Explora las carpetas y previsualiza los archivos antes de extraer nada.",
+   "fr": "Parcours les dossiers et prévisualise les fichiers avant d'extraire quoi que ce soit.",
+   "ar": "تصفّح المجلدات وعاين الملفات قبل استخراج أي شيء."
+  },
+  "Extract or share": {
+   "de": "Entpacken oder teilen",
+   "es": "Extrae o comparte",
+   "fr": "Extrais ou partage",
+   "ar": "استخرج أو شارك"
+  },
+  "Extract the files you need, or create your own encrypted archive and send it.": {
+   "de": "Entpacke die Dateien, die du brauchst, oder erstelle ein eigenes verschlüsseltes Archiv und verschicke es.",
+   "es": "Extrae los archivos que necesites, o crea tu propio archivo cifrado y envíalo.",
+   "fr": "Extrais les fichiers dont tu as besoin, ou crée ta propre archive chiffrée et envoie-la.",
+   "ar": "استخرج الملفات التي تحتاجها، أو أنشئ أرشيفك المشفر وأرسله."
+  },
+  "Free and Pro": {
+   "de": "Kostenlos und Pro",
+   "es": "Gratis y Pro",
+   "fr": "Gratuit et Pro",
+   "ar": "المجاني و Pro"
+  },
+  "What's free, and what Pro adds.": {
+   "de": "Was kostenlos ist und was Pro dazubringt.",
+   "es": "Qué es gratis y qué añade Pro.",
+   "fr": "Ce qui est gratuit, et ce que Pro ajoute.",
+   "ar": "ما المجاني، وما الذي يضيفه Pro."
+  },
+  "No ads, no account needed": {
+   "de": "Keine Werbung, kein Account nötig",
+   "es": "Sin anuncios y sin necesidad de cuenta",
+   "fr": "Sans publicité, sans compte",
+   "ar": "بلا إعلانات ولا حاجة إلى حساب"
+  },
+  "Opening and creating archives": {
+   "de": "Archive öffnen und erstellen",
+   "es": "Abrir y crear archivos comprimidos",
+   "fr": "Ouvrir et créer des archives",
+   "ar": "فتح الأرشيفات وإنشاؤها"
+  },
+  "AES-256 encryption": {
+   "de": "AES-256-Verschlüsselung",
+   "es": "Cifrado AES-256",
+   "fr": "Chiffrement AES-256",
+   "ar": "تشفير AES-256"
+  },
+  "Security check": {
+   "de": "Sicherheitscheck",
+   "es": "Comprobación de seguridad",
+   "fr": "Contrôle de sécurité",
+   "ar": "فحص الأمان"
+  },
+  "Reading PDFs, PDFs from photos, merging PDFs": {
+   "de": "PDFs lesen, PDFs aus Fotos, PDFs zusammenfügen",
+   "es": "Leer PDF, crear PDF con fotos y combinar PDF",
+   "fr": "Lire des PDF, créer des PDF à partir de photos, fusionner des PDF",
+   "ar": "قراءة PDF، وتحويل الصور إلى PDF، ودمج ملفات PDF"
+  },
+  "Heybe Pro": {
+   "de": "Heybe Pro",
+   "es": "Heybe Pro",
+   "fr": "Heybe Pro",
+   "ar": "Heybe Pro"
+  },
+  "Yearly, or a one-time lifetime purchase": {
+   "de": "Als Jahresabo oder als einmaliger Kauf auf Lebenszeit",
+   "es": "Suscripción anual o compra única de por vida",
+   "fr": "Abonnement annuel ou achat unique à vie",
+   "ar": "اشتراك سنوي أو شراء لمرة واحدة مدى الحياة"
+  },
+  "Scheduled encrypted backups": {
+   "de": "Geplante verschlüsselte Backups",
+   "es": "Copias de seguridad cifradas programadas",
+   "fr": "Sauvegardes chiffrées programmées",
+   "ar": "نسخ احتياطية مشفرة مجدولة"
+  },
+  "Cloud folders over WebDAV": {
+   "de": "Cloud-Ordner über WebDAV",
+   "es": "Carpetas en la nube por WebDAV",
+   "fr": "Dossiers cloud via WebDAV",
+   "ar": "مجلدات سحابية عبر WebDAV"
+  },
+  "Watched folders on Mac": {
+   "de": "Überwachte Ordner auf dem Mac",
+   "es": "Carpetas vigiladas en Mac",
+   "fr": "Dossiers surveillés sur Mac",
+   "ar": "مجلدات مراقبة على Mac"
+  },
+  "Settings and passwords synced through iCloud": {
+   "de": "Einstellungen und Passwörter über iCloud synchronisiert",
+   "es": "Ajustes y contraseñas sincronizados con iCloud",
+   "fr": "Réglages et mots de passe synchronisés via iCloud",
+   "ar": "مزامنة الإعدادات وكلمات السر عبر iCloud"
+  },
+  "PDF password protection, shrinking and page tools": {
+   "de": "PDF-Passwortschutz, Verkleinern und Seitenwerkzeuge",
+   "es": "Protección de PDF con contraseña, reducción de tamaño y herramientas de páginas",
+   "fr": "Protection des PDF par mot de passe, réduction de taille et outils de pages",
+   "ar": "حماية PDF بكلمة سر وتصغير الحجم وأدوات الصفحات"
+  },
+  "Heybe Pro works on all your devices. Current prices are shown on the App Store. The yearly subscription is charged by Apple and can be cancelled at any time in your Apple ID settings.": {
+   "de": "Heybe Pro funktioniert auf all deinen Geräten. Die aktuellen Preise stehen im App Store. Das Jahresabo wird von Apple abgerechnet und kann jederzeit in den Einstellungen deiner Apple-ID gekündigt werden.",
+   "es": "Heybe Pro funciona en todos tus dispositivos. Los precios actuales se muestran en el App Store. La suscripción anual la cobra Apple y puedes cancelarla en cualquier momento en los ajustes de tu Apple ID.",
+   "fr": "Heybe Pro fonctionne sur tous tes appareils. Les prix actuels sont affichés sur l'App Store. L'abonnement annuel est facturé par Apple et peut être annulé à tout moment dans les réglages de ton identifiant Apple.",
+   "ar": "يعمل Heybe Pro على جميع أجهزتك. تُعرض الأسعار الحالية في App Store. يُحصَّل الاشتراك السنوي عبر Apple ويمكن إلغاؤه في أي وقت من إعدادات Apple ID."
+  },
+  "No data collected": {
+   "de": "Keine Daten erfasst",
+   "es": "No se recopilan datos",
+   "fr": "Aucune donnée collectée",
+   "ar": "لا تُجمع أي بيانات"
+  },
+  "No ads, analytics or tracking, and no account needed. Your archives are opened on your device and never sent to us.": {
+   "de": "Keine Werbung, keine Analyse, kein Tracking und kein Account nötig. Deine Archive werden auf deinem Gerät geöffnet und nie an uns gesendet.",
+   "es": "Sin anuncios, analíticas ni rastreo, y sin necesidad de cuenta. Tus archivos se abren en tu dispositivo y nunca se nos envían.",
+   "fr": "Ni publicité, ni statistiques, ni pistage, et aucun compte requis. Tes archives sont ouvertes sur ton appareil et ne nous sont jamais envoyées.",
+   "ar": "بلا إعلانات أو تحليلات أو تتبّع، ولا حاجة إلى حساب. تُفتح أرشيفاتك على جهازك ولا تُرسل إلينا أبدًا."
+  },
+  "Your own cloud": {
+   "de": "Deine eigene Cloud",
+   "es": "Tu propia nube",
+   "fr": "Ton propre cloud",
+   "ar": "سحابتك الخاصة"
+  },
+  "If you add your own cloud or WebDAV account, the app connects directly to that server. Your password is stored in your device's Keychain.": {
+   "de": "Wenn du deinen eigenen Cloud- oder WebDAV-Account hinzufügst, verbindet sich die App direkt mit diesem Server. Dein Passwort wird im Schlüsselbund deines Geräts gespeichert.",
+   "es": "Si añades tu propia nube o una cuenta WebDAV, la app se conecta directamente a ese servidor. Tu contraseña se guarda en el llavero de tu dispositivo.",
+   "fr": "Si tu ajoutes ton propre cloud ou un compte WebDAV, l'app se connecte directement à ce serveur. Ton mot de passe est enregistré dans le trousseau de ton appareil.",
+   "ar": "إذا أضفت سحابتك الخاصة أو حساب WebDAV، يتصل التطبيق بذلك الخادم مباشرة. وتُحفظ كلمة السر في سلسلة المفاتيح على جهازك."
+  },
+  "Device linking": {
+   "de": "Geräte verknüpfen",
+   "es": "Vinculación de dispositivos",
+   "fr": "Liaison des appareils",
+   "ar": "ربط الأجهزة"
+  },
+  "Linking your devices works through Apple iCloud.": {
+   "de": "Das Verknüpfen deiner Geräte läuft über Apple iCloud.",
+   "es": "La vinculación de tus dispositivos funciona a través de iCloud de Apple.",
+   "fr": "La liaison de tes appareils passe par iCloud d'Apple.",
+   "ar": "يتم ربط أجهزتك عبر iCloud من Apple."
+  },
+  "Which formats can Heybe open?": {
+   "de": "Welche Formate kann Heybe öffnen?",
+   "es": "¿Qué formatos puede abrir Heybe?",
+   "fr": "Quels formats Heybe peut-il ouvrir ?",
+   "ar": "ما الصيغ التي يستطيع Heybe فتحها؟"
+  },
+  "Zip, RAR, 7z, TAR, GZ, BZ2, XZ, ZST, CAB and more, plus ISO and IMG disk images. Heybe also reads, merges and converts PDFs, and it runs on iPhone, iPad and Mac.": {
+   "de": "Zip, RAR, 7z, TAR, GZ, BZ2, XZ, ZST, CAB und mehr, dazu ISO- und IMG-Disk-Images. Heybe kann außerdem PDFs lesen, zusammenfügen und umwandeln und läuft auf iPhone, iPad und Mac.",
+   "es": "Zip, RAR, 7z, TAR, GZ, BZ2, XZ, ZST, CAB y más, además de imágenes de disco ISO e IMG. Heybe también lee, combina y convierte PDF, y funciona en iPhone, iPad y Mac.",
+   "fr": "Zip, RAR, 7z, TAR, GZ, BZ2, XZ, ZST, CAB et plus, ainsi que les images disque ISO et IMG. Heybe sait aussi lire, fusionner et convertir des PDF, et fonctionne sur iPhone, iPad et Mac.",
+   "ar": "Zip و RAR و 7z و TAR و GZ و BZ2 و XZ و ZST و CAB وغيرها، إضافة إلى صور أقراص ISO و IMG. كما يقرأ Heybe ملفات PDF ويدمجها ويحوّلها، ويعمل على iPhone و iPad و Mac."
+  },
+  "Can Heybe convert between Word and PDF?": {
+   "de": "Kann Heybe zwischen Word und PDF umwandeln?",
+   "es": "¿Puede Heybe convertir entre Word y PDF?",
+   "fr": "Heybe peut-il convertir entre Word et PDF ?",
+   "ar": "هل يحوّل Heybe بين Word و PDF؟"
+  },
+  "Yes. It turns .docx and .doc files into PDF, and PDFs into editable Word documents. Scanned pages are read with text recognition. Everything runs on your device, offline.": {
+   "de": "Ja. Die App wandelt .docx- und .doc-Dateien in PDF um und PDFs in bearbeitbare Word-Dokumente. Gescannte Seiten werden per Texterkennung gelesen. Alles läuft offline auf deinem Gerät.",
+   "es": "Sí. Convierte archivos .docx y .doc en PDF, y los PDF en documentos de Word editables. Las páginas escaneadas se leen con reconocimiento de texto. Todo funciona en tu dispositivo, sin conexión.",
+   "fr": "Oui. L'app transforme les fichiers .docx et .doc en PDF, et les PDF en documents Word modifiables. Les pages scannées sont lues grâce à la reconnaissance de texte. Tout se passe sur ton appareil, hors ligne.",
+   "ar": "نعم. يحوّل ملفات ‎.docx و ‎.doc إلى PDF، وملفات PDF إلى مستندات Word قابلة للتعديل. تُقرأ الصفحات الممسوحة ضوئيًا بتقنية التعرّف على النص. كل شيء يعمل على جهازك ومن دون إنترنت."
+  },
+  "Are my files uploaded anywhere?": {
+   "de": "Werden meine Dateien irgendwohin hochgeladen?",
+   "es": "¿Se suben mis archivos a algún sitio?",
+   "fr": "Mes fichiers sont-ils envoyés quelque part ?",
+   "ar": "هل تُرفع ملفاتي إلى أي مكان؟"
+  },
+  "No. Archives are opened on your device and never sent to us. No account is needed, and there are no ads and no tracking.": {
+   "de": "Nein. Archive werden auf deinem Gerät geöffnet und nie an uns gesendet. Du brauchst keinen Account, und es gibt weder Werbung noch Tracking.",
+   "es": "No. Los archivos se abren en tu dispositivo y nunca se nos envían. No hace falta cuenta, y no hay anuncios ni rastreo.",
+   "fr": "Non. Les archives sont ouvertes sur ton appareil et ne nous sont jamais envoyées. Aucun compte n'est nécessaire, et il n'y a ni publicité ni pistage.",
+   "ar": "لا. تُفتح الأرشيفات على جهازك ولا تُرسل إلينا أبدًا. لا حاجة إلى حساب، ولا توجد إعلانات ولا تتبّع."
+  },
+  "Can I create password-protected archives?": {
+   "de": "Kann ich passwortgeschützte Archive erstellen?",
+   "es": "¿Puedo crear archivos protegidos con contraseña?",
+   "fr": "Puis-je créer des archives protégées par mot de passe ?",
+   "ar": "هل أستطيع إنشاء أرشيفات محمية بكلمة سر؟"
+  },
+  "Yes. You can lock archives with AES-256 encryption.": {
+   "de": "Ja. Du kannst Archive mit AES-256-Verschlüsselung sichern.",
+   "es": "Sí. Puedes proteger tus archivos con cifrado AES-256.",
+   "fr": "Oui. Tu peux verrouiller tes archives avec le chiffrement AES-256.",
+   "ar": "نعم. يمكنك قفل الأرشيفات بتشفير AES-256."
+  },
+  "Can I connect my own cloud?": {
+   "de": "Kann ich meine eigene Cloud verbinden?",
+   "es": "¿Puedo conectar mi propia nube?",
+   "fr": "Puis-je connecter mon propre cloud ?",
+   "ar": "هل أستطيع ربط سحابتي الخاصة؟"
+  },
+  "Yes, you can add your own cloud or WebDAV server. The connection goes directly to that server and your password is kept in your device’s Keychain.": {
+   "de": "Ja, du kannst deine eigene Cloud oder einen WebDAV-Server hinzufügen. Die Verbindung geht direkt zu diesem Server, und dein Passwort bleibt im Schlüsselbund deines Geräts.",
+   "es": "Sí, puedes añadir tu propia nube o un servidor WebDAV. La conexión va directamente a ese servidor y tu contraseña se guarda en el llavero de tu dispositivo.",
+   "fr": "Oui, tu peux ajouter ton propre cloud ou un serveur WebDAV. La connexion se fait directement avec ce serveur et ton mot de passe reste dans le trousseau de ton appareil.",
+   "ar": "نعم، يمكنك إضافة سحابتك الخاصة أو خادم WebDAV. يذهب الاتصال مباشرة إلى ذلك الخادم، وتبقى كلمة السر في سلسلة المفاتيح على جهازك."
+  },
+  "Is Heybe free?": {
+   "de": "Ist Heybe kostenlos?",
+   "es": "¿Heybe es gratis?",
+   "fr": "Heybe est-il gratuit ?",
+   "ar": "هل Heybe مجاني؟"
+  },
+  "Yes, Heybe is free to download, with an optional Pro upgrade.": {
+   "de": "Ja, Heybe ist kostenlos erhältlich, mit einem optionalen Pro-Upgrade.",
+   "es": "Sí, Heybe se descarga gratis y tiene una mejora Pro opcional.",
+   "fr": "Oui, Heybe se télécharge gratuitement, avec une option Pro facultative.",
+   "ar": "نعم، تنزيل Heybe مجاني، مع ترقية Pro اختيارية."
+  },
+  "Guide: <a href=\"../guides/open-rar-7z-files-iphone.html\">How to open RAR and 7z files on iPhone</a>": {
+   "de": "Ratgeber (auf Englisch): <a href=\"../guides/open-rar-7z-files-iphone.html\">So öffnest du RAR- und 7z-Dateien auf dem iPhone</a>",
+   "es": "Guía (en inglés): <a href=\"../guides/open-rar-7z-files-iphone.html\">Cómo abrir archivos RAR y 7z en el iPhone</a>",
+   "fr": "Guide (en anglais) : <a href=\"../guides/open-rar-7z-files-iphone.html\">Comment ouvrir des fichiers RAR et 7z sur iPhone</a>",
+   "ar": "دليل (بالإنجليزية): <a href=\"../guides/open-rar-7z-files-iphone.html\">كيف تفتح ملفات RAR و 7z على iPhone</a>"
+  },
+  "Heybe home screen with recent archives": {
+   "de": "Heybe-Startbildschirm mit den letzten Archiven",
+   "es": "Pantalla de inicio de Heybe con los archivos recientes",
+   "fr": "Écran d'accueil de Heybe avec les archives récentes",
+   "ar": "شاشة Heybe الرئيسية مع أحدث الأرشيفات"
+  },
+  "Converting between Word and PDF": {
+   "de": "Umwandeln zwischen Word und PDF",
+   "es": "Conversión entre Word y PDF",
+   "fr": "Conversion entre Word et PDF",
+   "ar": "التحويل بين Word و PDF"
+  },
+  "Creating an archive locked with AES-256": {
+   "de": "Ein mit AES-256 gesichertes Archiv erstellen",
+   "es": "Creación de un archivo protegido con AES-256",
+   "fr": "Création d'une archive verrouillée avec AES-256",
+   "ar": "إنشاء أرشيف مقفل بتشفير AES-256"
+  },
+  "Security check warning about a disguised program": {
+   "de": "Der Sicherheitscheck warnt vor einem getarnten Programm",
+   "es": "La comprobación de seguridad avisa de un programa disfrazado",
+   "fr": "Le contrôle de sécurité signale un programme déguisé",
+   "ar": "فحص الأمان يحذّر من برنامج متنكر"
+  },
+  "PDF tools: read, merge, protect and shrink": {
+   "de": "PDF-Werkzeuge: lesen, zusammenfügen, schützen und verkleinern",
+   "es": "Herramientas PDF: leer, combinar, proteger y reducir",
+   "fr": "Outils PDF : lire, fusionner, protéger et réduire",
+   "ar": "أدوات PDF: القراءة والدمج والحماية والتصغير"
+  },
+  "Looking inside an archive without extracting it": {
+   "de": "In ein Archiv schauen, ohne es zu entpacken",
+   "es": "Ver el contenido de un archivo sin extraerlo",
+   "fr": "Parcourir une archive sans l'extraire",
+   "ar": "تصفّح محتوى أرشيف دون استخراجه"
+  },
+  "Heybe on iPad": {
+   "de": "Heybe auf dem iPad",
+   "es": "Heybe en el iPad",
+   "fr": "Heybe sur iPad",
+   "ar": "Heybe على iPad"
+  }
+ }
+}

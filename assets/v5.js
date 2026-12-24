@@ -54,7 +54,10 @@
       var h=document.createElement('div');h.className='wnh';
       var t=document.createElement('b');t.textContent=L==='tr'?'Yenilikler':"What's new";h.appendChild(t);
       var m=document.createElement('span');m.textContent=(L==='tr'?'Sürüm ':'Version ')+w.v+(dt?' · '+dt:'');h.appendChild(m);
-      var p=document.createElement('p');p.textContent=txt;el.appendChild(h);el.appendChild(p);el.hidden=false});
+      var p=document.createElement('p');p.textContent=txt;el.appendChild(h);el.appendChild(p);
+      // bütün sürümlerin listesi: Yenilikler sayfası
+      var a=document.createElement('a');a.className='wna';a.href=(L==='tr'?'/tr':'')+'/updates.html';a.textContent=(L==='tr'?'Bütün sürümleri gör':'See every release')+' →';el.appendChild(a);
+      el.hidden=false});
   }
   // App Store bağlantısına tıklayanlar: GoatCounter olayı (çerez yok, kişi tanımlanmaz). Ad: app-store/<uygulama>/<yer>
   var STORE={6760704475:'fluent-speak',6826683851:'minises',6824279128:'heybe',6830566861:'goz-kulak',6834295057:'kadroya',1885822012:'all'};
@@ -90,7 +93,9 @@
       if(!d)return;showReviews(d);
       if(!d.countries||!mapSvg)return;
       document.querySelectorAll('[data-pub]').forEach(function(el){var k=el.dataset.pub,v=d[k];if(v==null)return;
-        if(k==='updated'){var f=function(l){try{return new Date(v+'T12:00:00Z').toLocaleDateString(l,{day:'numeric',month:'long',year:'numeric'})}catch(e){return v}};el.innerHTML='<span lang="en">'+f('en-GB')+'</span><span lang="tr">'+f('tr-TR')+'</span>';return}
+        if(k==='updated'){var f=function(l){try{return new Date(v+'T12:00:00Z').toLocaleDateString(l,{day:'numeric',month:'long',year:'numeric'})}catch(e){return v}};var pl=document.documentElement.lang;
+          // İngilizce ve Türkçe sayfada iki dil de yazılır (CSS birini gizler); diğer dillerde tek tarih, o dilde
+          if(pl==='en'||pl==='tr')el.innerHTML='<span lang="en">'+f('en-GB')+'</span><span lang="tr">'+f('tr-TR')+'</span>';else el.textContent=f(pl==='ar'?'ar-u-nu-latn':pl);return}
         if(el.dataset.count){el.dataset.count=v;if(!IO||el.classList.contains('done'))el.textContent=v+(el.dataset.suffix||'')}else el.textContent=v});
       var live=document.querySelector('.world .live');live&&(live.hidden=false);
       var NS='http://www.w3.org/2000/svg',first=mapSvg.querySelector('.mk'),marked={TR:1,US:1,BR:1,DE:1,JP:1};

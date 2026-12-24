@@ -20,10 +20,10 @@
    "ar": "تحدث بطلاقة AI"
   },
   "note": {
-   "de": "Die übrigen Seiten dieser Website sind auf Englisch und Türkisch.",
-   "es": "El resto de las páginas de este sitio están en inglés y turco.",
-   "fr": "Les autres pages de ce site sont en anglais et en turc.",
-   "ar": "بقية صفحات هذا الموقع بالإنجليزية والتركية."
+   "de": "Einige Seiten dieser Website gibt es nur auf Englisch und Türkisch.",
+   "es": "Algunas páginas de este sitio solo están en inglés y turco.",
+   "fr": "Certaines pages de ce site n'existent qu'en anglais et en turc.",
+   "ar": "بعض صفحات هذا الموقع متاحة بالإنجليزية والتركية فقط."
   },
   "og": {
    "de": "Sprich in deinem Tempo.",
@@ -548,6 +548,414 @@
    "es": "Pedir el pitch",
    "fr": "Voir le pitch",
    "ar": "اطلب العرض"
+  },
+  "Our story": {
+   "de": "Unsere Geschichte",
+   "es": "Nuestra historia",
+   "fr": "Notre histoire",
+   "ar": "قصتنا"
+  },
+  "What's new": {
+   "de": "Neuigkeiten",
+   "es": "Novedades",
+   "fr": "Nouveautés",
+   "ar": "ما الجديد"
+  },
+  "Scan with your iPhone": {
+   "de": "Mit dem iPhone scannen",
+   "es": "Escanea con tu iPhone",
+   "fr": "Scanne avec ton iPhone",
+   "ar": "امسح الرمز بهاتف iPhone"
+  },
+  "Opens the App Store": {
+   "de": "Öffnet den App Store",
+   "es": "Abre el App Store",
+   "fr": "Ouvre l’App Store",
+   "ar": "يفتح App Store"
+  },
+  "Is it for you?": {
+   "de": "Passt das zu dir?",
+   "es": "¿Es para ti?",
+   "fr": "Est-ce pour toi ?",
+   "ar": "هل يناسبك؟"
+  },
+  "Who is Fluent Speak AI for?": {
+   "de": "Für wen ist Flüssig Sprechen AI?",
+   "es": "¿Para quién es Habla Fluida AI?",
+   "fr": "À qui s'adresse Parler Fluide AI ?",
+   "ar": "لمن تطبيق تحدث بطلاقة AI؟"
+  },
+  "People who stutter": {
+   "de": "Menschen, die stottern",
+   "es": "Personas que tartamudean",
+   "fr": "Les personnes qui bégaient",
+   "ar": "من يتلعثمون"
+  },
+  "Work on your breathing, rhythm and speech rate with a few minutes of practice a day, at your own pace.": {
+   "de": "Arbeite mit ein paar Minuten Übung am Tag an Atmung, Rhythmus und Sprechtempo, ganz in deinem eigenen Tempo.",
+   "es": "Trabaja tu respiración, tu ritmo y tu velocidad al hablar con unos minutos de práctica al día, a tu propio ritmo.",
+   "fr": "Travaille ta respiration, ton rythme et ton débit avec quelques minutes de pratique par jour, à ton rythme.",
+   "ar": "اعمل على تنفّسك وإيقاعك وسرعة كلامك ببضع دقائق من التمرين يوميًا، وبالوتيرة التي تناسبك."
+  },
+  "Parents of a child who stutters": {
+   "de": "Eltern eines Kindes, das stottert",
+   "es": "Padres de un niño que tartamudea",
+   "fr": "Les parents d'un enfant qui bégaie",
+   "ar": "أهل طفل يتلعثم"
+  },
+  "Parent mode offers 5-minute daily activities and a clear guide.": {
+   "de": "Der Elternmodus bietet tägliche 5-Minuten-Aktivitäten und einen verständlichen Leitfaden.",
+   "es": "El modo padres ofrece actividades diarias de 5 minutos y una guía clara.",
+   "fr": "Le mode parent propose des activités de 5 minutes par jour et un guide clair.",
+   "ar": "يقدّم وضع الوالدين أنشطة يومية من 5 دقائق ودليلًا واضحًا."
+  },
+  "Anyone with an important conversation ahead": {
+   "de": "Alle, die ein wichtiges Gespräch vor sich haben",
+   "es": "Quienes tienen una conversación importante por delante",
+   "fr": "Celles et ceux qui ont une conversation importante à venir",
+   "ar": "من ينتظره حديث مهم"
+  },
+  "Rehearse the interview, the phone call or the trip to the shop with your AI coach first.": {
+   "de": "Übe das Vorstellungsgespräch, das Telefonat oder den Einkauf zuerst mit deinem KI-Coach.",
+   "es": "Ensaya primero la entrevista, la llamada o la compra en la tienda con tu coach IA.",
+   "fr": "Répète d'abord l'entretien, l'appel ou le passage en magasin avec ton coach IA.",
+   "ar": "تدرّب أولًا على المقابلة أو المكالمة أو التسوّق مع مدرب الذكاء الاصطناعي."
+  },
+  "A 13-step roadmap": {
+   "de": "Ein Fahrplan in 13 Schritten",
+   "es": "Una hoja de ruta de 13 pasos",
+   "fr": "Une feuille de route en 13 étapes",
+   "ar": "خارطة طريق من 13 خطوة"
+  },
+  "A step-by-step program that runs from breathing techniques to social situations. Each stage adds extra practice at basic, intermediate and real-life levels, and a 5-module Advanced Program (Premium) follows the 13 stages.": {
+   "de": "Ein Programm, das dich Schritt für Schritt von Atemtechniken bis zu sozialen Situationen führt. Jede Stufe bietet zusätzliche Übungen auf Grund-, Mittel- und Alltagsniveau; nach den 13 Stufen folgt ein Fortgeschrittenen-Programm mit 5 Modulen (Premium).",
+   "es": "Un programa paso a paso que va de las técnicas de respiración a las situaciones sociales. Cada etapa añade práctica extra en niveles básico, intermedio y de vida real, y tras las 13 etapas llega un Programa avanzado de 5 módulos (Premium).",
+   "fr": "Un programme pas à pas qui va des techniques de respiration aux situations sociales. Chaque étape ajoute des exercices de niveau débutant, intermédiaire et vie réelle, et un Programme avancé en 5 modules (Premium) suit les 13 étapes.",
+   "ar": "برنامج يتقدّم خطوة بخطوة من تقنيات التنفس إلى المواقف الاجتماعية. في كل مرحلة تمارين إضافية بمستويات أساسي ومتوسط وواقعي، وبعد المراحل الـ13 يبدأ البرنامج المتقدم المكوّن من 5 وحدات (بريميوم)."
+  },
+  "Voice scan": {
+   "de": "Stimmscan",
+   "es": "Análisis de voz",
+   "fr": "Analyse de la voix",
+   "ar": "فحص الصوت"
+  },
+  "Read a short text aloud and see your speech rate and where you got stuck. Compare your recordings over time and hear your progress in your own voice. Recordings are stored only on your device.": {
+   "de": "Lies einen kurzen Text laut vor und sieh dein Sprechtempo und die Stellen, an denen du hängen geblieben bist. Vergleiche deine Aufnahmen im Lauf der Zeit und höre deinen Fortschritt in deiner eigenen Stimme. Die Aufnahmen werden nur auf deinem Gerät gespeichert.",
+   "es": "Lee en voz alta un texto corto y mira tu velocidad al hablar y dónde te has atascado. Compara tus grabaciones con el tiempo y escucha tu progreso en tu propia voz. Las grabaciones se guardan solo en tu dispositivo.",
+   "fr": "Lis un court texte à voix haute et découvre ton débit et les endroits où tu as buté. Compare tes enregistrements dans le temps et entends tes progrès dans ta propre voix. Les enregistrements sont stockés uniquement sur ton appareil.",
+   "ar": "اقرأ نصًا قصيرًا بصوت مسموع واعرف سرعة كلامك ومواضع تعثّرك. قارن تسجيلاتك مع الوقت واسمع تقدّمك بصوتك. تُحفظ التسجيلات على جهازك فقط."
+  },
+  "Rehearse with your AI coach": {
+   "de": "Üben mit deinem KI-Coach",
+   "es": "Ensaya con tu coach IA",
+   "fr": "Répète avec ton coach IA",
+   "ar": "تدرّب مع مدرب الذكاء الاصطناعي"
+  },
+  "Practise real-life scenes such as a phone call, a job interview or a trip to the shop in a safe space. Chat by text or by voice, and let your coach answer out loud.": {
+   "de": "Übe Alltagsszenen wie ein Telefonat, ein Vorstellungsgespräch oder einen Einkauf in einem geschützten Rahmen. Schreibe oder sprich mit deinem Coach und lass ihn laut antworten.",
+   "es": "Practica escenas de la vida real, como una llamada, una entrevista de trabajo o una compra en la tienda, en un entorno seguro. Chatea por texto o por voz y deja que tu coach te responda en voz alta.",
+   "fr": "Entraîne-toi à des scènes de la vie réelle, comme un appel, un entretien d'embauche ou un passage en magasin, dans un cadre rassurant. Discute à l'écrit ou à la voix, et laisse ton coach te répondre à voix haute.",
+   "ar": "تدرّب في أجواء آمنة على مواقف من الحياة مثل مكالمة هاتفية أو مقابلة عمل أو التسوّق. تحدّث كتابةً أو بالصوت، ودع مدربك يردّ عليك بصوت مسموع."
+  },
+  "One tap in tough moments": {
+   "de": "Ein Fingertipp in schweren Momenten",
+   "es": "Un toque en los momentos difíciles",
+   "fr": "Un geste dans les moments difficiles",
+   "ar": "لمسة واحدة في اللحظات الصعبة"
+  },
+  "When speaking gets hard or panic rises, one tap opens breathing, grounding, affirmation and relaxation tools.": {
+   "de": "Wenn das Sprechen schwerfällt oder Panik aufkommt, öffnet ein Fingertipp Werkzeuge für Atmung, Erdung, Affirmationen und Entspannung.",
+   "es": "Cuando hablar se hace difícil o aparece el pánico, un toque abre herramientas de respiración, anclaje, afirmaciones y relajación.",
+   "fr": "Quand parler devient difficile ou que la panique monte, un geste ouvre des outils de respiration, d'ancrage, d'affirmation et de relaxation.",
+   "ar": "عندما يصعب الكلام أو تشعر بالذعر، تفتح لمسة واحدة أدوات التنفس والتأريض والعبارات الإيجابية والاسترخاء."
+  },
+  "Parent mode": {
+   "de": "Elternmodus",
+   "es": "Modo padres",
+   "fr": "Mode parent",
+   "ar": "وضع الوالدين"
+  },
+  "Five-minute daily activities and a clear guide for parents of a child who stutters. This section gives general information; it does not diagnose and does not replace therapy.": {
+   "de": "Tägliche 5-Minuten-Aktivitäten und ein verständlicher Leitfaden für Eltern eines Kindes, das stottert. Dieser Bereich gibt allgemeine Informationen; er stellt keine Diagnose und ersetzt keine Therapie.",
+   "es": "Actividades diarias de 5 minutos y una guía clara para padres de un niño que tartamudea. Esta sección ofrece información general; no diagnostica ni sustituye la terapia.",
+   "fr": "Des activités de 5 minutes par jour et un guide clair pour les parents d'un enfant qui bégaie. Cette section donne des informations générales ; elle ne pose pas de diagnostic et ne remplace pas une thérapie.",
+   "ar": "أنشطة يومية من 5 دقائق ودليل واضح لأهل طفل يتلعثم. يقدّم هذا القسم معلومات عامة؛ ولا يشخّص ولا يغني عن العلاج."
+  },
+  "Also included": {
+   "de": "Außerdem dabei",
+   "es": "También incluye",
+   "fr": "Également inclus",
+   "ar": "ويتضمّن أيضًا"
+  },
+  "Breathing exercises: 4-7-8, 7+11 and more": {
+   "de": "Atemübungen: 4-7-8, 7+11 und mehr",
+   "es": "Ejercicios de respiración: 4-7-8, 7+11 y más",
+   "fr": "Exercices de respiration : 4-7-8, 7+11 et plus",
+   "ar": "تمارين تنفس: 4-7-8 و 7+11 وغيرها"
+  },
+  "Badges and daily streaks": {
+   "de": "Abzeichen und Tagesserien",
+   "es": "Insignias y rachas diarias",
+   "fr": "Badges et séries de jours",
+   "ar": "شارات وسلاسل يومية"
+  },
+  "Home Screen widget": {
+   "de": "Widget für den Home-Bildschirm",
+   "es": "Widget para la pantalla de inicio",
+   "fr": "Widget pour l'écran d'accueil",
+   "ar": "أداة الشاشة الرئيسية"
+  },
+  "How it works": {
+   "de": "So funktioniert's",
+   "es": "Cómo funciona",
+   "fr": "Comment ça marche",
+   "ar": "كيف يعمل"
+  },
+  "Up and running in three steps.": {
+   "de": "In drei Schritten startklar.",
+   "es": "En marcha en tres pasos.",
+   "fr": "Démarre en trois étapes.",
+   "ar": "ابدأ في ثلاث خطوات."
+  },
+  "Start the 7-day starter program": {
+   "de": "Starte das 7-Tage-Einstiegsprogramm",
+   "es": "Empieza el programa inicial de 7 días",
+   "fr": "Commence le programme de démarrage de 7 jours",
+   "ar": "ابدأ برنامج البداية لمدة 7 أيام"
+  },
+  "A few short tasks each day introduce breathing, rhythm and your first exercises.": {
+   "de": "Ein paar kurze Aufgaben pro Tag machen dich mit Atmung, Rhythmus und den ersten Übungen vertraut.",
+   "es": "Unas pocas tareas cortas al día te presentan la respiración, el ritmo y tus primeros ejercicios.",
+   "fr": "Quelques courtes tâches par jour te font découvrir la respiration, le rythme et tes premiers exercices.",
+   "ar": "مهام قصيرة كل يوم تعرّفك على التنفس والإيقاع وتمارينك الأولى."
+  },
+  "Practise a few minutes every day": {
+   "de": "Übe jeden Tag ein paar Minuten",
+   "es": "Practica unos minutos cada día",
+   "fr": "Entraîne-toi quelques minutes chaque jour",
+   "ar": "تدرّب بضع دقائق كل يوم"
+  },
+  "Move through the 13-step roadmap at your own pace, and ask your AI coach when you get stuck.": {
+   "de": "Geh den Fahrplan in 13 Schritten in deinem Tempo durch und frag deinen KI-Coach, wenn du nicht weiterkommst.",
+   "es": "Avanza por la hoja de ruta de 13 pasos a tu ritmo y pregunta a tu coach IA cuando te atasques.",
+   "fr": "Avance dans la feuille de route en 13 étapes à ton rythme, et demande à ton coach IA quand tu bloques.",
+   "ar": "تقدّم في خارطة الطريق من 13 خطوة بالوتيرة التي تناسبك، واسأل مدربك عندما تتعثّر."
+  },
+  "Watch your progress": {
+   "de": "Verfolge deinen Fortschritt",
+   "es": "Sigue tu progreso",
+   "fr": "Suis tes progrès",
+   "ar": "تابع تقدّمك"
+  },
+  "See your speech rate with the voice scan, compare recordings and keep your streak going.": {
+   "de": "Sieh dein Sprechtempo im Stimmscan, vergleiche deine Aufnahmen und halte deine Serie aufrecht.",
+   "es": "Mira tu velocidad al hablar con el análisis de voz, compara tus grabaciones y mantén tu racha.",
+   "fr": "Découvre ton débit avec l'analyse de la voix, compare tes enregistrements et garde ta série.",
+   "ar": "اعرف سرعة كلامك عبر فحص الصوت، وقارن تسجيلاتك، وحافظ على سلسلتك اليومية."
+  },
+  "Free and Premium": {
+   "de": "Kostenlos und Premium",
+   "es": "Gratis y Premium",
+   "fr": "Gratuit et Premium",
+   "ar": "المجاني وبريميوم"
+  },
+  "What's free, and what Premium adds.": {
+   "de": "Was kostenlos ist und was Premium dazubringt.",
+   "es": "Qué es gratis y qué añade Premium.",
+   "fr": "Ce qui est gratuit, et ce que Premium ajoute.",
+   "ar": "ما المجاني، وما الذي يضيفه بريميوم."
+  },
+  "Free": {
+   "de": "Kostenlos",
+   "es": "Gratis",
+   "fr": "Gratuit",
+   "ar": "مجاني"
+  },
+  "Free to download, with ads": {
+   "de": "Kostenloser Download, mit Werbung",
+   "es": "Descarga gratuita, con anuncios",
+   "fr": "Téléchargement gratuit, avec publicités",
+   "ar": "تنزيل مجاني، مع إعلانات"
+  },
+  "The first steps of the roadmap": {
+   "de": "Die ersten Schritte des Fahrplans",
+   "es": "Los primeros pasos de la hoja de ruta",
+   "fr": "Les premières étapes de la feuille de route",
+   "ar": "الخطوات الأولى من خارطة الطريق"
+  },
+  "Breathing exercises": {
+   "de": "Atemübungen",
+   "es": "Ejercicios de respiración",
+   "fr": "Exercices de respiration",
+   "ar": "تمارين التنفس"
+  },
+  "AI coach with limited credits": {
+   "de": "KI-Coach mit begrenztem Guthaben",
+   "es": "Coach IA con créditos limitados",
+   "fr": "Coach IA avec crédits limités",
+   "ar": "مدرب الذكاء الاصطناعي برصيد محدود"
+  },
+  "7-day free trial of Premium": {
+   "de": "Premium 7 Tage kostenlos testen",
+   "es": "7 días de prueba gratis de Premium",
+   "fr": "7 jours d'essai gratuit de Premium",
+   "ar": "تجربة بريميوم مجانًا لمدة 7 أيام"
+  },
+  "Premium": {
+   "de": "Premium",
+   "es": "Premium",
+   "fr": "Premium",
+   "ar": "بريميوم"
+  },
+  "Monthly, 3-month or yearly": {
+   "de": "Monatlich, für 3 Monate oder jährlich",
+   "es": "Mensual, trimestral o anual",
+   "fr": "Mensuel, trimestriel ou annuel",
+   "ar": "شهري أو كل 3 أشهر أو سنوي"
+  },
+  "All 13 steps of the program": {
+   "de": "Alle 13 Schritte des Programms",
+   "es": "Los 13 pasos del programa",
+   "fr": "Les 13 étapes du programme",
+   "ar": "جميع خطوات البرنامج الـ13"
+  },
+  "Advanced Program: 5 modules, 20 exercises": {
+   "de": "Fortgeschrittenen-Programm: 5 Module, 20 Übungen",
+   "es": "Programa avanzado: 5 módulos, 20 ejercicios",
+   "fr": "Programme avancé : 5 modules, 20 exercices",
+   "ar": "البرنامج المتقدم: 5 وحدات و20 تمرينًا"
+  },
+  "Unlimited AI coach": {
+   "de": "Unbegrenzter KI-Coach",
+   "es": "Coach IA ilimitado",
+   "fr": "Coach IA illimité",
+   "ar": "مدرب ذكاء اصطناعي بلا حدود"
+  },
+  "Peak Protocol content": {
+   "de": "Inhalte des Gipfelprotokolls",
+   "es": "Contenido del protocolo cumbre",
+   "fr": "Contenu du protocole sommet",
+   "ar": "محتوى بروتوكول القمة"
+  },
+  "No ads": {
+   "de": "Keine Werbung",
+   "es": "Sin anuncios",
+   "fr": "Sans publicité",
+   "ar": "بدون إعلانات"
+  },
+  "Current prices are shown on the App Store. Subscriptions are charged by Apple and can be cancelled at any time in your Apple ID settings.": {
+   "de": "Die aktuellen Preise stehen im App Store. Abos werden von Apple abgerechnet und können jederzeit in den Einstellungen deiner Apple-ID gekündigt werden.",
+   "es": "Los precios actuales se muestran en el App Store. Las suscripciones las cobra Apple y puedes cancelarlas en cualquier momento en los ajustes de tu Apple ID.",
+   "fr": "Les prix actuels sont affichés sur l'App Store. Les abonnements sont facturés par Apple et peuvent être annulés à tout moment dans les réglages de ton identifiant Apple.",
+   "ar": "تُعرض الأسعار الحالية في App Store. تُحصَّل الاشتراكات عبر Apple ويمكن إلغاؤها في أي وقت من إعدادات Apple ID."
+  },
+  "Try it now": {
+   "de": "Jetzt ausprobieren",
+   "es": "Pruébalo ahora",
+   "fr": "Essaie maintenant",
+   "ar": "جرّبه الآن"
+  },
+  "A one-minute breathing break.": {
+   "de": "Eine Minute Atempause.",
+   "es": "Un minuto para respirar.",
+   "fr": "Une minute pour respirer.",
+   "ar": "دقيقة واحدة للتنفس."
+  },
+  "Here are two of the breathing exercises from the app. Pick a rhythm, press start and follow the circle.": {
+   "de": "Hier findest du zwei der Atemübungen aus der App. Wähle einen Rhythmus, tippe auf Start und folge dem Kreis.",
+   "es": "Aquí tienes dos de los ejercicios de respiración de la app. Elige un ritmo, pulsa Empezar y sigue el círculo.",
+   "fr": "Voici deux des exercices de respiration de l'app. Choisis un rythme, appuie sur Démarrer et suis le cercle.",
+   "ar": "هنا تمرينان من تمارين التنفس الموجودة في التطبيق. اختر الإيقاع، اضغط «ابدأ» واتبع الدائرة."
+  },
+  "4-7-8 Technique": {
+   "de": "4-7-8-Technik",
+   "es": "Técnica 4-7-8",
+   "fr": "Technique 4-7-8",
+   "ar": "تقنية 4-7-8"
+  },
+  "In for 4 seconds, hold for 7, out for 8": {
+   "de": "4 Sekunden einatmen, 7 halten, 8 ausatmen",
+   "es": "Inhala 4 segundos, aguanta 7, exhala 8",
+   "fr": "Inspire 4 secondes, retiens 7, expire 8",
+   "ar": "شهيق 4 ثوانٍ، احبس 7، زفير 8"
+  },
+  "7+11 Relaxation": {
+   "de": "7+11 Entspannung",
+   "es": "Relajación 7+11",
+   "fr": "Relaxation 7+11",
+   "ar": "استرخاء 7+11"
+  },
+  "In for 7 seconds, out for 11": {
+   "de": "7 Sekunden einatmen, 11 ausatmen",
+   "es": "Inhala 7 segundos, exhala 11",
+   "fr": "Inspire 7 secondes, expire 11",
+   "ar": "شهيق 7 ثوانٍ، زفير 11"
+  },
+  "All four breathing exercises in the app are free for everyone. If you feel dizzy or uncomfortable, stop and breathe normally.": {
+   "de": "Alle vier Atemübungen in der App sind für alle kostenlos. Wenn dir schwindelig wird oder du dich unwohl fühlst, hör auf und atme normal weiter.",
+   "es": "Los cuatro ejercicios de respiración de la app son gratis para todos. Si te mareas o sientes malestar, para y respira con normalidad.",
+   "fr": "Les quatre exercices de respiration de l'app sont gratuits pour tous. Si tu as la tête qui tourne ou si tu te sens mal à l'aise, arrête et respire normalement.",
+   "ar": "تمارين التنفس الأربعة في التطبيق مجانية للجميع. إذا شعرت بدوار أو انزعاج، توقف وتنفّس بشكل طبيعي."
+  },
+  "Ready?": {
+   "de": "Bereit?",
+   "es": "¿Empezamos?",
+   "fr": "On y va ?",
+   "ar": "هل نبدأ؟"
+  },
+  "Start": {
+   "de": "Start",
+   "es": "Empezar",
+   "fr": "Démarrer",
+   "ar": "ابدأ"
+  },
+  "Liked it? Continue in the app.": {
+   "de": "Hat es dir gefallen? Mach in der App weiter.",
+   "es": "¿Te ha gustado? Sigue en la app.",
+   "fr": "Ça t'a plu ? Continue dans l'app.",
+   "ar": "هل أعجبك؟ واصل في التطبيق."
+  },
+  "Open in the App Store": {
+   "de": "Im App Store öffnen",
+   "es": "Abrir en el App Store",
+   "fr": "Ouvrir dans l'App Store",
+   "ar": "افتح في App Store"
+  },
+  "Breathe In": {
+   "de": "Einatmen",
+   "es": "Inhala",
+   "fr": "Inspire",
+   "ar": "شهيق"
+  },
+  "Hold": {
+   "de": "Halten",
+   "es": "Aguanta",
+   "fr": "Retiens",
+   "ar": "احبس"
+  },
+  "Breathe Out": {
+   "de": "Ausatmen",
+   "es": "Exhala",
+   "fr": "Expire",
+   "ar": "زفير"
+  },
+  "Stop": {
+   "de": "Stopp",
+   "es": "Detener",
+   "fr": "Arrêter",
+   "ar": "إيقاف"
+  },
+  "Start again": {
+   "de": "Noch einmal",
+   "es": "Empezar de nuevo",
+   "fr": "Recommencer",
+   "ar": "ابدأ من جديد"
+  },
+  "Well done": {
+   "de": "Geschafft",
+   "es": "¡Bien hecho!",
+   "fr": "Bravo",
+   "ar": "أحسنت"
   }
  }
 }

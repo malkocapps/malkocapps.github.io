@@ -33,12 +33,15 @@ jobs:
           ASC_ADMIN_PRIVATE_KEY: ${{ secrets.ASC_ADMIN_PRIVATE_KEY }}
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: python tools/fetch_stats.py
+      - name: Sürüm geçmişini güncelle (Yenilikler sayfası)
+        continue-on-error: true
+        run: python tools/fetch_versions.py
       - name: Değiştiyse kaydet
         run: |
-          if [ -n "$(git status --porcelain admin/data.enc.json assets/public-stats.json)" ]; then
+          if [ -n "$(git status --porcelain admin/data.enc.json assets/public-stats.json assets/versions.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add admin/data.enc.json assets/public-stats.json
+            git add admin/data.enc.json assets/public-stats.json assets/versions.json
             git commit -m "Admin verileri güncellendi"
             git push
           else
