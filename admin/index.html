@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=5">
+<link rel="stylesheet" href="admin.css?v=6">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -33,8 +33,16 @@
 <section data-tab="home" hidden>
 <div class="tiles" id="totals"></div>
 <div class="apps" id="cards"></div>
+<div id="hover">
+<h2>Genel görünüm</h2>
+<div class="card"><h3>Ay ay indirme <small>(ilk indirmeler, uygulamaya göre)</small></h3><div id="hchart" class="chart"></div></div>
+<div class="grid2">
+<div class="card"><h3>Son hareketler</h3><div class="tw"><table id="hacts"></table></div><p class="fine">Her uygulamanın bütün kayıtları kendi sayfasında.</p></div>
+<div class="card"><h3>En çok indirilen ülkeler <small id="hccn"></small></h3><div id="hcc" class="bars"></div></div>
+</div>
 <h2>Ay ay kazanç</h2>
-<div class="card"><div class="tw"><table id="hmonths" class="fix"></table></div><p class="fine">Her ay yalnızca o ayın kazancıdır, önceki aylar eklenmez. Apple payı ve vergiler düşülmüş tutarlar.</p></div>
+<div class="card"><div class="tw"><table id="hmonths" class="fix"></table></div><p class="fine" id="hnone"></p></div>
+</div>
 </section>
 
 <section data-tab="app" hidden>
@@ -42,30 +50,34 @@
 <div class="ahero" id="ahero"></div>
 <div class="filters"><div class="seg" data-range><button data-d="7">7 gün</button><button data-d="30">30 gün</button><button data-d="90">90 gün</button><button data-d="0" class="on">Tümü</button></div></div>
 
-<h2>App Store yolculuğu</h2>
+<h2 id="jh">App Store yolculuğu</h2>
 <div class="funnel" id="funnel"></div>
 <p class="fine" id="viewnote"></p>
 
-<div class="card"><div class="chead"><h3>Gün gün</h3><div class="seg" id="metric"><button data-m="dl" class="on">İndirme</button><button data-m="view">Sayfaya giren</button><button data-m="earn">Kazanç</button></div></div><div id="chart" class="chart"></div></div>
+<div class="card"><div class="chead"><h3 id="charth">Gün gün</h3><div class="seg" id="metric"><button data-m="dl" class="on">İndirme</button><button data-m="view">Sayfaya giren</button><button data-m="earn">Kazanç</button></div></div><div id="chart" class="chart"></div></div>
 
 <div class="grid2">
 <div class="card"><h3>Ülkeler <small id="ccount"></small></h3><div class="tw tall"><table id="ctable" class="fix"></table></div></div>
-<div class="card"><h3>Uygulamayı nereden buldular <small>(sayfaya girenler)</small></h3><div id="sources" class="bars"></div><p class="fine" id="fromsite"></p></div>
+<div class="stack">
+<div class="card"><h3>Öne çıkanlar</h3><dl id="facts" class="kv"></dl></div>
+<div class="card" id="srccard"><h3>Uygulamayı nereden buldular <small>(sayfaya girenler)</small></h3><div id="sources" class="bars"></div></div>
+</div>
 </div>
 
-<h2>Satış ve kazanç</h2>
+<h2 id="sh">Satış ve kazanç</h2>
 <div class="tiles" id="mtiles"></div>
-<div class="card"><h3>Ay ay <small>(her ay yalnızca o ayın rakamı; yukarıdaki dönem seçiminden etkilenmez)</small></h3><div class="tw"><table id="months" class="fix"></table></div></div>
-<div class="card"><h3>Satılan ürünler <small>(seçilen dönem)</small></h3><div class="tw"><table id="products" class="fix"></table></div><p class="fine" id="fxnote"></p></div>
+<div class="card"><h3 id="mh"></h3><div class="tw"><table id="months" class="fix"></table></div></div>
+<div class="card" id="prodcard"><h3>Satılan ürünler <small>(seçilen dönem)</small></h3><div class="tw"><table id="products" class="fix"></table></div><p class="fine" id="fxnote"></p></div>
 
 <h2>Puan ve yorumlar</h2>
-<div class="grid2">
-<div class="card"><h3>Son yorumlar</h3><div id="reviews" class="reviews"></div></div>
-<div class="card"><h3>Puanlar <small>(ülke bazında)</small></h3><div class="tw"><table id="ratings"></table></div></div>
+<p class="card empty" id="rnone" hidden>App Store'da bu uygulama için henüz puan ya da yorum yok.</p>
+<div class="grid2" id="rgrid">
+<div class="card" id="revcard"><h3>Son yorumlar</h3><div id="reviews" class="reviews"></div></div>
+<div class="card" id="ratcard"><h3>Puanlar <small>(ülke bazında)</small></h3><div class="tw"><table id="ratings"></table></div></div>
 </div>
 
 <h2>Kayıtlar</h2>
-<div class="card" id="log"><div class="chead"><div class="seg"><button data-k="first" class="on">İndirmeler</button><button data-k="sale">Satışlar</button><button data-k="all">Tümü</button></div><select id="ccf" aria-label="Ülke"></select></div>
+<div class="card" id="log"><div class="chead"><div class="seg"><button data-k="first" class="on">İndirmeler</button><button data-k="sale">Satışlar</button><button data-k="all">Tümü</button></div><div class="lr"><select id="ccf" aria-label="Ülke"></select><button id="csv" class="lite" title="Görünen kayıtları Excel dosyası olarak indir">Excel’e aktar</button></div></div>
 <p class="fine sum"></p>
 <div class="tw"><table></table></div>
 <button class="more" hidden>Daha fazla göster</button>
@@ -79,9 +91,9 @@
 <div class="tiles" id="stiles"></div>
 <div class="card"><h3>Günlük ziyaret</h3><div id="visits-chart" class="chart"></div></div>
 <div class="grid3">
-<div class="card"><h3>En çok bakılan sayfalar</h3><div id="pages" class="bars"></div></div>
-<div class="card"><h3>Ülkeler</h3><div id="slocs" class="bars"></div></div>
-<div class="card"><h3>Nereden geldiler</h3><div id="refs" class="bars"></div></div>
+<div class="card"><h3>En çok bakılan sayfalar <small>(son 90 gün)</small></h3><div id="pages" class="bars"></div></div>
+<div class="card"><h3>Ziyaretçilerin ülkesi <small>(son 90 gün)</small></h3><div id="slocs" class="bars"></div></div>
+<div class="card"><h3>Nereden geldiler <small>(son 90 gün)</small></h3><div id="refs" class="bars"></div></div>
 </div>
 <div class="grid2">
 <div class="card"><h3>App Store'a geçenler <small>(uygulamaya göre)</small></h3><div id="clk-app" class="bars"></div></div>
@@ -107,5 +119,5 @@
 </div>
 </main>
 <div id="tip" class="tip" hidden></div>
-<script src="admin.js?v=5"></script>
+<script src="admin.js?v=6"></script>
 </body></html>
