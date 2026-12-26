@@ -23,6 +23,8 @@ Ortam değişkenleri (GitHub Secrets):
 """
 import base64, csv, datetime as dt, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
+from fetch_versions import strip_claims  # aynı klasördeki yardımcı; yalnızca standart kitaplık kullanır
+
 APPS = {  # Apple ID -> (anahtar, ad)
     "6760704475": ("fluent-speak", "Fluent Speak AI"),
     "6826683851": ("minises", "MiniSes"),
@@ -426,25 +428,12 @@ def fetch_reviews(countries, per_app=20, ratings=None, prev=None):
     return out
 
 
-# Herkese açık sitede gösterilecek puan/yorum seçimi (kullanıcı kararı, 17 Ara 2026):
-# sadece ortalaması 4+ olan uygulamada yıldız, seçili 4-5 yıldızlı yorumlar.
-# Değerlendirme ADEDİ ve yorum yazarının adı yazılmaz.
+# Herkese açık sitede gösterilecek puan (kullanıcı kararı, 17 Ara 2026): sadece ortalaması 4+ olan
+# uygulamada yıldız. Değerlendirme ADEDİ yazılmaz.
+# Yorum alıntısı herkese açık dosyaya YAZILMAZ (26 Ara 2026): seçilmiş yorum yayınlamak Ticari Reklam ve
+# Haksız Ticari Uygulamalar Yönetmeliği md. 28/B'nin 1 Ağustos 2026'da değişen haline uymayabilir.
+# Yorumların tamamı App Store'dadır; panel (şifreli dosya) yorumları göstermeye devam eder.
 MIN_RATINGS = 3          # tek bir oyla "5,0" iddia etmemek için alt sınır
-
-
-# Sağlık beyanı sayılabilecek yorumlar sitede gösterilmez (Ticari Reklam ve Haksız Ticari Uygulamalar
-# Yönetmeliği md. 28/B): uygulamalar tedavi ya da tıbbi ürün değildir. Şüpheli yorum da elenir.
-# Aranan metin küçük harfe çevrilir, I / İ / ı harflerinin hepsi "i" yapılır.
-HEALTH = re.compile(r"tedavi|terapi|hastali|iyileş|şifa|doktor|hekim|teşhis"
-                    r"|\b(?:treat|therap|doctor|diagnos|cure|curing|heal(?:s|ed|ing)?\b)")
-STUTTER = re.compile(r"kekeme|stutter|stammer")
-RESULT = re.compile(r"geç|bit|azal|düzel|kurtul|yend|iyi gel|fayda|yarar|yardim"
-                    r"|gone|stop|disappear|reduc|improv|better|less|help|benefit")
-
-
-def health_claim(text):
-    t = re.sub("[Iİı]", "i", text).lower()
-    return bool(HEALTH.search(t) or (STUTTER.search(t) and RESULT.search(t)))
 
 
 def is_turkish(text):
@@ -455,7 +444,7 @@ def is_turkish(text):
     return bool(letters) and sum(ch in "çğıöşüÇĞİÖŞÜ" for ch in letters) >= len(letters) * 0.02
 
 
-def public_reviews(ratings, reviews):
+def public_reviews(ratings):
     stars = {}
     for aid, by_cc in (ratings or {}).items():
         tot = sum((v.get("count") or 0) for v in by_cc.values())
@@ -464,26 +453,6 @@ def public_reviews(ratings, reviews):
         avg = sum((v.get("avg") or 0) * (v.get("count") or 0) for v in by_cc.values()) / tot
         if avg >= 4.0:
             stars[APPS[aid][0]] = round(avg, 1)
-    picked = {"en": [], "tr": []}
-    for aid, items in (reviews or {}).items():
-        if aid not in APPS or not items:
-            continue
-        # Yorumların geneli olumlu değilse 4-5 yıldızlı seçki yanıltıcı olur, hiç gösterilmez
-        if sum(it.get("rating", 0) for it in items) / len(items) < 4:
-            continue
-        per = {"en": 0, "tr": 0}
-        for it in sorted(items, key=lambda x: (x.get("rating", 0), x.get("date", "")), reverse=True):
-            cc = (it.get("cc") or "").lower()
-            lang = "tr" if cc == "tr" else "en" if cc in EN_CC else None
-            text = " ".join((it.get("text") or "").split())
-            if not lang or it.get("rating", 0) < 4 or not (15 <= len(text) <= 350) or per[lang] >= 3:
-                continue
-            if lang == "en" and sum(ord(ch) > 127 for ch in text) > len(text) * 0.1:
-                continue
-            if health_claim((it.get("title") or "") + " " + text):
-                continue
-            per[lang] += 1
-            picked[lang].append({"app": APPS[aid][0], "r": it["rating"], "t": (it.get("title") or "")[:80], "x": text, "cc": cc})
     # Yenilikler: App Store'daki son sürüm notları (ABD mağazası = İngilizce, TR mağazası = Türkçe)
     news = {}
     for aid, by_cc in (ratings or {}).items():
@@ -493,13 +462,14 @@ def public_reviews(ratings, reviews):
         base = tr if tr.get("version") else us
         if not base.get("version"):
             continue
-        en_txt = (us.get("notes") or "").strip() if us.get("version") == base.get("version") else ""
-        tr_txt = (tr.get("notes") or "").strip()
+        # sağlık beyanı gibi okunabilecek madde sitede gösterilmez (fetch_versions.py ile aynı kural)
+        en_txt = strip_claims(us.get("notes") or "").strip() if us.get("version") == base.get("version") else ""
+        tr_txt = strip_claims(tr.get("notes") or "").strip()
         # Her sayfada kendi dili: notu yalnızca Türkçe olan uygulamanın kutusu İngilizce sayfada çıkmaz (ve tersi)
         news[APPS[aid][0]] = {"v": base.get("version"), "d": (base.get("released") or "")[:10],
                               "en": "" if is_turkish(en_txt) else en_txt,
                               "tr": tr_txt if is_turkish(tr_txt) else ""}
-    return {"ratings": stars, "reviews": picked, "whatsnew": news}
+    return {"ratings": stars, "whatsnew": news}
 
 
 # ---------------------------------------------------------------- GoatCounter
@@ -646,10 +616,10 @@ def main():
 
     pub = public_summary(data.get("sales"))
     if pub:
-        pub.update(public_reviews(data.get("ratings"), data.get("reviews")))
+        pub.update(public_reviews(data.get("ratings")))
         with open(PUBLIC_OUT, "w") as f:
             json.dump(pub, f, separators=(",", ":"))
-        log(f"Herkese açık özet: {pub['countries']} ülke, {pub['continents']} kıta, {len(pub['ratings'])} puan, {len(pub['reviews']['en'])}+{len(pub['reviews']['tr'])} yorum -> {os.path.abspath(PUBLIC_OUT)}")
+        log(f"Herkese açık özet: {pub['countries']} ülke, {pub['continents']} kıta, {len(pub['ratings'])} puan -> {os.path.abspath(PUBLIC_OUT)}")
     return 0
 
 
