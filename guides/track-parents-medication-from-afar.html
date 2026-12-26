@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:image" content="https://www.malkocapps.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Malkoç Apps">
 <meta name="twitter:card" content="summary_large_image">
-<script data-goatcounter="https://malkocapps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://malkocapps.goatcounter.com/count" async src="../assets/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to keep track of a parent's medication from afar", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "url": "https://www.malkocapps.com/guides/track-parents-medication-from-afar.html", "author": {"@id": "https://www.malkocapps.com/#org"}, "publisher": {"@id": "https://www.malkocapps.com/#org"}, "mainEntityOfPage": "https://www.malkocapps.com/guides/track-parents-medication-from-afar.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Malkoç Apps", "item": "https://www.malkocapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.malkocapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to keep track of a parent's medication from afar", "item": "https://www.malkocapps.com/guides/track-parents-medication-from-afar.html"}]}]}</script>
 </head>
 <body>

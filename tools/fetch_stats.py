@@ -16,10 +16,16 @@ düz veri asla diske/loga yazılmaz.
 
 Ortam değişkenleri (GitHub Secrets):
   ADMIN_PASSWORD            (zorunlu) panel şifresi
+  ADMIN_PASSWORD_OLD        (yalnızca şifre değiştirilirken) bir önceki panel şifresi. Önceki veri bununla
+                            açılır ve yeni şifreyle yeniden yazılır; sonra bu değer silinebilir.
   ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER  (App Store verisi için)
-  ASC_ADMIN_KEY_ID, ASC_ADMIN_PRIVATE_KEY  (yalnızca bir kez: görüntülenme raporlarını başlatmak için
-                            Admin rolü gerekir; sonra anahtar iptal edilip bu ikisi silinebilir)
+  ASC_ADMIN_KEY_ID, ASC_ADMIN_PRIVATE_KEY  (günlük işte YOK. Yalnızca yeni bir uygulama eklendiğinde,
+                            görüntülenme raporlarını bir kez başlatmak için Admin rolü gerekir; o gün iş
+                            akışına geçici olarak eklenir, raporlar açılınca kaldırılır.)
   GOATCOUNTER_TOKEN         (site istatistikleri için)
+
+Şifre değişimi: önceki dosya ne ADMIN_PASSWORD ne de ADMIN_PASSWORD_OLD ile açılabiliyorsa betik hiçbir
+şey yazmadan hata koduyla durur; böylece birikmiş geçmiş veri yanlışlıkla silinmez.
 """
 import base64, csv, datetime as dt, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -56,9 +62,11 @@ def _key(password: str, salt: bytes, iterations: int) -> bytes:
     return PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=iterations).derive(password.encode())
 
 
-def encrypt(obj, password: str) -> dict:
+def encrypt(obj, password: str, salt: bytes = None) -> dict:
+    """salt verilirse yeniden kullanılır: şifre aynı kaldıkça anahtar da aynı kalır. Panel bu sayede
+    tarayıcıda şifrenin kendisini değil, yalnızca dışa aktarılamayan anahtarı saklar. IV her yazımda yenidir."""
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    salt, iv = os.urandom(16), os.urandom(12)
+    salt, iv = salt or os.urandom(16), os.urandom(12)
     raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0)
     ct = AESGCM(_key(password, salt, PBKDF2_ITER)).encrypt(iv, raw, None)
     b = lambda x: base64.b64encode(x).decode()
@@ -70,6 +78,34 @@ def decrypt(env: dict, password: str):
     d = lambda k: base64.b64decode(env[k])
     raw = AESGCM(_key(password, d("salt"), int(env["iter"]))).decrypt(d("iv"), d("ct"), None)
     return json.loads(gzip.decompress(raw))
+
+
+def load_previous(path, password, old_password=""):
+    """Önceki şifreli veriyi açar ve (veri, salt) döndürür.
+    Dosya yoksa ({}, None). Geçerli şifreyle açıldıysa salt da döner (yeniden kullanılır).
+    Yalnızca eski şifreyle açıldıysa salt None olur (yeni şifreyle yeni salt üretilir).
+    Hiçbiriyle açılamıyorsa (None, None): çağıran, birikmiş veriyi silmemek için yazmadan durur."""
+    if not os.path.exists(path):
+        return {}, None
+    try:
+        with open(path) as f:
+            env = json.load(f)
+    except (OSError, ValueError):
+        return None, None
+    for pw, current in ((password, True), (old_password, False)):
+        if not pw:
+            continue
+        try:
+            data = decrypt(env, pw)
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            return None, None
+        if current:
+            return data, (base64.b64decode(env["salt"]) if int(env.get("iter", 0)) == PBKDF2_ITER else None)
+        log("Önceki veri eski şifreyle (ADMIN_PASSWORD_OLD) açıldı; yeni şifreyle yeniden yazılıyor.")
+        return data, None
+    return None, None
 
 
 # ---------------------------------------------------------------- HTTP
@@ -563,12 +599,12 @@ def main():
     if len(password) < 10:
         log("ADMIN_PASSWORD tanımlı değil ya da 10 karakterden kısa; hiçbir şey yazılmadı.")
         return 0
-    prev = {}
-    if os.path.exists(OUT):
-        try:
-            prev = decrypt(json.load(open(OUT)), password)
-        except Exception:
-            log("Önceki veri çözülemedi (şifre değişmiş olabilir); sıfırdan başlanıyor.")
+    prev, salt = load_previous(OUT, password, os.environ.get("ADMIN_PASSWORD_OLD", ""))
+    if prev is None:
+        log("Önceki veri bu şifreyle açılamadı. Birikmiş veri silinmesin diye hiçbir şey yazılmadı. "
+            "Şifre değiştiyse eski şifreyi ADMIN_PASSWORD_OLD adıyla ekleyip işi yeniden çalıştırın. "
+            "Veriyi bilerek sıfırlamak için admin/data.enc.json dosyasını silin.")
+        return 1
 
     data = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "apps": {k: {"key": v[0], "name": v[1]} for k, v in APPS.items()}, "sources": {}}
@@ -611,7 +647,7 @@ def main():
 
     os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
     with open(OUT, "w") as f:
-        json.dump(encrypt(data, password), f)
+        json.dump(encrypt(data, password, salt), f)
     log("Tamam: " + os.path.abspath(OUT))
 
     pub = public_summary(data.get("sales"))
