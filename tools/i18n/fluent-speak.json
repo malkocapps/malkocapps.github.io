@@ -459,11 +459,11 @@
    "fr": "Nous suivre",
    "ar": "تابعنا"
   },
-  "Apple, App Store, iPhone and iPad are trademarks of Apple Inc.": {
-   "de": "Apple, App Store, iPhone und iPad sind Marken von Apple Inc.",
-   "es": "Apple, App Store, iPhone y iPad son marcas comerciales de Apple Inc.",
-   "fr": "Apple, App Store, iPhone et iPad sont des marques d'Apple Inc.",
-   "ar": "Apple و App Store و iPhone و iPad علامات تجارية لشركة Apple Inc.‎"
+  "Apple, the Apple logo, App Store, iPhone, iPad and Mac are trademarks of Apple Inc. All other trademarks belong to their respective owners; their use here does not imply any affiliation or endorsement.": {
+   "de": "Apple, das Apple-Logo, App Store, iPhone, iPad und Mac sind Marken von Apple Inc. Alle anderen Marken gehören ihren jeweiligen Inhabern; ihre Nennung bedeutet weder eine Verbindung noch eine Empfehlung.",
+   "es": "Apple, el logotipo de Apple, App Store, iPhone, iPad y Mac son marcas comerciales de Apple Inc. Las demás marcas pertenecen a sus respectivos propietarios; su mención no implica ninguna relación ni respaldo.",
+   "fr": "Apple, le logo Apple, App Store, iPhone, iPad et Mac sont des marques d'Apple Inc. Toutes les autres marques appartiennent à leurs propriétaires respectifs ; leur mention n'implique aucun lien ni aucune approbation.",
+   "ar": "Apple وشعار Apple و App Store و iPhone و iPad و Mac علامات تجارية لشركة Apple Inc.‎ جميع العلامات التجارية الأخرى ملك لأصحابها، وذكرها هنا لا يعني أي ارتباط أو تأييد."
   },
   "This page in other languages:": {
    "de": "Diese Seite in anderen Sprachen:",
@@ -956,6 +956,18 @@
    "es": "¡Bien hecho!",
    "fr": "Bravo",
    "ar": "أحسنت"
+  },
+  "Subscriptions renew automatically at the end of each period unless you cancel.": {
+   "de": "Abos verlängern sich am Ende jedes Zeitraums automatisch, wenn du nicht kündigst.",
+   "es": "Las suscripciones se renuevan automáticamente al final de cada periodo si no las cancelas.",
+   "fr": "Les abonnements se renouvellent automatiquement à la fin de chaque période si tu ne les annules pas.",
+   "ar": "تتجدد الاشتراكات تلقائيًا في نهاية كل فترة ما لم تُلغِها."
+  },
+  "A free trial that starts with a subscription also turns into a paid period unless you cancel before it ends.": {
+   "de": "Auch ein kostenloser Testzeitraum, der mit einem Abo beginnt, geht in einen bezahlten Zeitraum über, wenn du nicht vor seinem Ende kündigst.",
+   "es": "Una prueba gratuita que empieza con una suscripción también pasa a ser un periodo de pago si no cancelas antes de que termine.",
+   "fr": "Un essai gratuit qui commence avec un abonnement devient lui aussi une période payante si tu n'annules pas avant sa fin.",
+   "ar": "والتجربة المجانية التي تبدأ مع الاشتراك تتحول أيضًا إلى فترة مدفوعة ما لم تُلغِ قبل انتهائها."
   }
  }
 }

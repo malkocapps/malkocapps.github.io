@@ -1,1 +1,15 @@
 __pycache__/
+
+# Gizli dosyalar: depoya asla girmesin
+.env
+.env.*
+*.p8
+*.pem
+*.key
+
+# Sunum yalnızca talep edenlere gönderilir; depo herkese açık
+*.pdf
+sunum/
+
+# macOS
+.DS_Store
