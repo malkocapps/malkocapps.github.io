@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://www.malkocapps.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Malkoç Apps">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.malkocapps.com/#org", "name": "Malkoç Apps", "url": "https://www.malkocapps.com/", "logo": "https://www.malkocapps.com/assets/favicon.png", "email": "malkocapps@gmail.com", "sameAs": ["https://www.instagram.com/malkocapps/", "https://www.youtube.com/@malkocapps", "https://apps.apple.com/developer/mehmet-malkoc/id1885822012"]}, {"@type": "WebSite", "name": "Malkoç Apps", "url": "https://www.malkocapps.com/", "inLanguage": ["en", "tr", "de", "es", "fr", "ar"], "publisher": {"@id": "https://www.malkocapps.com/#org"}}]}</script>
-<script data-goatcounter="https://malkocapps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://malkocapps.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
 <body>
 <div class="bgx" aria-hidden="true"><div class="dots0"></div><div class="lamp l1"><i></i></div><div class="lamp l2"><i></i></div><div class="calm"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>

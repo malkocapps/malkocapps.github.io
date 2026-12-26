@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var KEY='mapanel-pw', COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+var KEY='mapanel-pw', SES='mapanel-s', COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
 var APP_ORDER=['6760704475','6826683851','6824279128','6830566861','6834295057'];
 var ICON={'6760704475':'ak','6826683851':'ms','6824279128':'hb','6830566861':'gk','6834295057':'kd'};
 var $=function(s){return document.querySelector(s)};
@@ -12,20 +12,41 @@ var D=null, state={days:0,app:'',metric:'dl'}, LOG=[], log={kind:'first',cc:'',n
 
 /* ---------- şifre çözme ---------- */
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-async function decrypt(env,pw){
+async function deriveKey(env,pw){
   var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(env.salt),iterations:env.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(env.salt),iterations:env.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+async function decrypt(env,key){
   var raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(env.iv)},key,b64(env.ct));
   var ds=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
   return JSON.parse(await new Response(ds).text());
 }
-async function open(pw,remember){
+/* Şifrenin kendisi tarayıcıda saklanmaz. Saklanan, şifreden türetilen ve dışa aktarılamayan anahtardır (IndexedDB).
+   Kayıt: {key, salt, iter, keep, ts}. keep: "Bu cihazda hatırla" seçildi mi. Tarayıcı saklamaya izin vermezse
+   panel yine açılır, yalnızca sayfa yenilenince şifre yeniden sorulur. */
+function store(mode,fn){return new Promise(function(res,rej){
+  var o;try{o=indexedDB.open('mapanel',1)}catch(e){return rej(e)}
+  o.onupgradeneeded=function(){o.result.createObjectStore('k')};
+  o.onerror=function(){rej(o.error)};
+  o.onsuccess=function(){var db=o.result;try{var tx=db.transaction('k',mode),rq=fn(tx.objectStore('k'));
+    tx.oncomplete=function(){db.close();res(rq.result)};tx.onabort=tx.onerror=function(){db.close();rej(tx.error)}}catch(e){db.close();rej(e)}};
+})}
+function saved(){return store('readonly',function(s){return s.get('key')}).catch(function(){return null})}
+function save(rec){return store('readwrite',function(s){return s.put(rec,'key')}).catch(function(){})}
+function forget(){try{sessionStorage.removeItem(SES);sessionStorage.removeItem(KEY);localStorage.removeItem(KEY)}catch(_){}
+  return store('readwrite',function(s){return s.delete('key')}).catch(function(){})}
+async function open(pw,remember,rec){
   var err=$('#lerr');err.hidden=true;
   var r=await fetch('data.enc.json?'+Date.now(),{cache:'no-store'});
   if(!r.ok){err.textContent='Henüz veri yok. İlk günlük güncelleme çalıştıktan sonra panel dolacak.';err.hidden=false;return false}
-  try{D=await decrypt(await r.json(),pw)}catch(e){err.textContent='Şifre yanlış.';err.hidden=false;try{localStorage.removeItem(KEY)}catch(_){}return false}
-  if(remember)try{localStorage.setItem(KEY,pw)}catch(_){}
-  try{sessionStorage.setItem(KEY,pw)}catch(_){}
+  var env=await r.json(),key;
+  try{
+    if(rec){if(rec.salt!==env.salt||rec.iter!==env.iter)throw new Error('anahtar eski');key=rec.key}
+    else key=await deriveKey(env,pw);
+    D=await decrypt(env,key);
+  }catch(e){await forget();if(!rec){err.textContent='Şifre yanlış.';err.hidden=false}return false}
+  if(!rec)await save({key:key,salt:env.salt,iter:env.iter,keep:!!remember,ts:Date.now()});
+  try{sessionStorage.setItem(SES,'1')}catch(_){}
   $('#login').hidden=true;$('#app').hidden=false;$('#logout').hidden=false;
   var g=new Date(D.generated_at);$('#updated').textContent='Son güncelleme: '+g.toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'});
   route();siteControl();return true;
@@ -368,7 +389,7 @@ function siteControl(){
 /* ---------- olaylar ---------- */
 document.addEventListener('DOMContentLoaded',function(){
   $('#lf').addEventListener('submit',function(e){e.preventDefault();open($('#pw').value,$('#rem').checked)});
-  $('#logout').addEventListener('click',function(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(_){}location.reload()});
+  $('#logout').addEventListener('click',function(){forget().then(function(){location.reload()})});
   document.querySelectorAll('[data-range]').forEach(function(box){box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.days=+b.dataset.d;log.n=50;
     document.querySelectorAll('[data-range] button').forEach(function(x){x.classList.toggle('on',x.dataset.d===b.dataset.d)});render()})});
   pick('#metric',function(b){state.metric=b.dataset.m;renderApp()});
@@ -378,7 +399,14 @@ document.addEventListener('DOMContentLoaded',function(){
   $('#log .more').addEventListener('click',function(){log.n+=100;renderLog()});
   addEventListener('hashchange',function(){if(D){route();scrollTo(0,0)}});
   var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(D)render()},200)});
-  var pw=null;try{pw=sessionStorage.getItem(KEY)||localStorage.getItem(KEY)}catch(_){}
-  if(pw)open(pw,false);
+  (async function(){
+    // Eski sürümden kalan düz şifre varsa bir kez kullanılır ve hemen silinir; yerine anahtar saklanır.
+    var old=null,keep=false;
+    try{old=localStorage.getItem(KEY);keep=!!old;old=old||sessionStorage.getItem(KEY);localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(_){}
+    if(old)return open(old,keep);
+    var rec=await saved(),ses=false;try{ses=sessionStorage.getItem(SES)==='1'}catch(_){}
+    if(rec&&(rec.keep||ses))return open(null,false,rec);
+    if(rec&&!(Date.now()-rec.ts<432e5))forget();   // kapatılmış bir oturumdan kalan anahtar 12 saat sonra silinir
+  })();
 });
 })();

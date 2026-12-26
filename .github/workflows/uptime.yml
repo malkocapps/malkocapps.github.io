@@ -1,0 +1,35 @@
+name: Site ayakta mı
+
+# Yarım saatte bir siteyi açmayı dener. Site açılmazsa, günlük veri güncellemesi iki günden uzun süredir
+# çalışmadıysa ya da güvenlik sertifikasının bitmesine az kaldıysa depoda bir uyarı kaydı (issue) açar ve
+# depo sahibini etiketler; GitHub sahibine e-posta gönderir. Sorun geçince kaydı kendisi kapatır.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "normal: gerçek kontrol · kuru: yalnızca bak, kayıt açma · deneme: uyarının ulaştığını görmek için sahte arıza"
+        type: choice
+        options: [normal, kuru, deneme]
+        default: normal
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Kontrol et
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MOD: ${{ inputs.mod }}
+        run: python3 tools/site_watch.py

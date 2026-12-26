@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:image" content="https://www.malkocapps.com/assets/og/minises-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Malkoç Apps">
 <meta name="twitter:card" content="summary_large_image">
-<script data-goatcounter="https://malkocapps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://malkocapps.goatcounter.com/count" async src="../assets/count.js"></script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
