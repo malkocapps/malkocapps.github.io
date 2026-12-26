@@ -164,12 +164,18 @@ def meta(html, name, value, attr="name"):
     )
 
 
+# Paylaşım görseli değişen uygulamada adresin sonuna sürüm eklenir: görseli adresine göre saklayan
+# uygulamalar (mesajlaşma, sosyal medya) eskisini göstermeye devam etmesin.
+OG_VER = {"fluent-speak": 2}
+
+
 def og_image(html, src, lang):
     """Uygulama klasöründeki sayfalar kendi paylaşım görselini kullanır (assets/og/<uygulama>-<dil>.jpg)."""
     key = src.split("/")[0] if "/" in src else None
     if not key or not os.path.exists(os.path.join(ROOT, "assets", "og", "%s-%s.jpg" % (key, lang))):
         return html
-    return meta(html, "og:image", "%s/assets/og/%s-%s.jpg" % (SITE, key, lang), "property")
+    ver = "?v=%d" % OG_VER[key] if key in OG_VER else ""
+    return meta(html, "og:image", "%s/assets/og/%s-%s.jpg%s" % (SITE, key, lang, ver), "property")
 
 
 def faq_jsonld(html, lang):

@@ -8,6 +8,8 @@ yazılmamışsa o dilde boş kalır (site her sayfada yalnızca kendi dilini gö
 Sayfa okunamazsa önceki dosyadaki kayıtlar korunur; Apple'ın artık listelemediği eski sürümler de
 silinmez. Dosyada indirme, satış ya da kazanç bilgisi YOKTUR.
 
+Sağlık beyanı gibi okunabilecek maddeler ("terapi planı" gibi) dosyaya yazılmaz: bkz. strip_claims.
+
 Kullanım (her gün .github/workflows/stats.yml çalıştırır):
     python3 tools/fetch_versions.py
 """
@@ -25,6 +27,13 @@ STORES = (("tr", "tr"), ("us", "en-US"))  # (mağaza, sayfa dili)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MAX_NOTE = 900
+# Sağlık beyanı gibi okunabilecek sözler. Uygulamalar tedavi ya da tıbbi cihaz değildir; sitede böyle bir
+# izlenim verilmez. Eski sürüm notlarında bu sözlerden biri geçen madde çıkarılır, yeniden yazılmaz.
+CLAIM = re.compile(
+    r"terapi|tedavi|\btherap|\btreat(?:s|ed|ing|ment|ments)?\b|bilimsel|\bscientific|klinik|\bclinical"
+    r"|\bcur(?:e|es|ed|ing)\b|\bheal(?:s|ed|ing)?\b",
+    re.I,
+)
 
 
 def log(*a):
@@ -45,7 +54,22 @@ def is_turkish(text):
     return bool(letters) and sum(ch in "çğıöşüÇĞİÖŞÜ" for ch in letters) >= len(letters) * 0.02
 
 
+def strip_claims(text):
+    """Sağlık beyanı gibi okunabilecek söz geçen maddeyi nottan çıkarır; kalan maddeler olduğu gibi kalır.
+    Madde = bir satır; tek satıra "a • b • c" diye yazılmış notta yalnızca ilgili parça çıkar."""
+    kept = []
+    for line in (text or "").split("\n"):
+        if CLAIM.search(line):
+            parts = [p for p in re.split(r"\s+(?=•)", line) if not CLAIM.search(p)]
+            if not parts:
+                continue
+            line = " ".join(parts)
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def clean(text):
+    text = strip_claims(text)
     text = re.sub(r"[ \t]+\n", "\n", (text or "").strip())
     text = re.sub(r"\n{3,}", "\n\n", text)
     if len(text) > MAX_NOTE:
@@ -89,7 +113,7 @@ def version_key(v):
 
 def merge(prev_rows, by_store):
     """Önceki kayıtlar + mağazalardan okunanlar -> sürüme göre tek liste (yeniden eskiye)."""
-    rows = {r["v"]: dict(r) for r in prev_rows or []}
+    rows = {r["v"]: dict(r, tr=clean(r.get("tr")), en=clean(r.get("en"))) for r in prev_rows or []}
     for cc, items in by_store.items():
         for ver, day, note in items or []:
             r = rows.setdefault(ver, {"v": ver, "d": day, "tr": "", "en": ""})
