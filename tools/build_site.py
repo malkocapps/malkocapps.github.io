@@ -9,6 +9,7 @@ kopyası sayıp dizine eklemez.
 Bu betik:
   * kök klasördeki İngilizce sayfaları ve tr/ klasörünü baştan üretir,
   * hreflang etiketlerini, yerel font önyüklemesini ve gecikmeli görsel yüklemeyi ekler,
+  * üst şeritteki cümleyi kayan yazıya çevirir, stil ve betik adreslerine sürüm ekler,
   * MORE listesindeki sayfaların diğer dillerini (de/, es/, fr/, ar/) tools/i18n/ içindeki
     çevirilerle baştan üretir,
   * sitemap.xml dosyasını tüm dillerle yazar.
@@ -17,6 +18,7 @@ Bu betik:
 sonra çalıştırın:
     python3 tools/build_site.py
 """
+import hashlib
 import os
 import posixpath
 import re
@@ -85,6 +87,33 @@ def up(depth):
 def fonts(html, prefix):
     pre = '<link rel="preload" href="%s%s" as="font" type="font/woff2" crossorigin>' % (prefix, FONT_FILE)
     return GFONTS.sub(pre, html)
+
+
+def versioned(html):
+    """Ortak stil ve betik adreslerine içeriklerinden türeyen bir sürüm ekler (v5.css?v=1a2b3c4d). Dosya değişince adres de
+    değişir: tarayıcı yeni sayfayı önbelleğindeki eski stil ya da betikle açmaz."""
+    def fix(m):
+        with open(os.path.join(ROOT, "assets", m.group(2)), "rb") as f:
+            return '%s%s?v=%s"' % (m.group(1), m.group(2), hashlib.sha256(f.read()).hexdigest()[:8])
+
+    return re.sub(r'((?:src|href)="[^"]*assets/)(v5\.css|v5\.js|extra\.js)(?:\?v=\w+)?"', fix, html)
+
+
+def moving_line(html):
+    """Üst şeritteki cümleyi kayan yazıya çevirir (görünümü v5.css, .tb-line). " · " ile ayrılan parçalar <b> olur ve cümle
+    iki kez yazılır: biri soldan çıkarken öteki sağdan girer. Ekran okuyucu ikinci kopyayı okumaz."""
+    def fix(m):
+        one = re.sub(
+            r'(<span lang="\w+">)([^<]*)',
+            lambda s: s.group(1) + " ".join("<b>%s</b>" % p for p in s.group(2).split(" · ")),
+            m.group(1),
+        )
+        return '<span class="tb-l"><span class="tb-line"><span>%s</span><span aria-hidden="true">%s</span></span></span>' % (one, one)
+
+    html = re.sub(r'<span class="tb-l">((?:<span lang="\w+">[^<]*</span>)+)</span>', fix, html)
+    if html.count('<span class="tb-line">') != 1:
+        raise SystemExit("Üst şeritteki cümle bulunamadı: " + re.search(r"<title>([^<]*)", html).group(1))
+    return html
 
 
 def hreflang(html, path, more=()):
@@ -406,7 +435,7 @@ def main():
         depth = src.count("/")
         html = open(fp, encoding="utf-8").read()
         more = MORE.get(src, [])
-        html = fonts(html, up(depth))
+        html = versioned(fonts(html, up(depth)))
         html = hreflang(html, path, more)
         if more:
             html = page_langs(html, path, more)
@@ -416,25 +445,25 @@ def main():
         en = faq_jsonld(og_image(en, src, "en"), "en")
         out = os.path.join(ROOT, src)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(only_lang(en, "en"))
+        open(out, "w", encoding="utf-8").write(moving_line(only_lang(en, "en")))
 
         tr = to_tr(set_html_tag(lazy(html, "tr"), "tr", path), path, desc)
         tr = faq_jsonld(og_image(tr, src, "tr"), "tr")
         out = os.path.join(trdir, src)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(only_lang(tr, "tr"))
+        open(out, "w", encoding="utf-8").write(moving_line(only_lang(tr, "tr")))
 
         for lang in more:
             x = lazy(to_lang(base, src, path, lang, more), lang)
             x = faq_jsonld(og_image(x, src, lang), lang)
             out = os.path.join(ROOT, lang, src)
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, "w", encoding="utf-8").write(x)
+            open(out, "w", encoding="utf-8").write(moving_line(x))
 
     for src in EXTRA:
         fp = os.path.join(ROOT, src)
         html = open(fp, encoding="utf-8").read()
-        open(fp, "w", encoding="utf-8").write(fonts(html, "/"))  # 404 her adreste açılır, mutlak yol
+        open(fp, "w", encoding="utf-8").write(moving_line(versioned(fonts(html, "/"))))  # 404 her adreste açılır, mutlak yol
 
     rows = []
     for src, (path, _) in PAGES.items():
