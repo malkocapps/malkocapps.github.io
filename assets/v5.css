@@ -16,7 +16,18 @@ h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.025em;line-height:1.0
 /* top bar */
 .topbar{background:var(--navy);color:#cfd8f5;font-size:13px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px}
-.tb-r{display:flex;align-items:center;gap:14px}
+.tb-r{display:flex;align-items:center;gap:14px;flex:none}
+/* üst şeritteki yazı kendi yerinde kayar (v5.js kurar); üzerine gelince durur, "hareketi azalt" seçiliyse sabittir */
+.tb-l{color:#fff;font-size:15px;font-weight:700}
+.tb-l.run{flex:1;min-width:0;margin-inline-end:32px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tb-m{display:flex;width:max-content;animation:tbm var(--d,12s) linear infinite}
+.tb-l:hover .tb-m{animation-play-state:paused}
+.tb-m b{font-weight:inherit}
+.tb-m b:last-child{color:#ffc48f}
+.tb-m b::after{content:"";display:inline-block;width:6px;height:6px;margin:0 20px 0 16px;border-radius:50%;background:var(--or);vertical-align:middle}
+@keyframes tbm{to{transform:translateX(-25%)}}
+[dir=rtl] .tb-m{animation-name:tbm-rtl}
+@keyframes tbm-rtl{to{transform:translateX(25%)}}
 .tsoc{display:inline-flex;width:18px;height:18px;opacity:.85;transition:.2s}.tsoc:hover{opacity:1;color:#fff}
 .tsoc svg,.nsoc svg,.fs svg{width:100%;height:100%}
 .sep{width:1px;height:16px;background:rgba(255,255,255,.25)}
@@ -265,7 +276,7 @@ footer .logo{color:#fff}footer .logo small{color:#7d88a8}
 }
 @media(max-width:640px){
  .wrap{padding:0 16px}
- .tb-l{display:none}.topbar .wrap{justify-content:flex-end}
+ .tb-l{font-size:14px}.tb-l:not(.run){display:none}.tb-l.run{margin-inline-end:16px}.topbar .wrap{justify-content:flex-end}
  .nav .wrap{height:64px;gap:12px}.nav.open .links{top:64px}
  .logo{font-size:26px}.logo small{display:none}
  .cta{padding:10px 16px;font-size:14px}
