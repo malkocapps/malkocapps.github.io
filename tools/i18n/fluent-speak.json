@@ -35,7 +35,7 @@
  "text": {
   "Independent iOS app studio · Made in Çorum, Türkiye": {
    "de": "Unabhängiges iOS-App-Studio · Aus Çorum, Türkei",
-   "es": "Estudio independiente de apps para iOS · Hecho en Çorum, Turquía",
+   "es": "Estudio independiente de apps iOS · Hecho en Çorum, Turquía",
    "fr": "Studio indépendant d'apps iOS · Conçu à Çorum, en Turquie",
    "ar": "استوديو مستقل لتطبيقات iOS · صُنع في جوروم، تركيا"
   },
@@ -968,12 +968,6 @@
    "es": "Una prueba gratuita que empieza con una suscripción también pasa a ser un periodo de pago si no cancelas antes de que termine.",
    "fr": "Un essai gratuit qui commence avec un abonnement devient lui aussi une période payante si tu n'annules pas avant sa fin.",
    "ar": "والتجربة المجانية التي تبدأ مع الاشتراك تتحول أيضًا إلى فترة مدفوعة ما لم تُلغِ قبل انتهائها."
-  },
-  "Made with <i class=\"hrt\" role=\"img\" aria-label=\"love\"></i> in Çorum, Türkiye": {
-   "de": "Mit <i class=\"hrt\" role=\"img\" aria-label=\"Liebe\"></i> entwickelt in Çorum, Türkei",
-   "es": "Hecho con <i class=\"hrt\" role=\"img\" aria-label=\"amor\"></i> en Çorum, Turquía",
-   "fr": "Conçu avec <i class=\"hrt\" role=\"img\" aria-label=\"amour\"></i> à Çorum, en Turquie",
-   "ar": "صُنع بكل <i class=\"hrt\" role=\"img\" aria-label=\"حب\"></i> في جوروم، تركيا"
   }
  }
 }

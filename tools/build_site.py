@@ -50,7 +50,7 @@ PAGES = {
     "guides/screen-time-into-speaking-practice.html": ("/guides/screen-time-into-speaking-practice.html", "Çocuğun ekran süresini daha aktif hale getirmek isteyen ebeveynler için kısa, oyunlu konuşma ve dikkat fikirleri."),
     "guides/kpss-study-plan-iphone.html": ("/guides/kpss-study-plan-iphone.html", "iPhone'unda kısa pratik oturumlarıyla KPSS'ye hazırlanmak için basit ve gerçekçi bir günlük rutin."),
     "terms.html": ("/terms.html", "Malkoç Apps web sitesi ve iOS uygulamaları için kullanım koşulları."),
-    "about.html": ("/about.html", "Malkoç Apps'in hikâyesi: gündelik ihtiyaçlardan doğan, Çorum'da geliştirilen beş iOS uygulaması ve Temmuz 2026'dan bugüne gerçek tarihlerle kilometre taşları."),
+    "about.html": ("/about.html", "Malkoç Apps'in hikâyesi: gündelik ihtiyaçlardan doğan beş iOS uygulaması ve Temmuz 2026'dan bugüne gerçek tarihlerle kilometre taşları."),
     "updates.html": ("/updates.html", "Malkoç Apps uygulamalarının bütün sürüm notları: Akıcı Konuş AI, Heybe, Göz Kulak, MiniSes ve Kadroya, doğrudan App Store'dan."),
 }
 # İngilizce ve Türkçe dışında dilleri de olan sayfalar: kaynak dosya -> diller.
