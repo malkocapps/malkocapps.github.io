@@ -285,17 +285,17 @@
    "fr": "Examens blancs complets au format réel",
    "ar": "اختبارات تجريبية كاملة بالصيغة الحقيقية"
   },
-  "Made in Türkiye. Speaking to the world.": {
-   "de": "Aus der Türkei. Für die ganze Welt.",
-   "es": "Hecho en Turquía. Para todo el mundo.",
-   "fr": "Conçu en Turquie. Pour le monde entier.",
-   "ar": "صُنع في تركيا. ويخاطب العالم."
+  "Made in Çorum, Türkiye. Speaking to the world.": {
+   "de": "Aus Çorum, Türkei. Für die ganze Welt.",
+   "es": "Hecho en Çorum, Turquía. Para todo el mundo.",
+   "fr": "Conçu à Çorum, en Turquie. Pour le monde entier.",
+   "ar": "صُنع في جوروم، تركيا. ويخاطب العالم."
   },
-  "Downloaded in <b data-pub=\"countries\">46</b> countries on <b data-pub=\"continents\">6</b> continents, from Istanbul to Tokyo, and speaking the language of people in more than 55 countries.": {
-   "de": "In <b data-pub=\"countries\">46</b> Ländern auf <b data-pub=\"continents\">6</b> Kontinenten heruntergeladen, von Istanbul bis Tokio, und in der Sprache der Menschen in mehr als 55 Ländern.",
-   "es": "Descargadas en <b data-pub=\"countries\">46</b> países de <b data-pub=\"continents\">6</b> continentes, de Estambul a Tokio, y en el idioma de la gente de más de 55 países.",
-   "fr": "Téléchargées dans <b data-pub=\"countries\">46</b> pays sur <b data-pub=\"continents\">6</b> continents, d'Istanbul à Tokyo, et dans la langue des habitants de plus de 55 pays.",
-   "ar": "نُزّلت في <b data-pub=\"countries\">46</b> دولة في <b data-pub=\"continents\">6</b> قارات، من إسطنبول إلى طوكيو، وتتحدث لغة الناس في أكثر من 55 دولة."
+  "Downloaded in <b data-pub=\"countries\">46</b> countries on <b data-pub=\"continents\">6</b> continents, from Çorum to Tokyo, and speaking the language of people in more than 55 countries.": {
+   "de": "In <b data-pub=\"countries\">46</b> Ländern auf <b data-pub=\"continents\">6</b> Kontinenten heruntergeladen, von Çorum bis Tokio, und in der Sprache der Menschen in mehr als 55 Ländern.",
+   "es": "Descargadas en <b data-pub=\"countries\">46</b> países de <b data-pub=\"continents\">6</b> continentes, de Çorum a Tokio, y en el idioma de la gente de más de 55 países.",
+   "fr": "Téléchargées dans <b data-pub=\"countries\">46</b> pays sur <b data-pub=\"continents\">6</b> continents, de Çorum à Tokyo, et dans la langue des habitants de plus de 55 pays.",
+   "ar": "نُزّلت في <b data-pub=\"countries\">46</b> دولة في <b data-pub=\"continents\">6</b> قارات، من جوروم إلى طوكيو، وتتحدث لغة الناس في أكثر من 55 دولة."
   },
   "Countries our users download from": {
    "de": "Länder, in denen unsere Apps geladen werden",
@@ -351,11 +351,11 @@
    "fr": "Des problèmes du quotidien. Des solutions réfléchies.",
    "ar": "مشكلات يومية. وحلول مدروسة."
   },
-  "Malkoç Apps is an independent iOS app studio founded by developer Mehmet Malkoç in Türkiye.": {
-   "de": "Malkoç Apps ist ein unabhängiges iOS-App-Studio, das der Entwickler Mehmet Malkoç in der Türkei gegründet hat.",
-   "es": "Malkoç Apps es un estudio independiente de apps para iOS fundado en Turquía por el desarrollador Mehmet Malkoç.",
-   "fr": "Malkoç Apps est un studio indépendant d'apps iOS fondé en Turquie par le développeur Mehmet Malkoç.",
-   "ar": "Malkoç Apps استوديو مستقل لتطبيقات iOS أسّسه المطوّر Mehmet Malkoç في تركيا."
+  "Malkoç Apps is an independent iOS app studio started by developer Mehmet Malkoç in Çorum, Türkiye.": {
+   "de": "Malkoç Apps ist ein unabhängiges iOS-App-Studio, das der Entwickler Mehmet Malkoç in Çorum in der Türkei ins Leben gerufen hat.",
+   "es": "Malkoç Apps es un estudio independiente de apps para iOS que el desarrollador Mehmet Malkoç puso en marcha en Çorum, Turquía.",
+   "fr": "Malkoç Apps est un studio indépendant d'apps iOS lancé à Çorum, en Turquie, par le développeur Mehmet Malkoç.",
+   "ar": "Malkoç Apps استوديو مستقل لتطبيقات iOS أطلقه المطوّر Mehmet Malkoç في جوروم بتركيا."
   },
   "We build apps for the challenges people face every day: speaking with confidence when you stutter, caring for parents who live far away, helping children practise speech through play, preparing for public exams such as the KPSS and AGS and opening any archive on your iPhone. Each app does one job and does it well.": {
    "de": "Wir entwickeln Apps für die Herausforderungen des Alltags: selbstbewusst sprechen, wenn man stottert, sich um Eltern kümmern, die weit weg wohnen, Kindern spielerisch beim Sprechen helfen, sich auf staatliche Prüfungen wie KPSS und AGS vorbereiten und jedes Archiv auf dem iPhone öffnen. Jede App hat eine Aufgabe und erledigt sie gut.",
@@ -524,6 +524,30 @@
    "es": "Japón",
    "fr": "Japon",
    "ar": "اليابان"
+  },
+  "Illustration of Çorum at sunrise: the stone clock tower with a golden Hittite Sun rising behind it": {
+   "de": "Illustration von Çorum bei Sonnenaufgang: der steinerne Uhrturm, dahinter geht eine goldene Hethitische Sonne auf",
+   "es": "Ilustración de Çorum al amanecer: la torre del reloj de piedra con un Sol hitita dorado que asoma por detrás",
+   "fr": "Illustration de Çorum au lever du jour : la tour de l'horloge en pierre et un Soleil hittite doré qui se lève derrière elle",
+   "ar": "رسم لمدينة جوروم عند الشروق: برج الساعة الحجري ومن خلفه تشرق شمس حثية ذهبية"
+  },
+  "Scenes from Çorum: the Clock Tower, the Hittite Sun, the walls of Hattusa, Osmancık Castle and the Koyunbaba Bridge": {
+   "de": "Eindrücke aus Çorum: der Uhrturm, die Hethitische Sonne, die Mauern von Hattuša, die Burg Osmancık und die Koyunbaba-Brücke",
+   "es": "Estampas de Çorum: la torre del reloj, el Sol hitita, las murallas de Hattusa, el castillo de Osmancık y el puente Koyunbaba",
+   "fr": "Images de Çorum : la tour de l'horloge, le Soleil hittite, les remparts de Hattusa, le château d'Osmancık et le pont Koyunbaba",
+   "ar": "مشاهد من جوروم: برج الساعة والشمس الحثية وأسوار حتوساس وقلعة عثمانجق وجسر كويون بابا"
+  },
+  "Çorum, Türkiye": {
+   "de": "Çorum, Türkei",
+   "es": "Çorum, Turquía",
+   "fr": "Çorum, Turquie",
+   "ar": "جوروم، تركيا"
+  },
+  "Illustration: Malkoç Apps": {
+   "de": "Illustration: Malkoç Apps",
+   "es": "Ilustración: Malkoç Apps",
+   "fr": "Illustration : Malkoç Apps",
+   "ar": "الرسم: Malkoç Apps"
   }
  }
 }
