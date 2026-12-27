@@ -61,6 +61,20 @@
     // sayfa altındaki dil bağlantıları da elle seçim sayılır (tarayıcı diline geri yönlendirilmez)
     document.querySelectorAll('.pagelangs a').forEach(function(a){a.addEventListener('click',function(){
       try{localStorage.setItem('langPick','1');if(a.hreflang==='en'||a.hreflang==='tr')localStorage.setItem('lang',a.hreflang)}catch(e){}})});
+    // üst şerit: yazı kendi yerinde sürekli kayar. Cümle dört kez yan yana dizilir, bir cümle boyu kayınca başa döner (dikiş görünmez).
+    // Ekran okuyucu cümleyi bir kez okur. Animasyon yoksa ("hareketi azalt" seçili ya da stil dosyası önbellekte eski) yazı olduğu gibi durur.
+    (function(el){
+      if(!el)return;
+      var line=document.createElement('span'),one=document.createElement('span');line.className='tb-m';el.appendChild(line);
+      if(getComputedStyle(line).animationName==='none'){el.removeChild(line);return}
+      while(el.firstChild!==line)one.appendChild(el.firstChild);
+      one.querySelectorAll('[lang]').forEach(function(s){var parts=s.textContent.split(' · ');s.textContent='';
+        parts.forEach(function(x){var b=document.createElement('b');b.textContent=x+' ';s.appendChild(b)})});
+      line.appendChild(one);
+      for(var k=0;k<3;k++){var copy=one.cloneNode(true);copy.setAttribute('aria-hidden','true');line.appendChild(copy)}
+      el.classList.add('run');
+      line.style.setProperty('--d',Math.max(6,one.offsetWidth/50).toFixed(1)+'s'); // saniyede 50 piksel
+    })(document.querySelector('.tb-l'));
     var IO='IntersectionObserver' in window;
     // counters
     var io=IO&&new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
