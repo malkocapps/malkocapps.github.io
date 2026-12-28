@@ -195,7 +195,7 @@ def meta(html, name, value, attr="name"):
 
 # Paylaşım görseli değişen uygulamada adresin sonuna sürüm eklenir: görseli adresine göre saklayan
 # uygulamalar (mesajlaşma, sosyal medya) eskisini göstermeye devam etmesin.
-OG_VER = {"fluent-speak": 2}
+OG_VER = {"fluent-speak": 2, "heybe": 2}
 
 
 def og_image(html, src, lang):

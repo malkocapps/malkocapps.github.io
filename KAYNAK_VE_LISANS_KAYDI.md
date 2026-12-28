@@ -4,7 +4,7 @@ Bu dosya, sitede kullanılan içeriklerin nereden geldiğini ve hangi lisans ya 
 Yalnızca depodan ya da lisans dosyasından gösterilebilen bilgiler yazılır; belgesi olmayan bir içerik, belgesi
 tamamlandığında eklenir. Siteye yeni içerik eklendiğinde bu dosya da güncellenir.
 
-Son güncelleme: 27 Aralık 2026
+Son güncelleme: 28 Aralık 2026
 
 | İçerik | Nereden geldi | Sahibi | Lisans veya izin | Eklendiği tarih | Kanıt |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Son güncelleme: 27 Aralık 2026
 | "App Store'dan İndirin" rozetleri (`assets/badges/app-store-*.svg`) | Apple'ın pazarlama araçları sayfası (toolbox.marketingtools.apple.com) | Apple Inc. | Apple'ın App Store pazarlama yönergelerine göre, değiştirilmeden kullanılır | 20 ve 22 Aralık 2026 | Dosyaların içindeki Apple başlığı; depo geçmişi |
 | Ziyaret sayacı betiği (`assets/count.js`) | GoatCounter projesi, v2.7.0 sürümü, `public/count.js` (github.com/arp242/goatcounter) | GoatCounter projesi | ISC lisansı | 27 Aralık 2026 | Dosyanın başındaki lisans notu. Dosya değiştirilmeden alındı; SHA-256: `030ad75a7c80a04107a9b91f79e4b1572da0a583a80a9b67e111b310da11cbe9` |
 | App Store ekran görüntüleri ve uygulama simgeleri (`assets/store/`, `assets/press/*-icon-1024.png`) | Uygulamaların App Store sayfalarında yayımlanan görseller | App Store'da geliştirici olarak Mehmet Malkoç kayıtlıdır | Kendi uygulamalarının tanıtımı için kullanılır. Görsellerin içindeki çizimlerin kaynağı her uygulamanın kendi kaydında tutulur | 11 Aralık 2026'dan itibaren | https://apps.apple.com/tr/developer/mehmet-malkoc/id1885822012 |
-| Paylaşım görselleri (`assets/og/`, `assets/og.jpg`) | Yukarıdaki App Store ekran görüntülerinden site için hazırlandı (Claude ile) | Malkoç Apps (Mehmet Malkoç) | Site için özel üretildi | 18 Aralık 2026; Akıcı Konuş görselleri 26 Aralık 2026'da yenilendi | Depo geçmişi |
+| Paylaşım görselleri (`assets/og/`, `assets/og.jpg`) | Yukarıdaki App Store ekran görüntülerinden site için hazırlandı (Claude ile) | Malkoç Apps (Mehmet Malkoç) | Site için özel üretildi | 18 Aralık 2026; Akıcı Konuş görselleri 26 Aralık 2026'da, Heybe görselleri 28 Aralık 2026'da yenilendi | Depo geçmişi |
 | Basın kiti logoları (`assets/press/logo-*.png`) | Sitenin kendi yazı tipi ve renkleriyle üretildi (Claude ile) | Malkoç Apps (Mehmet Malkoç) | Site için özel üretildi | 17 Aralık 2026 | Depo geçmişi |
 | QR kodları (`assets/qr/*.svg`) | Bu depodaki `tools/make_qr.py` ile üretildi; her kod ilgili uygulamanın App Store adresine gider | Malkoç Apps (Mehmet Malkoç) | Site için özel üretildi | 25 Aralık 2026 | `tools/make_qr.py` |
 | Site kodu, tasarımı ve metinleri | Mehmet Malkoç'un yönlendirmesiyle Claude (Anthropic'in yapay zekâ asistanı) ile yazıldı | Malkoç Apps (Mehmet Malkoç) | Site için özel üretildi | 11 Aralık 2026'dan itibaren | Depo geçmişi (değişikliklerdeki "Co-Authored-By: Claude" notu) |
