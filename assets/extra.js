@@ -1,5 +1,5 @@
 // Yalnızca bazı sayfalarda gereken etkileşimler (defer ile yüklenir): Yenilikler zaman çizelgesi,
-// ana sayfa vitrini, nefes egzersizi ve günün sorusu. Metinler HTML'den okunur; burada dil yoktur.
+// ana sayfa vitrini, nefes egzersizi, günün sorusu ve sınav takvimindeki geri sayım. Metinler HTML'den okunur; burada dil yoktur.
 (function(){
   'use strict';
   var H=document.documentElement,L=H.lang||'en';
@@ -186,6 +186,19 @@
     mode();
   }
 
-  function start(){updates();live();breath();quiz();showcase()}
+  // ---------------------------------------------------------------- Sınav takvimi: kalan gün (Türkiye saatine göre)
+  function countdown(){
+    var cells=$$('.gcd[data-date]');if(!cells.length)return;
+    var today;try{today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'})}catch(e){return}
+    if(!/^\d{4}-\d\d-\d\d$/.test(today))return;
+    cells.forEach(function(c){
+      var n=Math.round((Date.parse(c.dataset.date)-Date.parse(today))/864e5);
+      $('b',c).textContent=n<0?T('cd-past'):n===0?T('cd-today'):n+' '+T(n===1?'cd-day':'cd-days');
+      if(n<0)c.parentNode.classList.add('past');
+    });
+    $$('.gcd').forEach(function(c){c.hidden=false});
+  }
+
+  function start(){updates();live();breath();quiz();showcase();countdown()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
