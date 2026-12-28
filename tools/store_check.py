@@ -12,6 +12,7 @@ Siteyi DEĞİŞTİRMEZ; yalnızca farkları bulur ve haber verir. İki tür kar�
 
 Fark varsa depoda "magaza-farki" etiketli tek bir kayıt (issue) açar ve depo sahibini etiketler; GitHub e-posta
 gönderir. Kayıt açıkken yalnızca yeni bir fark çıkarsa yorum yazar. Bütün farklar giderilince kaydı kendisi kapatır.
+Mağazanın bir bölümü okunamazsa fark uydurmaz ve "giderildi" demez; iş başarısız görünür, GitHub bunu da haber verir.
 Kaydı sahibi kapatırsa "baktım, sitede değişiklik gerekmiyor" sayılır; aynı farklar bir daha bildirilmez.
 
 Site mağazaya göre güncellendikten sonra başlangıç kaydı yenilenir ve site değişikliğiyle birlikte gönderilir:
@@ -49,7 +50,7 @@ STORES = {  # sitenin dili -> lookup parametreleri; tr ve en metinler, hepsi gö
 }
 PAGES = {"tr": "https://apps.apple.com/tr/app/id%s?l=tr", "en": "https://apps.apple.com/us/app/id%s?l=en-US"}
 
-# Mağazada karşılığı olmayan, site için hazırlanmış görseller (MiniSes'in mağaza sayfası yalnızca Türkçedir).
+# Mağazada karşılığı olmayan İngilizce görseller (MiniSes'in mağaza sayfası yalnızca Türkçedir).
 SITE_ONLY = re.compile(r"^ms_iphone_\d+_en\.webp$")
 # Aynı görselin yeniden sıkıştırılmış hali en çok 26 çıktı, yazısı değişmiş görsel en az 47 (28 Ara 2026 ölçümü).
 SAME_IMAGE = 36
@@ -84,13 +85,23 @@ CLAIMS = {
 }
 PRICE_PAGES = {"kadroya": "tr/kadroya/legal.html"}   # fiyatın sitede açıkça yazdığı sayfalar
 LANG_COUNT = re.compile(r"(\d+)\s+(?:dil(?:de)?\b|languages\b|Sprachen\b|idiomas\b|langues\b|لغة)")
-# Yalnızca bunlardan oluşan sürüm notu sitede bir şey değiştirmez.
+SHARED = "ortak"   # birden çok uygulamayı anan sayfalar (ana sayfa, Hikâyemiz, basın kiti)
+# Sürüm notunda bunlardan biri geçen cümle sitede bir şey değiştirmez.
 ROUTINE = re.compile(r"hata düzeltme|küçük iyileştirme|performans iyileştirme|bug fix|minor improvement", re.I)
 
 
 # --- okuma ---------------------------------------------------------------------------------------------------------
 
+skipped = []   # bu çalışmada okunamayanlar; doluysa karşılaştırma eksiktir
+
+
+def skip(text):
+    log("  ! " + text)
+    skipped.append(text)
+
+
 def get(url, tries=3):
+    """Gövde; sayfa yoksa (404) boş, okunamazsa None."""
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": fetch_versions.UA})
@@ -98,6 +109,8 @@ def get(url, tries=3):
                 body = r.read()
             return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body   # Apple bazen istenmeden sıkıştırır
         except Exception as e:
+            if getattr(e, "code", 0) == 404:
+                return b""
             log("  deneme %d/%d: %s (%s)" % (i + 1, tries, url[:110], type(e).__name__))
             if i < tries - 1:
                 time.sleep(10)
@@ -123,29 +136,37 @@ def lookup(params):
 
 
 def store_page(url):
-    """Mağaza sayfasındaki alt başlık ve uygulama içi satın almalar; okunamazsa None."""
-    body = get(url)
-    m = body and re.search(r'<script[^>]*id="serialized-server-data"[^>]*>(.*?)</script>', body.decode("utf-8", "replace"), re.S)
-    try:
-        data = json.loads(m.group(1))["data"][0]["data"]
-        info = data["shelfMapping"]["information"]["items"]
-        iap = {p["leadingText"].strip(): p["trailingText"].strip()
-               for a in info for p in a.get("items") or [] if p.get("$kind") == "textPair" and re.search(r"[₺$]", p.get("trailingText") or "")}
-        return {"subtitle": (data["lockup"].get("subtitle") or "").strip(), "iap": iap}
-    except Exception as e:
-        log("  ! mağaza sayfası çözümlenemedi: %s (%s)" % (url, type(e).__name__))
-        return None
+    """Mağaza sayfasındaki alt başlık ve uygulama içi satın almalar; okunamazsa None. Apple ara sıra boş sayfa döndürür."""
+    for i in range(3):
+        try:
+            body = get(url).decode("utf-8", "replace")
+            data = json.loads(re.search(r'<script[^>]*id="serialized-server-data"[^>]*>(.*?)</script>', body, re.S).group(1))["data"][0]["data"]
+            iap = {p["leadingText"].strip(): p["trailingText"].strip()
+                   for a in data["shelfMapping"]["information"]["items"] for p in a.get("items") or []
+                   if p.get("$kind") == "textPair" and re.search(r"[₺$]", p.get("trailingText") or "")}
+            return {"subtitle": (data["lockup"].get("subtitle") or "").strip(), "iap": iap}
+        except Exception:
+            if i < 2:
+                time.sleep(10)
+    skip("mağaza sayfası çözümlenemedi: " + url)
+    return None
 
 
 def read_store():
-    """(kayıtlar, durumlar). durumlar[uygulama] = başlangıç kaydıyla karşılaştırılan bilgiler."""
-    raw = {lang: lookup(p) for lang, p in STORES.items()}
+    """(ham kayıtlar, durumlar, mağazada olmayanlar). durumlar[uygulama] = başlangıç kaydıyla karşılaştırılan bilgiler."""
+    raw, states, gone = {lang: lookup(p) for lang, p in STORES.items()}, {}, []
+    for lang, rows in raw.items():
+        if rows is None:
+            skip("mağaza okunamadı: " + lang)
     if not raw["tr"] or not raw["en"]:
-        return raw, None
-    states = {}
+        return raw, states, gone
     for key, (aid, name, _) in APPS.items():
         tr, en = raw["tr"].get(aid), raw["en"].get(aid)
-        if not tr or not en:
+        if not tr or not en:   # yalnızca mağaza sayfası da yoksa "kaldırılmış" denir
+            if get(PAGES["en" if tr else "tr"] % aid) == b"":
+                gone.append(key)
+            else:
+                skip(name + " mağaza yanıtında yoktu")
             continue
         s = {
             "version": tr["version"], "languages": sorted(tr["languageCodesISO2A"]), "price": tr.get("price"),
@@ -160,7 +181,7 @@ def read_store():
                 s["iap"] = page["iap"] if page else None
             time.sleep(1)
         states[key] = s
-    return raw, states
+    return raw, states, gone
 
 
 def lines(text):
@@ -198,13 +219,16 @@ def check_claims(key, state):
 
 
 def check_language_counts(states):
-    """Uygulamanın kendi sayfasında sayı birebir tutmalı."""
-    for key, s in states.items():
-        for path in sorted(glob.glob(os.path.join(ROOT, "**", key, "index.html"), recursive=True)):
-            rel = os.path.relpath(path, ROOT)
-            wrong = {n for n in LANG_COUNT.findall(page_text(rel))} - {str(len(s["languages"]))}
-            if wrong:
-                yield key, "Dil sayısı: `%s` sayfasında **%s**, mağazada **%d**" % (rel, ", ".join(sorted(wrong)), len(s["languages"]))
+    """Uygulamanın kendi sayfasında dil sayısı birebir tutmalı; ortak sayfalardaki her sayı bir uygulamanınki olmalı."""
+    count = {k: str(len(s["languages"])) for k, s in states.items()}
+    for path in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
+        rel = os.path.relpath(path, ROOT)
+        on_page = set(LANG_COUNT.findall(page_text(rel)))
+        key = next((k for k in APPS if k in rel.split(os.sep)), SHARED)
+        if key in count and on_page - {count[key]}:
+            yield key, "Dil sayısı: `%s` sayfasında **%s**, mağazada **%s**" % (rel, ", ".join(sorted(on_page)), count[key])
+        elif key == SHARED and len(count) == len(APPS) and on_page - set(count.values()):
+            yield key, "Dil sayısı: `%s` sayfasında **%s** yazıyor, hiçbir uygulamanın dil sayısı bu değil" % (rel, ", ".join(sorted(on_page - set(count.values()))))
 
 
 def check_prices(key, state):
@@ -227,23 +251,22 @@ def difference(a, b):
 
 def check_images(key, raw):
     """Sitedeki görsellerden mağazada artık olmayanlar. Bir mağaza ya da görsel okunamazsa bu uygulama atlanır."""
-    aid, _, prefix = APPS[key]
+    aid, app, prefix = APPS[key]
+    if None in raw.values():
+        return
     store = []
     for lang, rows in raw.items():
-        if rows is None:
-            log("  ! %s mağazası okunamadı; görseller karşılaştırılmadı" % lang)
-            return
         r = rows.get(aid)
         if not r:   # Heybe Fransa mağazasında yok; o dilde sitede ayrı görsel de yoksa sorun değildir
             if glob.glob(os.path.join(SHOTS, "%s*_%s.webp" % (prefix, lang))):
-                log("  ! %s, %s mağazasında bulunamadı; görseller karşılaştırılmadı" % (key, lang))
+                skip("%s, %s mağazasında bulunamadı; görselleri karşılaştırılmadı" % (app, lang))
                 return
             continue
         store += (r.get("screenshotUrls") or []) + (r.get("ipadScreenshotUrls") or []) + [r["artworkUrl512"]]
     with ThreadPoolExecutor(8) as pool:
         blobs = list(pool.map(lambda u: get(re.sub(r"/[^/]+$", "/600x900bb.jpg", u)), dict.fromkeys(store)))
-    if None in blobs:
-        log("  ! %s: mağaza görseli indirilemedi; görseller karşılaştırılmadı" % key)
+    if not all(blobs):
+        skip(app + " mağaza görselleri indirilemedi; karşılaştırılmadı")
         return
     current = [pixels(b) for b in blobs]
     for path in sorted(glob.glob(os.path.join(SHOTS, prefix + "*.webp"))):
@@ -271,9 +294,13 @@ def newer_notes(key, since, state, raw):
 
 
 def check_changes(key, old, new, raw):
+    if fetch_versions.version_key(new["version"]) < fetch_versions.version_key(old["version"]):   # Apple yeni sürümden sonra bir süre eski kaydı döndürebilir
+        skip("%s için mağaza eski kaydı döndürdü (%s)" % (APPS[key][1], new["version"]))
+        return
     for v, note in newer_notes(key, old["version"], new, raw):
-        useful = [x for x in lines(note) if not ROUTINE.search(x)]
-        if useful:
+        useful = [" ".join(x for x in re.split(r"(?<=[.!])\s+", line) if not ROUTINE.search(x)) for line in lines(note)]
+        useful = [x for x in useful if x]
+        if any(not x.endswith(":") for x in useful):   # yalnızca "Bu sürümde:" gibi bir başlık kaldıysa bildirilmez
             yield "Yeni sürüm **%s**. Notu:\n%s" % (v, "\n".join("  > " + short(x) for x in useful))
     for field, label in (("name_tr", "Ad (Türkçe)"), ("name_en", "Ad (İngilizce)"), ("subtitle_tr", "Alt başlık (Türkçe)"),
                          ("subtitle_en", "Alt başlık (İngilizce)"), ("minimum_os", "Gereken en düşük iOS"), ("age", "Yaş sınırı"),
@@ -305,13 +332,14 @@ def short(text, limit=300):
     return text if len(text) <= limit else text[:limit].rsplit(None, 1)[0] + "…"
 
 
-def find_all(raw, states, baseline):
+def find_all(raw, states, gone, baseline):
     """{uygulama: [fark, ...]}"""
-    found = {k: [] for k in APPS}
-    for key, (aid, name, _) in APPS.items():
+    found = {k: [] for k in (*APPS, SHARED)}
+    for key, (_, name, _) in APPS.items():
         log(name + "...")
-        if key not in states:
+        if key in gone:
             found[key].append("Uygulama App Store'da bulunamadı (Türkiye ya da ABD mağazası)")
+        if key not in states:
             continue
         found[key] += check_claims(key, states[key])
         found[key] += check_prices(key, states[key])
@@ -328,6 +356,10 @@ def find_all(raw, states, baseline):
 # --- haber verme ---------------------------------------------------------------------------------------------------
 
 def mark(key, text):
+    """Farkın kimliği. Görselde sitedeki dosyanın içeriği de sayılır: dosya yenilenip sonra yine eskirse yeni farktır."""
+    m = re.match(r"Ekran görüntüsü: `([^`]+)`", text)
+    if m:
+        text += hashlib.sha256(open(os.path.join(SHOTS, m.group(1)), "rb").read()).hexdigest()
     return hashlib.sha256(("%s|%s" % (key, text)).encode()).hexdigest()[:12]
 
 
@@ -336,10 +368,17 @@ def marks_in(body):
     return set(m.group(1).split()) if m else set()
 
 
+def title_of(key):
+    return APPS[key][1] if key in APPS else "Ortak sayfalar"
+
+
 def report(found):
     out = []
     for key, items in found.items():
-        out.append("### %s\nSitede: https://www.malkocapps.com/tr/%s/ · Mağazada: https://apps.apple.com/tr/app/id%s\n" % (APPS[key][1], key, APPS[key][0]))
+        out.append("### " + title_of(key))
+        if key in APPS:
+            out.append("Sitede: https://www.malkocapps.com/tr/%s/ · Mağazada: https://apps.apple.com/tr/app/id%s" % (key, APPS[key][0]))
+        out.append("")
         out += ["- " + x for x in items]
         out.append("")
     return "\n".join(out)
@@ -349,7 +388,7 @@ def clip(text, limit=55000):   # GitHub sınırı 65.536 karakter
     return text if len(text) <= limit else text[:limit].rsplit("\n", 1)[0] + "\n\n(Liste uzun olduğu için burada kesildi; tamamı işin günlüğünde.)"
 
 
-def notify(found, repo, owner, now):
+def notify(found, repo, owner, now, complete=True):
     base = "/repos/%s/issues" % repo
     st, rows = api("GET", base + "?state=all&labels=%s&per_page=100" % LABEL)
     if st != 200:
@@ -364,6 +403,9 @@ def notify(found, repo, owner, now):
     ping = "@%s " % owner if owner else ""
 
     if not found:
+        if is_open and not complete:
+            log("Karşılaştırma eksik kaldı; açık kayda dokunulmadı.")
+            return 0
         bad = 0
         for i in is_open:   # işaretler silinir: aynı fark ileride yeniden çıkarsa yine haber verilsin
             api("POST", "%s/%d/comments" % (base, i["number"]), {"body": "Farkların hepsi giderildi (%s). Kayıt kendiliğinden kapatıldı." % now})
@@ -372,9 +414,11 @@ def notify(found, repo, owner, now):
         log("Bildirilecek yeni fark yok.")
         return 1 if bad else 0
 
-    names = ", ".join(APPS[k][1] for k in found)
+    names = ", ".join(title_of(k) for k in found)
     title = "Site ile App Store arasında fark var: " + names
-    body = ping + "haftalık karşılaştırma (%s, İstanbul saati) şunları buldu. Site değiştirilmedi.\n\n" % now + clip(report(found))
+    body = ping + "haftalık karşılaştırma (%s, İstanbul saati) şunları buldu. Site değiştirilmedi.\n\n" % now
+    body += "" if complete else "Bu hafta mağazanın bir bölümü okunamadı; liste eksik olabilir.\n\n"
+    body += clip(report(found))
     body += ("\n---\nNe yapmalı:\n- Siteyi güncellemek için projede \"mağaza farklarını siteye işle\" yaz.\n"
              "- Sitede değişiklik gerekmiyorsa bu kaydı kapat (Close issue); aynı farklar bir daha bildirilmez.\n"
              "\n<!-- farklar: %s -->" % " ".join(sorted(ids)))
@@ -383,14 +427,13 @@ def notify(found, repo, owner, now):
         before = marks_in(i["body"])
         fresh = {k: [x for x in v if mark(k, x) not in before] for k, v in found.items()}
         fresh = {k: v for k, v in fresh.items() if v}
-        if ids == before:
-            log("Kayıt zaten açık (#%s) ve farklar aynı." % i["number"])
-            return 0
+        if not complete:   # eksik listeyle eski liste silinmez, yalnızca yeni farkların işareti eklenir
+            title, body = i["title"], re.sub(r"<!-- farklar: .*? -->", "<!-- farklar: %s -->" % " ".join(sorted(ids | before)), i["body"])
         st, _ = api("PATCH", "%s/%d" % (base, i["number"]), {"title": title, "body": body})
         if st == 200 and fresh:
             st, _ = api("POST", "%s/%d/comments" % (base, i["number"]), {"body": ping + "yeni farklar var (%s):\n\n" % now + clip(report(fresh))})
             st = 200 if st == 201 else st
-        log("Kayıt güncellendi: #%s (HTTP %s)" % (i["number"], st))
+        log("Açık kayıt güncellendi: #%s, yeni fark: %d (HTTP %s)" % (i["number"], sum(map(len, fresh.values())), st))
         return 0 if st == 200 else 1
     api("POST", "/repos/%s/labels" % repo, {"name": LABEL, "color": "1d76db", "description": "Site ile App Store arasındaki farklar"})   # varsa 422 döner, sorun değil
     st, made = api("POST", base, {"title": title, "body": body, "labels": [LABEL]})
@@ -418,18 +461,20 @@ def main():
     if args and args[0] != "--onayla":
         sys.exit(__doc__)
     baseline = json.load(open(BASELINE, encoding="utf-8")) if os.path.exists(BASELINE) else {}
-    raw, states = read_store()
+    raw, states, gone = read_store()
     if not states:
         log("! App Store okunamadı; karşılaştırma yapılmadı")
         return 1   # iş başarısız görünür, GitHub e-posta gönderir
     if args:
         return approve(states, baseline, args[1:])
-    found = find_all(raw, states, baseline)
+    found = find_all(raw, states, gone, baseline)
     log("\n" + (report(found) if found else "Fark yok."))
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
-    if (os.environ.get("MOD") or "normal").strip().lower() == "kuru" or not (repo and os.environ.get("GITHUB_TOKEN")):
-        return 0
-    return notify(found, repo, os.environ.get("GITHUB_REPOSITORY_OWNER", ""), dt.datetime.now(TR).strftime("%d.%m.%Y %H:%M"))
+    bad, repo = 0, os.environ.get("GITHUB_REPOSITORY", "")
+    if (os.environ.get("MOD") or "normal").strip().lower() != "kuru" and repo and os.environ.get("GITHUB_TOKEN"):
+        bad = notify(found, repo, os.environ.get("GITHUB_REPOSITORY_OWNER", ""), dt.datetime.now(TR).strftime("%d.%m.%Y %H:%M"), not skipped)
+    if skipped:
+        log("! Karşılaştırma eksik kaldı:\n  " + "\n  ".join(skipped))
+    return 1 if bad or skipped else 0
 
 
 if __name__ == "__main__":
