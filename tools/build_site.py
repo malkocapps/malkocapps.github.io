@@ -45,6 +45,9 @@ PAGES = {
     "deck.html": ("/deck.html", "Malkoç Apps sunumunu isteyin: uygulamalarımız, dünyadaki erişimimiz, gelir modelimiz ve iş birliği seçenekleri."),
     "press.html": ("/press.html", "Malkoç Apps basın kiti: künye, logolar, uygulama simgeleri ve ekran görüntüleri."),
     "guides/index.html": ("/guides/", "Malkoç Apps rehberleri: iPhone'da RAR açma, şifreli arşiv, KPSS çalışma planı ve daha fazlası için kısa, pratik anlatımlar."),
+    "guides/kpss-ags-ales-dgs-2027-dates.html": ("/guides/kpss-ags-ales-dgs-2027-dates.html", "2027 KPSS A Grubu, AGS, ALES ve DGS için başvuru, sınav ve sonuç tarihleri tek tabloda; hangi sınava ne zaman başlaman gerektiği ve örnek çalışma planı."),
+    "guides/open-word-pdf-files-iphone.html": ("/guides/open-word-pdf-files-iphone.html", "WhatsApp'tan ya da e-postayla gelen Word ve PDF dosyasını iPhone'da açma, düzenleme, imzalama ve Word'ü PDF'e, PDF'i Word'e çevirme. Adım adım."),
+    "guides/my-child-stutters-what-to-do.html": ("/guides/my-child-stutters-what-to-do.html", "Çocuğun kekeliyorsa evde neler yapabilirsin, hangi sözlerden kaçınmalısın ve ne zaman dil ve konuşma terapistine gitmelisin? Anne babalar için rehber."),
     "guides/open-rar-7z-files-iphone.html": ("/guides/open-rar-7z-files-iphone.html", "iPhone'un Dosyalar uygulaması ZIP'i açar ama RAR ve 7z'yi açamaz. Bu dosyaları doğrudan iPhone'unda nasıl açacağını adım adım anlatıyoruz."),
     "guides/password-protect-files-iphone.html": ("/guides/password-protect-files-iphone.html", "Dosyalar uygulaması dosyaları sıkıştırabilir ama şifre ekleyemez. Paylaşmadan önce iPhone'da dosyaları şifreyle nasıl kilitleyeceğini anlatıyoruz."),
     "guides/phone-calls-when-you-stutter.html": ("/guides/phone-calls-when-you-stutter.html", "Kekemelikte telefon görüşmelerini daha az stresli hale getirmenin pratik yolları: hazırlık, nefes, tempo ve prova."),
@@ -229,6 +232,36 @@ ARIA_TR = {"Support us": "Destek ol", "Request our deck": "Sunumu iste", "Menu":
            "Contents": "İçindekiler", "World map": "Dünya haritası", "Fluent Speak AI": "Akıcı Konuş AI"}
 
 
+def jsonld_tr(html, title):
+    """Sayfanın kendisini anlatan veriyi (Article, BreadcrumbList, MobileApplication) Türkçe sürüme çevirir. İngilizce adres ve
+    başlıkla kalırsa Google /tr/ sayfasını İngilizcenin kopyası sayabilir. Kurum ve site kayıtları (Organization, WebSite) ortaktır."""
+    import html as H
+    import json
+
+    def tr_url(u):
+        return SITE + "/tr" + u[len(SITE):] if u.startswith(SITE + "/") and not u.startswith(SITE + "/tr/") else u
+
+    name = H.unescape(title.split(" · ")[0])  # JSON içinde &#x27; çözülmez, düz yazı ister
+
+    def fix(m):
+        d = json.loads(m.group(1))
+        for x in d.get("@graph", [d]):
+            if x.get("@type") == "Article":
+                x["headline"], x["inLanguage"] = name, "tr"
+                x["url"], x["mainEntityOfPage"] = tr_url(x["url"]), tr_url(x["mainEntityOfPage"])
+            elif x.get("@type") == "BreadcrumbList":
+                items = x["itemListElement"]
+                for i in items:
+                    i["item"], i["name"] = tr_url(i["item"]), {"Guides": "Rehberler"}.get(i["name"], i["name"])
+                items[-1]["name"] = name
+            elif x.get("@type") == "MobileApplication":
+                x["url"], x["inLanguage"] = tr_url(x["url"]), "tr"
+                x["name"] = {"Fluent Speak AI": "Akıcı Konuş AI"}.get(x["name"], x["name"])
+        return '<script type="application/ld+json">%s</script>' % json.dumps(d, ensure_ascii=False)
+
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, html, flags=re.S)
+
+
 def to_tr(html, path, desc):
     title_tr = re.search(r'<meta name="title-tr" content="([^"]*)"', html).group(1)
     html = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % title_tr, html, count=1)
@@ -242,6 +275,7 @@ def to_tr(html, path, desc):
     for en, tr in ARIA_TR.items():
         html = html.replace('aria-label="%s"' % en, 'aria-label="%s"' % tr)
     html = html.replace('alt="Fluent Speak AI"', 'alt="Akıcı Konuş AI"')
+    html = jsonld_tr(html, title_tr)
     # yerel varlık yolları bir klasör daha yukarıda
     html = re.sub(r'((?:src|href)=")((?:\.\./)*assets/)', r"\1../\2", html)
     return html

@@ -486,7 +486,7 @@ html{scroll-behavior:smooth}
 }
 
 /* Rehberler */
-.ghero .kick{text-decoration:none}.ghero .kick:hover{color:#fff}
+.ghero p{max-width:820px;margin-inline:auto}.ghero .kick{text-decoration:none}.ghero .kick:hover{color:#fff}
 .gmeta{margin-top:10px;font-size:14px!important;opacity:.7!important}
 .guide h2{font-size:26px}
 .guide>p,.guide li{line-height:1.7}
@@ -505,8 +505,42 @@ html{scroll-behavior:smooth}
 .gd{display:block;color:var(--mut);font-size:15px;line-height:1.5}
 .gsec{padding-top:70px}
 .faqguide{margin-top:8px}
+.guide li b{color:var(--ink)}
+.gsplit{display:flex;gap:40px;align-items:center}.gsplit>div{flex:1;min-width:0}.gsplit>div>p{margin-bottom:16px;line-height:1.7}.gsplit .gnote2{margin-bottom:0;line-height:1.55}
+.gshot{width:230px;height:auto;flex:none;border-radius:24px;box-shadow:0 14px 34px rgba(12,21,48,.16)}
+.gsrc{font-size:15px}.doc article .gsrc a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.guide .faq{margin-top:6px}
+/* tablo: telefonda her satır bir kart olur, sütun başlığı hücrenin içinde yazar */
+.gtab{margin:4px 0 22px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.gtab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;text-align:start}
+.gtab th,.gtab td{padding:13px 14px;text-align:start;vertical-align:top;border-top:1px solid var(--line)}
+.gtab th:first-child,.gtab td:first-child{padding-inline-start:20px}
+.gtab thead th{border-top:0;background:var(--bg);font-size:13px;font-weight:800;color:var(--mut)}
+.gtab tbody th{color:var(--ink);font-weight:800}
+.gtab td>i{display:none}
+.gtab .gcd b{color:var(--or-t,#b84a00);font-weight:800;white-space:nowrap}
+.gtab .past{opacity:.55}
+@media(max-width:760px){
+ .gtab{border:0;border-radius:0;overflow:visible}
+ .gtab table,.gtab tbody,.gtab tr{display:block}.gtab thead{display:none}
+ .gtab tr{border:1px solid var(--line);border-radius:18px;padding:6px 18px 10px;margin-bottom:12px}
+ .gtab tbody th,.gtab tbody td{display:block;border:0;padding:0}
+ .gtab tbody th:first-child{font-size:17px;padding:10px 0 6px}
+ .gtab tbody td:not([hidden]){display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+ .gtab td>i{display:block;font-style:normal;font-size:14px;color:var(--mut)}
+ /* kısa değerli tablolar: kartta ikişer ikişer dizilir, kalan gün sağ üstte durur */
+ .gtab.grid tr{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;position:relative;padding:8px 18px 14px}
+ .gtab.grid tbody th:first-child{grid-column:1/-1}
+ .gtab.grid tbody td:not([hidden]){display:block;border:0;padding:5px 0;color:var(--ink);font-weight:600}
+ .gtab.grid td>i{font-size:13px;font-weight:500}
+ .gtab.wide tbody th:first-child{padding-inline-end:86px}
+ .gtab.wide tbody td.gcd:not([hidden]){position:absolute;top:13px;inset-inline-end:18px}
+ .gtab.wide .gcd>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .gsplit{flex-direction:column;gap:22px}.gsplit>div{width:100%}
+}
+@media(min-width:761px){.gtab.wide table{font-size:14px}.gtab.wide th,.gtab.wide td{padding:12px 8px}.gtab.wide th:first-child{padding-inline-start:16px}.gtab.wide tr>:last-child{padding-inline-end:16px}.gtab.wide td,.gtab.wide thead th{white-space:nowrap}}
 @media(max-width:640px){.glist{grid-template-columns:1fr}.gapp{padding:18px}.guide h2{font-size:23px}}
-@media(prefers-color-scheme:dark){.gapp,.gcard{background:var(--card)}.gcard:hover{box-shadow:0 18px 40px rgba(0,0,0,.4)}.doc article .gat a{color:var(--navt)}}
+@media(prefers-color-scheme:dark){.gapp,.gcard{background:var(--card)}.gcard:hover{box-shadow:0 18px 40px rgba(0,0,0,.4)}.doc article .gat a{color:var(--navt)}.gtab{--or-t:#ffa45c}}
 /* Ek diller (de, es, fr, ar): dil bağlantıları satırı, Arapça yazı tipi ve sağdan sola düzen */
 .pagelangs{color:var(--mut);font-size:15px;line-height:1.9}
 .pagelangs .pagenote{font-size:13.5px}
