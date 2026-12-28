@@ -26,6 +26,8 @@ jobs:
             --exclude "instagram\.com"
             --exclude "malkocapps\.goatcounter\.com"
             --exclude "fonts\.gstatic\.com"
+            --exclude "osym\.gov\.tr"
+            --exclude "velivizyon\.meb\.gov\.tr"
             --exclude-path admin
             --max-retries 3
             "./**/*.html"
