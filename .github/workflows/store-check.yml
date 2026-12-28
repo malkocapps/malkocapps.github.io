@@ -1,0 +1,39 @@
+name: Site App Store ile uyumlu mu
+
+# Her pazartesi beş uygulamanın App Store sayfasını (sürüm, açıklama, diller, fiyatlar, ekran görüntüleri) siteyle
+# karşılaştırır. Fark bulursa depoda bir kayıt (issue) açar ve depo sahibini etiketler; GitHub e-posta gönderir.
+# Siteyi değiştirmez (yazma izni yoktur). Ayrıntı: tools/store_check.py
+on:
+  schedule:
+    - cron: "23 6 * * 1"   # her pazartesi 09:23 (İstanbul); günlük veri işinden sonra
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "normal: karşılaştır, fark varsa haber ver · kuru: yalnızca günlüğe yaz"
+        type: choice
+        options: [normal, kuru]
+        default: normal
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: store-check
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "Pillow==12.0.0"
+      - name: Karşılaştır
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MOD: ${{ inputs.mod }}
+        run: python tools/store_check.py
