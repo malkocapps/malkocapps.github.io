@@ -335,7 +335,7 @@
    "Reklam yok. Takip yok. Dosyalarınız cihazınızda kalır.",
    "Güvenlik Denetimi bir antivirüs değildir. RAR, Alexander Roshal'ın ticari markasıdır. Microsoft ve Word, Microsoft şirketler grubunun ticari markalarıdır. Heybe'nin RARLAB, win.rar GmbH veya Microsoft ile bağlantısı yoktur."
   ],
-  "version": "1.2.2"
+  "version": "1.2.3"
  },
  "kadroya": {
   "age": "4+",
@@ -403,7 +403,7 @@
    "Gizlilik ve kullanım koşulları: https://www.malkocapps.com/kadroya/legal.html",
    "Destek: malkocapps@gmail.com"
   ],
-  "version": "1.1.0"
+  "version": "1.1.1"
  },
  "minises": {
   "age": "4+",
@@ -526,6 +526,6 @@
    "Not: MiniSes bir eğitim ve pratik aracıdır; tanı veya tedavi yerine geçmez. Bir dil ve konuşma terapistinin önerileriyle birlikte de kullanılabilir.",
    "Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   ],
-  "version": "1.2.2"
+  "version": "1.2.3"
  }
 }

@@ -26,21 +26,21 @@
    "ar": "بعض صفحات هذا الموقع متاحة بالإنجليزية والتركية فقط."
   },
   "og": {
-   "de": "Öffne jedes Archiv. Sichere es mit AES-256.",
-   "es": "Abre cualquier archivo. Protégelo con AES-256.",
-   "fr": "Ouvre toutes les archives. Verrouille-les avec AES-256.",
-   "ar": "افتح أي أرشيف. واقفله بتشفير AES-256."
+   "de": "Öffne deine Archive. Sichere sie mit AES-256.",
+   "es": "Abre tus archivos. Protégelos con AES-256.",
+   "fr": "Ouvre et chiffre tes archives avec AES-256.",
+   "ar": "افتح أرشيفاتك. واقفلها بتشفير AES-256."
   },
   "hero_note": {
    "fr": "Heybe n'est pas disponible sur l'App Store en France pour le moment."
   }
  },
  "text": {
-  "Every archive, opened in seconds.": {
-   "de": "Jedes Archiv, in Sekunden geöffnet.",
-   "es": "Cualquier archivo, abierto en segundos.",
-   "fr": "Toutes les archives, ouvertes en quelques secondes.",
-   "ar": "كل أرشيف يُفتح في ثوانٍ."
+  "Your archives, opened in seconds.": {
+   "de": "Deine Archive, in Sekunden geöffnet.",
+   "es": "Tus archivos, abiertos en segundos.",
+   "fr": "Tes archives, ouvertes en quelques secondes.",
+   "ar": "أرشيفاتك تُفتح في ثوانٍ."
   },
   "Open, preview and create archives right on your iPhone. Your files never leave your device unless you send them.": {
    "de": "Öffne, prüfe und erstelle Archive direkt auf deinem iPhone. Deine Dateien verlassen dein Gerät nur, wenn du sie selbst verschickst.",

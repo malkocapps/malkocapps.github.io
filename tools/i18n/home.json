@@ -39,11 +39,11 @@
    "fr": "Découvrir",
    "ar": "اكتشف"
   },
-  "Open any archive. Lock it with <span class=\"nb\">AES-256</span>.": {
-   "de": "Öffne jedes Archiv. Sichere es mit <span class=\"nb\">AES-256</span>.",
-   "es": "Abre cualquier archivo. Protégelo con <span class=\"nb\">AES-256</span>.",
-   "fr": "Ouvre toutes les archives. Verrouille-les avec <span class=\"nb\">AES-256</span>.",
-   "ar": "افتح أي أرشيف. واقفله بتشفير <span class=\"nb\">AES-256</span>."
+  "Open archives. Lock them with <span class=\"nb\">AES-256</span>.": {
+   "de": "Öffne deine Archive. Sichere sie mit <span class=\"nb\">AES-256</span>.",
+   "es": "Abre tus archivos. Protégelos con <span class=\"nb\">AES-256</span>.",
+   "fr": "Ouvre et chiffre tes archives avec <span class=\"nb\">AES-256</span>.",
+   "ar": "افتح أرشيفاتك. واقفلها بتشفير <span class=\"nb\">AES-256</span>."
   },
   "Zip, RAR, 7z and PDF tools on iPhone, iPad and Mac. Fast, private, no account needed.": {
    "de": "Zip, RAR, 7z und PDF-Werkzeuge auf iPhone, iPad und Mac. Schnell, privat, ohne Account.",
@@ -357,11 +357,11 @@
    "fr": "Malkoç Apps est un studio indépendant d'apps iOS fondé en Turquie par le développeur Mehmet Malkoç.",
    "ar": "Malkoç Apps استوديو مستقل لتطبيقات iOS أسّسه المطوّر Mehmet Malkoç في تركيا."
   },
-  "We build apps for the challenges people face every day: speaking with confidence when you stutter, caring for parents who live far away, helping children practise speech through play, preparing for public exams such as the KPSS and AGS and opening any archive on your iPhone. Each app does one job and does it well.": {
-   "de": "Wir entwickeln Apps für die Herausforderungen des Alltags: selbstbewusst sprechen, wenn man stottert, sich um Eltern kümmern, die weit weg wohnen, Kindern spielerisch beim Sprechen helfen, sich auf staatliche Prüfungen wie KPSS und AGS vorbereiten und jedes Archiv auf dem iPhone öffnen. Jede App hat eine Aufgabe und erledigt sie gut.",
-   "es": "Creamos apps para los retos de cada día: hablar con confianza cuando tartamudeas, cuidar de unos padres que viven lejos, ayudar a los niños a practicar el habla jugando, preparar exámenes públicos como el KPSS y el AGS y abrir cualquier archivo en tu iPhone. Cada app hace una sola cosa y la hace bien.",
-   "fr": "Nous créons des apps pour les défis du quotidien : parler avec assurance quand on bégaie, veiller sur des parents qui vivent loin, aider les enfants à s'exercer à parler en jouant, préparer des concours publics comme le KPSS et l'AGS et ouvrir n'importe quelle archive sur ton iPhone. Chaque app fait une seule chose et la fait bien.",
-   "ar": "نبني تطبيقات للتحديات التي يواجهها الناس كل يوم: التحدث بثقة مع التأتأة، ورعاية الوالدين اللذين يعيشان بعيدًا، ومساعدة الأطفال على التدرّب على النطق باللعب، والتحضير للاختبارات العامة مثل KPSS و AGS، وفتح أي أرشيف على iPhone. كل تطبيق يؤدي مهمة واحدة ويؤديها جيدًا."
+  "We build apps for the challenges people face every day: speaking with confidence when you stutter, caring for parents who live far away, helping children practise speech through play, preparing for public exams such as the KPSS and AGS and opening archives on your iPhone. Each app does one job and does it well.": {
+   "de": "Wir entwickeln Apps für die Herausforderungen des Alltags: selbstbewusst sprechen, wenn man stottert, sich um Eltern kümmern, die weit weg wohnen, Kindern spielerisch beim Sprechen helfen, sich auf staatliche Prüfungen wie KPSS und AGS vorbereiten und Archive auf dem iPhone öffnen. Jede App hat eine Aufgabe und erledigt sie gut.",
+   "es": "Creamos apps para los retos de cada día: hablar con confianza cuando tartamudeas, cuidar de unos padres que viven lejos, ayudar a los niños a practicar el habla jugando, preparar exámenes públicos como el KPSS y el AGS y abrir archivos comprimidos en tu iPhone. Cada app hace una sola cosa y la hace bien.",
+   "fr": "Nous créons des apps pour les défis du quotidien : parler avec assurance quand on bégaie, veiller sur des parents qui vivent loin, aider les enfants à s'exercer à parler en jouant, préparer des concours publics comme le KPSS et l'AGS et ouvrir des archives sur ton iPhone. Chaque app fait une seule chose et la fait bien.",
+   "ar": "نبني تطبيقات للتحديات التي يواجهها الناس كل يوم: التحدث بثقة مع التأتأة، ورعاية الوالدين اللذين يعيشان بعيدًا، ومساعدة الأطفال على التدرّب على النطق باللعب، والتحضير للاختبارات العامة مثل KPSS و AGS، وفتح الأرشيفات على iPhone. كل تطبيق يؤدي مهمة واحدة ويؤديها جيدًا."
   },
   "Privacy comes first: four of our five apps keep your data on your device or in iCloud, where we cannot see it, with no tracking. Our apps speak up to 18 languages and are used in dozens of countries, yet every message we receive is still read and answered personally by the developer.": {
    "de": "Datenschutz steht an erster Stelle: Vier unserer fünf Apps speichern deine Daten auf deinem Gerät oder in iCloud, wo wir sie nicht sehen können, ganz ohne Tracking. Unsere Apps sprechen bis zu 18 Sprachen und werden in Dutzenden Ländern genutzt, und trotzdem liest und beantwortet der Entwickler jede Nachricht persönlich.",
