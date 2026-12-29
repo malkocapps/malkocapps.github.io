@@ -137,16 +137,16 @@ function earnTd(m){return '<td class="n">'+(Object.keys(m).length?fmTL(m):num(0)
 
 /* ---------- sayfa seçimi: # = uygulamalar, #<anahtar> = tek uygulama, #site, #kontrol ---------- */
 function route(){
-  var h=location.hash.slice(1),id=APP_ORDER.filter(function(a){return D.apps[a]&&D.apps[a].key===h})[0]||'',tab=id?'app':h==='site'?'site':h==='kontrol'?'check':'home';
+  var h=location.hash.slice(1),id=APP_ORDER.filter(function(a){return D.apps[a]&&D.apps[a].key===h})[0]||'',tab=id?'app':h==='site'?'site':h==='kontrol'?'check':h==='gunluk'?'day':'home';
   if(id!==state.app){state.app=id;log.cc='';log.n=50}
   state.tab=tab;
   document.querySelectorAll('[data-tab]').forEach(function(x){x.hidden=x.dataset.tab!==tab});
   $('#tabs').hidden=tab==='app';   // uygulama sayfası tek başına gösterilebilsin diye menü gizlenir
   document.querySelectorAll('#tabs a').forEach(function(x){x.classList.toggle('on',x.dataset.t===tab)});
-  $('#sales-missing').hidden=!!(D.sales&&D.sales.rows)||(tab!=='home'&&tab!=='app');
+  $('#sales-missing').hidden=!!(D.sales&&D.sales.rows)||(tab!=='home'&&tab!=='app'&&tab!=='day');
   render();
 }
-function render(){if(state.tab==='app')renderApp();else if(state.tab==='home')renderHome();else if(state.tab==='site')renderSite()}
+function render(){if(state.tab==='app')renderApp();else if(state.tab==='home')renderHome();else if(state.tab==='day')renderDay();else if(state.tab==='site')renderSite()}
 
 /* ---------- uygulamalar ---------- */
 function spark(v){var max=Math.max.apply(null,v)||1,w=100/v.length;return '<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">'+v.map(function(x,i){var h=Math.max(x>0?x/max*26:0,.8);return '<rect x="'+(i*w+w*.12)+'" y="'+(28-h)+'" width="'+w*.76+'" height="'+h+'"/>'}).join('')+'</svg>'}
@@ -174,6 +174,7 @@ function renderHome(){
       spark(days.map(function(d){return Math.max(0,daily[d]||0)}))+'<p>Son 30 günde '+nf.format(last)+' indirme</p></a>'}).join('');
   var ncAll=Object.keys(ccAll).filter(function(k){return ccAll[k]>0}),me=toTL(mEarn).tl;
   $('#totals').innerHTML=(any?tile("App Store'da görülme",nf.format(sum.seen))+tile('Sayfaya giren',nf.format(sum.view)):'')+tile('Toplam indirme',nf.format(sum.download),'bu ay '+nf.format(mAll))+tile('İndirildiği ülke',nf.format(ncAll.length))+tile('Ücretli satış',nf.format(sum.sold),sum.refund?nf.format(sum.refund)+' iade':'')+tile('Toplam kazanç',tileTL(sum.earn),me?'bu ay '+money(me,'TRY'):'');
+  dayLine();
   var has=salesRows().length>0,mks=has?monthKeys(firstDay,end):[];
   $('#hover').hidden=!has;
   if(!has)return;
@@ -190,6 +191,63 @@ function renderHome(){
   $('#hnone').textContent='Her ay yalnızca o ayın rakamıdır, önceki aylar eklenmez. Kazanç, Apple payı ve vergiler düşülmüş tutardır.'+(sold.length&&none.length?' Henüz ücretli satışı olmayan uygulamalar tabloda yer almaz: '+none.join(', ')+'.':'');
 }
 function tl0(m){var t=toTL(m);return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(t.tl)+(t.rest.length?' +':'')}
+
+/* ---------- dünden bugüne: bir gün ile ondan önceki gün ---------- */
+/* Apple'ın raporu gelmemiş gün 0 değil "bilinmiyor"dur: sales.days içinde yoksa gösterilmez ve karşılaştırılmaz. */
+function shift(d,n){return iso(new Date(new Date(d+'T00:00:00Z').getTime()+n*864e5))}
+function dayBook(){
+  var m={},all=salesRows(),sku={},first='',b={first:'',last:'',at:{},list:[]};
+  all.forEach(function(r){if(D.apps[r[1]]&&r[7])sku[r[7]]=r[1];if(!first||r[0]<first)first=r[0]});
+  if(!first)return b;
+  Object.keys(D.sales.days||{}).filter(function(d){return d>=first}).sort().forEach(function(d){b.at[d]={all:blank(),app:{},rows:[]};b.list.push(d)});
+  all.forEach(function(r){var x=b.at[r[0]],a=appOf(r,sku);if(!x||!a)return;tally(x.all,r);tally(x.app[a]=x.app[a]||blank(),r);x.rows.push([a,r])});
+  b.first=b.list[0];b.last=b.list[b.list.length-1];
+  // görülme: en yeni rapor günü sonradan tamamlanabildiği için ancak ardından bir gün daha gelince gösterilir
+  var vd={},vl='';Object.keys((D.views&&D.views.days)||{}).forEach(function(a){Object.keys(D.views.days[a]).forEach(function(d){vd[d]=1;if(d>vl)vl=d})});
+  b.list.forEach(function(d){b.at[d].hasView=!!vd[d]&&d<vl});
+  ((D.views&&D.views.rows)||[]).forEach(function(r){if(b.at[r[0]])tallyView(b.at[r[0]].all,r)});
+  // site: sayım başlamadan önceki günler ve henüz bitmemiş gün bilinmiyor sayılır
+  var s=D.site||{},from='',cf='',v={},c={};
+  (s.daily||[]).forEach(function(x){v[x[0]]=x[1];if(x[1]>0&&(!from||x[0]<from))from=x[0]});
+  (s.clicks||[]).forEach(function(x){x[2].forEach(function(y){c[y[0]]=(c[y[0]]||0)+y[1];if(!cf||y[0]<cf)cf=y[0]})});
+  b.list.forEach(function(d){var x=b.at[d];if(from&&d>=from&&d<s.end)x.visit=v[d]||0;if(cf&&d>=cf&&d<s.end)x.click=c[d]||0});
+  return b;
+}
+/* fark: artış yeşil, azalış kırmızı; önceki gün bilinmiyorsa boş */
+function diff(c,p,fmt){if(c==null||p==null)return '';var x=c-p;if(Math.abs(x)<.005)return '<span class="df">aynı</span>';return '<span class="df '+(x>0?'up':'dn')+'">'+(x>0?'▲ ':'▼ ')+(fmt||nf.format)(Math.abs(x))+(x>0?' fazla':' az')+'</span>'}
+var LONG={day:'numeric',month:'long',weekday:'long'};
+function dayLine(){
+  var b=dayBook(),x=b.at[b.last],p=x&&b.at[shift(b.last,-1)],el=$('#dayline');el.hidden=!x;if(!x)return;
+  el.innerHTML='<span>En son gün: <b>'+day(b.last,LONG)+'</b></span><span><b>'+nf.format(x.all.download)+'</b> indirme '+(p?diff(x.all.download,p.all.download):'')+'</span><i>Önceki günle karşılaştır ›</i>';
+}
+function renderDay(){
+  var b=dayBook();$('#dnone').hidden=!!b.last;$('#dbox').hidden=!b.last;if(!b.last)return;
+  if(!b.at[state.day])state.day=b.last;
+  var d=state.day,pd=shift(d,-1),x=b.at[d],p=b.at[pd],i=b.list.indexOf(d);
+  $('#dtitle').textContent=day(d,LONG);
+  $('#dsub').textContent=p?day(pd,LONG)+' ile karşılaştırılıyor':'Önceki günün verisi yok, karşılaştırma yapılamıyor';
+  $('#dprev').disabled=i<=0;$('#dnext').disabled=i>=b.list.length-1;$('#dprev').dataset.d=b.list[i-1]||'';$('#dnext').dataset.d=b.list[i+1]||'';
+  var pk=$('#dpick');pk.min=b.first;pk.max=b.last;pk.value=d;
+  var tl=function(v){return money(v,'TRY')};
+  var cmp=function(l,c,q,fmt){fmt=fmt||nf.format;return tile(l,fmt(c),q==null?'':'<span class="was">Önceki gün '+fmt(q)+'</span>'+diff(c,q,fmt))};
+  var P=function(f){return p?f(p):null},E=function(y){return toTL(y.all.earn).tl};
+  $('#dtiles').innerHTML=cmp('İndirme',x.all.download,P(function(y){return y.all.download}))+cmp('Ücretli satış',x.all.sold,P(function(y){return y.all.sold}))+cmp('Kazanç',E(x),P(E),tl)+
+    (x.hasView?cmp("App Store'da görülme",x.all.seen,P(function(y){return y.hasView?y.all.seen:null}))+cmp('Sayfaya giren',x.all.view,P(function(y){return y.hasView?y.all.view:null})):'')+
+    (x.visit!=null?cmp('Site ziyaretçisi',x.visit,P(function(y){return y.visit})):'')+(x.click!=null?cmp("Siteden App Store'a geçen",x.click,P(function(y){return y.click})):'');
+  var g=function(y,a){return ((y&&y.app[a])||blank()).download};
+  $('#dapps').innerHTML='<tr><th>Uygulama</th><th class="n">'+day(d,{day:'numeric',month:'short'})+'</th><th class="n">'+day(pd,{day:'numeric',month:'short'})+'</th><th class="n">Değişim</th></tr>'+APP_ORDER.filter(function(a){return D.apps[a]}).map(function(a){
+    return '<tr><td>'+icon(a,'ic')+'<a href="#'+D.apps[a].key+'">'+esc(D.apps[a].name)+'</a></td><td class="n"><b>'+nf.format(g(x,a))+'</b></td><td class="n">'+(p?nf.format(g(p,a)):'–')+'</td><td class="n">'+(p?diff(g(x,a),g(p,a)):'–')+'</td></tr>'}).join('');
+  var idx={},L=[];
+  x.rows.forEach(function(z){var a=z[0],r=z[1],sale=!!(r[5]||r[10]);if(r[3]!=='download'&&!sale)return;var k=[a,r[2],r[3],sale,r[4]<0].join('|');if(!idx[k]){idx[k]={a:a,cc:r[2],kind:r[3],sale:sale,n:0};L.push(idx[k])}idx[k].n+=r[4]});
+  L.sort(function(y,z){return (z.sale-y.sale)||z.n-y.n||APP_ORDER.indexOf(y.a)-APP_ORDER.indexOf(z.a)});
+  $('#dacts').innerHTML=L.length?'<tr><th>Uygulama</th><th>Ülke</th><th>İşlem</th><th class="n">Adet</th></tr>'+L.map(function(k){return '<tr><td>'+icon(k.a,'ic')+esc(D.apps[k.a].name)+'</td><td>'+esc(country(k.cc))+'</td><td>'+kindName(k)+'</td><td class="n">'+nf.format(k.n)+'</td></tr>'}).join(''):'<tr><td class="empty">O gün indirme ya da satış olmadı.</td></tr>';
+  var n=state.hist||14,H=b.list.slice().reverse(),site=H.some(function(k){return b.at[k].visit!=null});
+  $('#dhist').innerHTML='<tr><th>Gün</th><th class="n">İndirme</th><th class="n">Değişim</th><th class="n">Satış</th><th class="n">Kazanç</th>'+(site?'<th class="n">Site ziyaretçisi</th>':'')+'</tr>'+H.slice(0,n).map(function(k){var y=b.at[k],q=b.at[shift(k,-1)];
+    return '<tr'+(k===d?' class="cur"':'')+'><td><button class="dl" data-d="'+k+'">'+day(k,{day:'numeric',month:'short',weekday:'short'})+'</button></td><td class="n"><b>'+nf.format(y.all.download)+'</b></td><td class="n">'+(q?diff(y.all.download,q.all.download):'–')+'</td><td class="n">'+num(y.all.sold)+'</td><td class="n">'+(Object.keys(y.all.earn).length?fmTL(y.all.earn):num(0))+'</td>'+(site?'<td class="n">'+(y.visit!=null?nf.format(y.visit):'–')+'</td>':'')+'</tr>'}).join('');
+  $('#dmore').hidden=H.length<=n;
+  $('#dnote').textContent='Veriler her sabah yenilenir. Apple bir günün rakamlarını ertesi gün öğleden sonra yayımladığı için sabah en yeni gün genellikle iki gün öncesidir. Apple son günlerin rakamlarını sonradan düzeltebilir.';
+}
+function goDay(d){if(!d)return;state.day=d;renderDay()}
 
 /* ---------- tek uygulama ---------- */
 function renderApp(){
@@ -397,6 +455,10 @@ document.addEventListener('DOMContentLoaded',function(){
   $('#ccf').addEventListener('change',function(){log.cc=this.value;log.n=50;renderLog()});
   $('#csv').addEventListener('click',exportLog);
   $('#log .more').addEventListener('click',function(){log.n+=100;renderLog()});
+  ['#dprev','#dnext'].forEach(function(s){$(s).addEventListener('click',function(){goDay(this.dataset.d)})});
+  $('#dpick').addEventListener('change',function(){if(this.value)goDay(this.value)});
+  $('#dhist').addEventListener('click',function(e){var x=e.target.closest('.dl');if(x){goDay(x.dataset.d);scrollTo(0,0)}});
+  $('#dmore').addEventListener('click',function(){state.hist=(state.hist||14)+30;renderDay()});
   addEventListener('hashchange',function(){if(D){route();scrollTo(0,0)}});
   var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(D)render()},200)});
   (async function(){

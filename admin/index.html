@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Yönetim paneli · Malkoç Apps</title>
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="admin.css?v=7">
+<link rel="stylesheet" href="admin.css?v=8">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,10 +25,11 @@
 </section>
 
 <div id="app" hidden>
-<nav class="tabs" id="tabs"><a href="#" data-t="home">Uygulamalar</a><a href="#site" data-t="site">Web sitesi</a><a href="#kontrol" data-t="check">Site kontrolü</a></nav>
+<nav class="tabs" id="tabs"><a href="#" data-t="home">Uygulamalar</a><a href="#gunluk" data-t="day">Dünden bugüne</a><a href="#site" data-t="site">Web sitesi</a><a href="#kontrol" data-t="check">Site kontrolü</a></nav>
 <div id="sales-missing" class="note" hidden>App Store Connect bağlantısı henüz kurulmadı. Anahtar eklenince indirme ve gelir verileri burada görünecek.</div>
 
 <section data-tab="home" hidden>
+<a class="dayline" id="dayline" href="#gunluk" hidden></a>
 <div class="tiles" id="totals"></div>
 <div class="apps" id="cards"></div>
 <div id="hover">
@@ -40,6 +41,21 @@
 </div>
 <h2>Ay ay kazanç</h2>
 <div class="card"><div class="tw"><table id="hmonths" class="fix"></table></div><p class="fine" id="hnone"></p></div>
+</div>
+</section>
+
+<section data-tab="day" hidden>
+<p class="card empty" id="dnone" hidden>Henüz günlük satış verisi yok.</p>
+<div id="dbox">
+<div class="dhead"><button class="lite" id="dprev" aria-label="Önceki gün">‹</button><div><h2 id="dtitle"></h2><p id="dsub"></p></div><button class="lite" id="dnext" aria-label="Sonraki gün">›</button><label class="dpick">Güne git <input type="date" id="dpick"></label></div>
+<div class="tiles" id="dtiles"></div>
+<div class="grid2">
+<div class="card"><h3>Uygulama uygulama indirme</h3><div class="tw"><table id="dapps" class="fix"></table></div></div>
+<div class="card"><h3>O günün kayıtları</h3><div class="tw tall"><table id="dacts"></table></div></div>
+</div>
+<h2>Önceki günler</h2>
+<div class="card"><div class="tw"><table id="dhist" class="fix"></table></div><button class="more" id="dmore" hidden>Daha fazla göster</button><p class="fine">Değişim, bir önceki güne göre indirme farkıdır. Ayrıntısını görmek için güne dokun.</p></div>
+<p class="fine" id="dnote"></p>
 </div>
 </section>
 
@@ -117,5 +133,5 @@
 </div>
 </main>
 <div id="tip" class="tip" hidden></div>
-<script src="admin.js?v=7"></script>
+<script src="admin.js?v=8"></script>
 </body></html>
