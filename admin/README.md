@@ -19,3 +19,5 @@ Paneldeki “App Store'a geçenler”, `assets/v5.js`'in App Store bağlantısı
 Yeni uygulama eklerken Apple ID'sini oradaki `STORE` listesine de ekleyin.
 
 TL karşılıkları `open.er-api.com` kurlarıyla yaklaşık hesaplanır; bu kaynağı kullanırken paneldeki “Rates By Exchange Rate API” bağlantısı kalmalı.
+
+“Dünden bugüne” sekmesi (`#gunluk`) seçilen günü bir önceki takvim günüyle karşılaştırır. Apple raporu henüz gelmemiş gün 0 sayılmaz, gösterilmez; sabah çalışmasında en yeni satış günü genellikle iki gün öncesidir.
