@@ -2,7 +2,8 @@ name: Admin verilerini güncelle
 
 on:
   schedule:
-    - cron: "17 4 * * *"   # her gün 07:17 (İstanbul)
+    - cron: "17 4 * * *"    # her sabah 07:17 (İstanbul)
+    - cron: "17 18 * * *"   # her akşam 21:17 (İstanbul); Apple önceki günün satış raporunu çoğu gün bu saate kadar yayımlamış olur
   workflow_dispatch: {}
 
 permissions:

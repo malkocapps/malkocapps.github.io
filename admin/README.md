@@ -1,7 +1,7 @@
 # Yönetim paneli
 
 `https://www.malkocapps.com/admin/` adresindeki panel, `admin/data.enc.json` dosyasındaki şifreli verileri tarayıcıda çözer.
-Veriyi her gün `.github/workflows/stats.yml` iş akışı `tools/fetch_stats.py` ile toplar.
+Veriyi her sabah ve her akşam `.github/workflows/stats.yml` iş akışı `tools/fetch_stats.py` ile toplar.
 
 GitHub → Settings → Secrets and variables → Actions altında gereken gizli değerler:
 

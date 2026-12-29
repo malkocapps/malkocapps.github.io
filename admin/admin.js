@@ -245,7 +245,7 @@ function renderDay(){
   $('#dhist').innerHTML='<tr><th>Gün</th><th class="n">İndirme</th><th class="n">Değişim</th><th class="n">Satış</th><th class="n">Kazanç</th>'+(site?'<th class="n">Site ziyaretçisi</th>':'')+'</tr>'+H.slice(0,n).map(function(k){var y=b.at[k],q=b.at[shift(k,-1)];
     return '<tr'+(k===d?' class="cur"':'')+'><td><button class="dl" data-d="'+k+'">'+day(k,{day:'numeric',month:'short',weekday:'short'})+'</button></td><td class="n"><b>'+nf.format(y.all.download)+'</b></td><td class="n">'+(q?diff(y.all.download,q.all.download):'–')+'</td><td class="n">'+num(y.all.sold)+'</td><td class="n">'+(Object.keys(y.all.earn).length?fmTL(y.all.earn):num(0))+'</td>'+(site?'<td class="n">'+(y.visit!=null?nf.format(y.visit):'–')+'</td>':'')+'</tr>'}).join('');
   $('#dmore').hidden=H.length<=n;
-  $('#dnote').textContent='Veriler her sabah yenilenir. Apple bir günün rakamlarını ertesi gün öğleden sonra yayımladığı için sabah en yeni gün genellikle iki gün öncesidir. Apple son günlerin rakamlarını sonradan düzeltebilir.';
+  $('#dnote').textContent='Veriler her sabah ve her akşam yenilenir. Apple bir günün rakamlarını ertesi gün yayımlar: dünün rakamları çoğu gün akşam güncellemesiyle gelir, sabah en yeni gün genellikle iki gün öncesidir. Apple son günlerin rakamlarını sonradan düzeltebilir.';
 }
 function goDay(d){if(!d)return;state.day=d;renderDay()}
 

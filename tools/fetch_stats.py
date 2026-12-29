@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Malkoç Apps admin paneli için verileri toplar ve şifreler.
 
-GitHub Actions'ta günde bir kez çalışır (.github/workflows/stats.yml).
+GitHub Actions'ta sabah ve akşam çalışır (.github/workflows/stats.yml).
 Kaynaklar:
   * App Store Connect API  -> günlük satış/indirme özeti (SALES / SUMMARY / DAILY)
   * Analytics Reports API  -> App Store'da görülme ve ürün sayfasına girme (günlük)
