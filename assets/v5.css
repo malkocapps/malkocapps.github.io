@@ -845,7 +845,7 @@ html[lang=ar]{--f:"Plus Jakarta Sans","Noto Sans Arabic",system-ui,-apple-system
  .qz-v{color:#ff9a9a}.qz-v.ok{color:#5ad6a0}
 }
 
-/* Ana sayfa vitrini: geniş ekranda sabit durur ve kaydırdıkça uygulama değişir (.pin, extra.js ekler);
+/* Ana sayfa vitrini: geniş ekranda tek pano; uygulamalar kendiliğinden ya da simgelerle değişir (.pin, extra.js ekler), kaydırmayı tutmaz;
    dar ekranda ve betik yokken yana kaydırılan kartlar olur. Görseller hiçbir düzende kırpılmaz. */
 .sec.show{padding:0}
 .sec.show .head{margin-bottom:36px}
@@ -891,10 +891,9 @@ html[lang=ar]{--f:"Plus Jakarta Sans","Noto Sans Arabic",system-ui,-apple-system
  .sw-a .btn{font-size:14px;padding:12px 18px}
  .sw-as{font-size:14px}
 }
-/* sabit vitrin */
-.sw.pin{--st:min(calc(100vh - 150px),660px);--sh:min(calc(var(--st) * .78),calc((min(100vw,1280px) - 236px) * .44));height:calc(100vh - 76px + var(--n) * 58vh)}
-.sw.pin .sw-pin{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;align-items:center}
-.sw.pin .sw-w{position:relative;width:100%;max-width:1280px;padding:0 28px}
+/* tek panolu vitrin */
+.sw.pin{--st:min(calc(100vh - 150px),660px);--sh:min(calc(var(--st) * .78),calc((min(100vw,1280px) - 236px) * .44))}
+.sw.pin .sw-w{position:relative;width:100%;max-width:1280px;padding:0 28px 30px}
 .sw.pin .sw-stage{display:grid;overflow:visible;padding:0;height:var(--st);border-radius:40px;box-shadow:0 30px 70px rgba(12,21,48,.18)}
 .sw.pin .sw-pane{grid-area:1/1;gap:40px;padding-block:0;padding-inline:96px 104px;border-radius:40px;box-shadow:none;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
 .sw.pin .sw-pane.on{opacity:1;visibility:visible;z-index:2;transition:opacity .55s ease}
@@ -915,7 +914,7 @@ html[lang=ar]{--f:"Plus Jakarta Sans","Noto Sans Arabic",system-ui,-apple-system
 .sw.pin .sw-pane.on .sw-t>*:nth-child(4){transition-delay:.21s}
 .sw.pin .sw-pane.on .sw-s{opacity:1;transform:translateY(-14px);transition-delay:.1s}
 .sw.pin .sw-pane.on .sw-s+.sw-s{transform:translateY(22px);transition-delay:.2s}
-.sw.pin .sw-dots{position:absolute;z-index:3;inset-inline-end:54px;top:50%;transform:translateY(-50%);flex-direction:column;padding:0}
+.sw.pin .sw-dots{position:absolute;z-index:3;inset-inline-end:54px;top:calc(var(--st) / 2);transform:translateY(-50%);flex-direction:column;padding:0}
 .sw.pin .sw-dots button{border-color:transparent;opacity:.5}
 .sw.pin .sw-dots button.on{opacity:1;border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.18)}
 .sw.pin .sw-dots.light button.on{border-color:#0d3b2e;background:rgba(13,59,46,.08)}

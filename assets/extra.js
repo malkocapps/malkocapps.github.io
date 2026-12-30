@@ -145,13 +145,13 @@
   }
 
   // ---------------------------------------------------------------- Ana sayfa vitrini
-  // Geniş ekranda bölüm sabit durur (.pin) ve kaydırma ilerledikçe sıradaki uygulama gelir; dar ekranda yana kaydırılan kartlardır.
+  // Geniş ekranda tek pano görünür (.pin): görünürken uygulamalar sırayla kendiliğinden değişir, yazıların üstüne gelince durur,
+  // simgeye basınca o uygulamada kalır. Sayfanın kaydırılmasını tutmaz. Dar ekranda yana kaydırılan kartlardır.
   function showcase(){
     var sw=$('[data-show]');if(!sw)return;
-    var stage=$('.sw-stage',sw),panes=$$('.sw-pane',sw),dbox=$('.sw-dots',sw),dots=$$('.sw-dots button',sw),n=panes.length,cur=0,pin=false,wait=false,tm=0;
+    var stage=$('.sw-stage',sw),panes=$$('.sw-pane',sw),dbox=$('.sw-dots',sw),dots=$$('.sw-dots button',sw),n=panes.length,cur=0,pin=false,tm=0,auto=0,seen=false,over=false,focus=false,picked=false,STEP=5000;
+    var calm=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):null;
     var mq=window.matchMedia?matchMedia('(min-width:1024px) and (min-height:640px)'):null;
-    function nav(){var e=$('.nav');return e?e.offsetHeight:76}
-    function room(){return Math.max(1,sw.offsetHeight-(window.innerHeight-nav()))}
     function mark(i){dots.forEach(function(d,k){d.classList.toggle('on',k===i)});if(dbox)dbox.classList.toggle('light',panes[i].classList.contains('light'))}
     function set(i){
       if(i===cur)return;
@@ -160,28 +160,35 @@
       // geçiş bitince alttaki eski pano kaldırılır (yuvarlak köşelerde rengi sızmasın)
       clearTimeout(tm);tm=setTimeout(function(){panes.forEach(function(p){p.classList.remove('was')})},650);
     }
-    function onScroll(){
-      wait=false;if(!pin)return;
-      var p=(nav()-sw.getBoundingClientRect().top)/room();
-      set(Math.max(0,Math.min(n-1,Math.floor(p*n))));
+    function play(){
+      clearInterval(auto);auto=0;
+      if(pin&&seen&&!over&&!focus&&!picked&&!document.hidden&&!(calm&&calm.matches))auto=setInterval(function(){set((cur+1)%n)},STEP);
     }
     function mode(){
       pin=!!(mq&&mq.matches);sw.classList.toggle('pin',pin);
-      if(pin){stage.scrollLeft=0;onScroll()}
+      if(pin){stage.scrollLeft=0;panes.forEach(function(p,k){p.classList.toggle('on',k===cur)});mark(cur)}
       else panes.forEach(function(p){p.classList.remove('was')});
+      play();
     }
-    window.addEventListener('scroll',function(){if(pin&&!wait){wait=true;requestAnimationFrame(onScroll)}},{passive:true});
-    window.addEventListener('resize',onScroll);
+    // fare çoğu zaman büyük panonun üstünde durur; yalnızca yazıların ve simgelerin üstünde durdurulur
+    $$('.sw-t',sw).concat(dbox?[dbox]:[]).forEach(function(e){
+      e.addEventListener('mouseenter',function(){over=true;play()});
+      e.addEventListener('mouseleave',function(){over=false;play()});
+    });
+    sw.addEventListener('focusin',function(){focus=true;play()});
+    sw.addEventListener('focusout',function(){focus=false;play()});
+    document.addEventListener('visibilitychange',play);
     if(mq){if(mq.addEventListener)mq.addEventListener('change',mode);else if(mq.addListener)mq.addListener(mode)}
     dots.forEach(function(d,i){d.addEventListener('click',function(){
-      var smooth=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-      if(pin)window.scrollTo({top:sw.getBoundingClientRect().top+window.pageYOffset-nav()+(i+.5)/n*room(),behavior:smooth});
-      else stage.scrollTo({left:panes[i].offsetLeft-(stage.clientWidth-panes[i].offsetWidth)/2,behavior:smooth});
+      if(pin){picked=true;set(i);play();return}
+      var smooth=calm&&calm.matches?'auto':'smooth';
+      stage.scrollTo({left:panes[i].offsetLeft-(stage.clientWidth-panes[i].offsetWidth)/2,behavior:smooth});
     })});
     // kart düzeninde ortadaki kart işaretlenir
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){if(pin)return;es.forEach(function(e){if(e.isIntersecting){cur=panes.indexOf(e.target);mark(cur)}})},{root:stage,threshold:.6});
       panes.forEach(function(p){io.observe(p)});
+      new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;play()},{threshold:.5}).observe(stage);
     }
     mode();
   }
