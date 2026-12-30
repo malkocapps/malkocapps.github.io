@@ -928,3 +928,8 @@ html[lang=ar]{--f:"Plus Jakarta Sans","Noto Sans Arabic",system-ui,-apple-system
 
 /* Yalnızca bir dilde görünen kısa not (ör. uygulama o ülkenin mağazasında yoksa), düğmelerin altında */
 .slide p.snote{font-size:14px;line-height:1.5;margin-top:14px;opacity:.82;max-width:420px}
+
+/* Ana sayfadaki rehber bölümü: üç kart yan yana, tablette ve telefonda alt alta */
+.guidesec .glist{grid-template-columns:repeat(3,1fr);margin-top:0}
+.gall{text-align:center;margin-top:34px}
+@media(max-width:1000px){.guidesec .glist{grid-template-columns:1fr;max-width:680px;margin-inline:auto}}

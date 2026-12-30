@@ -375,6 +375,8 @@ def to_lang(html, src, path, lang, more):
 
     # Puan/yorum ve "Yenilikler" verisi yalnızca İngilizce ve Türkçe: bu sayfalarda yer almaz
     html = re.sub(r'<section class="sec revsec".*?</section>\n*', "", html, flags=re.S)
+    # Rehberler yalnızca İngilizce ve Türkçe: ana sayfadaki rehber bölümü bu sayfalarda yer almaz
+    html = re.sub(r'<section class="sec guidesec".*?</section>\n*', "", html, flags=re.S)
     html = re.sub(r'<div class="wn reveal" data-wn="[^"]*" hidden></div>\n?', "", html)
     html = page_langs(html, path, more, lang, M["note"][lang])
     # Türkçe metin ve görseller çıkar, İngilizce metnin yerine çeviri gelir
